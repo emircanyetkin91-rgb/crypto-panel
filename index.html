@@ -5,305 +5,412 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kripto paper trading paneli</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Sanal parayla çalışan bir kripto alım satım botunun canlı seyir defteri.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314201C'/%3E%3Cpath d='M6 21l6-7 5 4 9-10' fill='none' stroke='%234CC38A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--line:#e4e4e4;
-  --up:#006c10;--down:#b3261e;--chip:#f1f1f1;
+  --page:#EEF1EC;--surface:#FFFFFF;--ink:#14201C;--ink2:#5B6B64;--rule:#D9DED7;--soft:#E4E9E2;
+  --pos:#0B7A4B;--neg:#B93A2A;--grid:#E6EAE4;--axis:#B9C2BA;
   --s-kurallar:#257de0;--s-ajan:#f47230;--s-kisa:#00b894;--s-altut_btc:#f2a600;--s-altut_5:#ee7fac;
 }
 @media (prefers-color-scheme:dark){:root{
-  --page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--line:#2c2c2c;
-  --up:#53c556;--down:#f2837b;--chip:#262626;
+  --page:#0E1412;--surface:#151D1A;--ink:#E9EFEA;--ink2:#94A39B;--rule:#26302C;--soft:#1C2622;
+  --pos:#4CC38A;--neg:#F08A7B;--grid:#232D29;--axis:#3C4843;
   --s-kurallar:#338ced;--s-ajan:#e76624;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;
 }}
 *{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:1080px;margin:0 auto;padding:28px 16px 56px}
-header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
-h1{font-size:22px;font-weight:650;margin:0;letter-spacing:-.01em}
-h2{font-size:16px;font-weight:650;margin:0 0 12px}
-.muted{color:var(--ink2)}
-.small{font-size:13px}
-.notice{background:var(--chip);border-radius:8px;padding:8px 12px;margin:10px 0 20px;font-size:13px;color:var(--ink2)}
-section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.card .name{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
-.dot{width:10px;height:10px;border-radius:50%;flex:none}
-.card .val{font-size:22px;font-weight:650;margin-top:6px;font-variant-numeric:tabular-nums}
-.card .row{display:flex;justify-content:space-between;font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}
-.up{color:var(--up)}.down{color:var(--down)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.5 "Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:0 auto;padding:22px 20px 64px}
+.top{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.brand{font-weight:700;font-size:15px;letter-spacing:-.005em}
+.fresh{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
+.fresh i{width:8px;height:8px;border-radius:50%;background:var(--pos);flex:none}
+.fresh.stale i{background:var(--neg)}
+.hero{padding:34px 0 30px}
+.hero h1{font-size:clamp(27px,4.6vw,44px);line-height:1.12;font-weight:700;letter-spacing:-.022em;margin:0;max-width:26ch}
+.hero p{margin:14px 0 0;font-size:17px;line-height:1.5;color:var(--ink2);max-width:62ch}
+.hero p b{color:var(--ink);font-weight:600}
+.hero p b.up{color:var(--pos)}.hero p b.down{color:var(--neg)}
+.note{margin:18px 0 0;font-size:13px;color:var(--ink2);max-width:70ch}
+h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0}
+.lead{margin:4px 0 0;font-size:13.5px;color:var(--ink2);max-width:68ch}
+.block{margin-top:38px}
+.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+.sheet{background:var(--surface);border:1px solid var(--rule);border-radius:8px}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-th{text-align:left;font-weight:500;color:var(--ink2);font-size:12.5px;padding:6px 10px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:0}
-td:first-child{white-space:nowrap}
-td.num,th.num{text-align:right;padding-right:0;padding-left:10px;white-space:nowrap}
-td.why{min-width:240px;color:var(--ink2);font-size:13px}
-.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;background:var(--chip);white-space:nowrap}
-.tag.buy{color:var(--up)}.tag.sell{color:var(--down)}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.bar h2{margin:0}
-.seg{display:inline-flex;background:var(--chip);border-radius:8px;padding:2px}
-.seg button{border:0;background:none;color:var(--ink2);font:inherit;font-size:13px;padding:4px 10px;border-radius:6px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
-select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-top:8px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-#chart{position:relative}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.who{display:inline-flex;align-items:center;gap:8px}
+.up{color:var(--pos)}.down{color:var(--neg)}.muted{color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--ink2);font-size:12.5px;padding:10px 14px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+.num{text-align:right;white-space:nowrap}
+td.strong{font-weight:600}
+td.why{color:var(--ink2);font-size:13.5px;min-width:230px}
+tr.sep td{border-top:1px solid var(--rule)}
+.nowrap{white-space:nowrap}
+.mark{display:inline-flex;align-items:center;gap:5px;font-size:13px;margin-right:10px;white-space:nowrap;color:var(--ink2)}
+.mark.on{color:var(--pos);font-weight:600}
+.mark svg{width:13px;height:13px;flex:none}
+.side{font-weight:600}
+.empty{padding:20px 16px;color:var(--ink2);font-size:14px;max-width:64ch}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:7px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--ink2);font:inherit;font-size:13px;padding:6px 12px;cursor:pointer;border-right:1px solid var(--rule)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--surface);font-weight:600}
+select{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:7px;padding:7px 10px;max-width:100%}
+button:focus-visible,select:focus-visible{outline:2px solid var(--s-kurallar);outline-offset:2px}
+#chart{position:relative;padding:14px 10px 4px}
 #chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
-#tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;min-width:190px;font-variant-numeric:tabular-nums}
-#tip .t{color:var(--ink2);margin-bottom:4px}
-#tip .r{display:flex;justify-content:space-between;gap:14px}
-#tip .r span:first-child{display:inline-flex;align-items:center;gap:6px}
-.empty{color:var(--ink2);font-size:14px;padding:6px 0}
-.dec{padding:10px 0;border-bottom:1px solid var(--line)}
+#tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--rule);border-radius:7px;padding:9px 11px;font-size:12.5px;box-shadow:0 6px 18px rgba(20,32,28,.14);display:none;min-width:206px;z-index:2}
+#tip .t{color:var(--ink2);margin-bottom:5px}
+#tip .r{display:flex;justify-content:space-between;gap:16px;line-height:1.65}
+.legend{display:flex;flex-wrap:wrap;gap:4px 6px;padding:6px 12px 14px}
+.legend button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;font:inherit;font-size:13px;color:var(--ink);padding:5px 8px;border-radius:6px;cursor:pointer}
+.legend button:hover{background:var(--soft)}
+.legend button[aria-pressed=false]{color:var(--ink2);text-decoration:line-through}
+.legend button[aria-pressed=false] .dot{opacity:.25}
+.dec{padding:14px 16px;border-bottom:1px solid var(--soft)}
 .dec:last-child{border-bottom:0}
-.dec .h{font-weight:600;font-size:14px}
-ul.plain{margin:0;padding-left:18px;color:var(--ink2);font-size:13.5px}
-ul.plain li{margin:4px 0}
-ul.plain b{color:var(--ink);font-weight:600}
+.dec .h{font-weight:600}
+.dec .w{margin-top:3px;max-width:76ch}
+.dec .a{margin-top:3px;font-size:13.5px;color:var(--ink2);max-width:76ch}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 26px;margin-top:14px}
+.how h3{font-size:14.5px;font-weight:600;margin:0 0 3px;display:flex;align-items:center;gap:8px}
+.how p{margin:0;font-size:13.5px;color:var(--ink2)}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink2);max-width:76ch}
+.more{display:block;width:100%;border:0;border-top:1px solid var(--soft);background:none;font:inherit;font-size:13.5px;color:var(--ink);padding:11px;cursor:pointer;border-radius:0 0 8px 8px}
+.more:hover{background:var(--soft)}
+@media (max-width:680px){
+  main{padding:16px 14px 48px}
+  .hero{padding:24px 0 22px}
+  .hero p{font-size:16px}
+  table.stack thead{display:none}
+  table.stack tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:13px 14px;border-bottom:1px solid var(--soft)}
+  table.stack tbody tr:last-child{border-bottom:0}
+  table.stack td{padding:0;border:0;text-align:left;white-space:normal;min-width:0}
+  table.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--ink2);font-weight:400}
+  table.stack td.title{grid-column:1/-1;font-weight:600;margin-bottom:2px}
+  table.stack td.title::before,table.stack td.wide::before{display:none}
+  table.stack td.wide{grid-column:1/-1}
+  table.stack td.gone{display:none}
+  table.stack tr.sep{border-top:1px solid var(--rule)}
+}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <h1>Kripto paper trading paneli</h1>
-    <div class="muted small" id="updated">Yükleniyor…</div>
-  </header>
-  <div class="notice">Buradaki tüm portföyler sanal parayla çalışır; gerçek alım satım yapılmaz. Sonuçlar bir deneyin kaydıdır, yatırım tavsiyesi değildir.</div>
+  <div class="top">
+    <div class="brand">Kripto paper trading paneli</div>
+    <div class="fresh" id="fresh"><i></i><span>Yükleniyor</span></div>
+  </div>
 
-  <div class="cards" id="cards"></div>
+  <div class="hero">
+    <h1 id="headline">Veri yükleniyor</h1>
+    <p id="summary"></p>
+    <div class="note">Buradaki tüm portföyler sanal parayla çalışır; gerçek alım satım yapılmaz. Sonuçlar bir deneyin kaydıdır, yatırım tavsiyesi değildir.</div>
+  </div>
 
-  <section>
-    <div class="bar">
-      <h2>Başlangıçtan bu yana getiri</h2>
+  <div>
+    <div class="head"><div><h2>Portföyler</h2><p class="lead">Üç strateji ve iki kıyas portföyü aynı gün, aynı fiyatlardan başladı.</p></div></div>
+    <div class="sheet scroll" id="portfolios"></div>
+  </div>
+
+  <div class="block">
+    <div class="head"><div><h2>Bot neyi bekliyor</h2><p class="lead">Bir coin, trend ve momentum birlikte olumluya döndüğünde alınır. Günlük sütun ana portföyleri, 4 saatlik sütun kısa vade portföyünü yönetir.</p></div></div>
+    <div class="sheet scroll" id="signals"></div>
+  </div>
+
+  <div class="block">
+    <div class="head">
+      <div><h2>Başlangıçtan bu yana getiri</h2><p class="lead">Bir portföyü gizlemek ya da göstermek için adına bas.</p></div>
       <div class="seg" id="range" role="group" aria-label="Zaman aralığı">
         <button data-d="7" aria-pressed="false">7 gün</button>
         <button data-d="30" aria-pressed="false">30 gün</button>
         <button data-d="0" aria-pressed="true">Tümü</button>
       </div>
     </div>
-    <div id="chart"><div id="tip"></div></div>
-    <div class="legend" id="legend"></div>
-  </section>
+    <div class="sheet"><div id="chart"><div id="tip"></div></div><div class="legend" id="legend"></div></div>
+  </div>
 
-  <section>
-    <h2>Açık pozisyonlar</h2>
-    <div class="scroll" id="positions"></div>
-  </section>
+  <div class="block">
+    <div class="head"><div><h2>Açık pozisyonlar</h2><p class="lead">Strateji portföylerinin şu an elinde tuttuğu coinler.</p></div></div>
+    <div class="sheet scroll" id="positions"></div>
+  </div>
 
-  <section>
-    <div class="bar">
-      <h2>İşlemler</h2>
-      <select id="pf" aria-label="Portföy filtresi"></select>
+  <div class="block">
+    <div class="head">
+      <div><h2>İşlemler</h2><p class="lead">Botun yaptığı her alım ve satım, nedeniyle birlikte.</p></div>
+      <select id="pf" aria-label="Portföy seç"></select>
     </div>
-    <div class="scroll" id="trades"></div>
-  </section>
+    <div class="sheet scroll" id="trades"></div>
+  </div>
 
-  <section>
-    <h2>Kapanan işlemler</h2>
-    <div class="scroll" id="closed"></div>
-  </section>
+  <div class="block">
+    <div class="head"><div><h2>Kapanan işlemler</h2><p class="lead" id="closedLead">Alımdan satıma tamamlanan her pozisyonun sonucu.</p></div></div>
+    <div class="sheet scroll" id="closed"></div>
+  </div>
 
-  <section>
-    <h2>Ajan kararları</h2>
-    <div id="decisions"></div>
-  </section>
+  <div class="block">
+    <div class="head"><div><h2>Ajan kararları</h2><p class="lead">Yapay zekâ ajanı her yeni alımı haberlere bakarak onaylar, yarıya indirir ya da reddeder.</p></div></div>
+    <div class="sheet" id="decisions"></div>
+  </div>
 
-  <section>
+  <div class="block">
     <h2>Portföyler ne yapıyor</h2>
-    <ul class="plain">
-      <li><b>Kurallar (günlük):</b> yükseliş trendindeki coini alır, trend bozulunca nakde döner. Günde bir kez karar verir.</li>
-      <li><b>Kurallar + ajan (günlük):</b> aynı kurallar; her yeni alımı bir yapay zekâ ajanı haberlere bakarak onaylar, yarıya indirir ya da reddeder.</li>
-      <li><b>Kısa vade (4 saatlik):</b> aynı kuralların hızlı sürümü, dört saatte bir karar verir.</li>
-      <li><b>Al-tut:</b> ilk gün alınıp hiç dokunulmayan kıyas portföyleri.</li>
-    </ul>
-    <p class="muted small" style="margin:12px 0 0">Coinler: BTC, ETH, SOL, BNB, XRP. Yalnızca spot, kaldıraç yok. Her işlemde tek yön %0,15 komisyon ve fiyat kayması düşülür. Panel dört saatte bir güncellenir.</p>
-  </section>
+    <div class="how">
+      <div><h3><span class="dot" style="background:var(--s-kurallar)"></span>Kurallar</h3><p>Yükseliş trendindeki coini alır, trend bozulunca nakde döner. Günde bir kez karar verir.</p></div>
+      <div><h3><span class="dot" style="background:var(--s-ajan)"></span>Kurallar + ajan</h3><p>Aynı kurallar. Farkı, her yeni alımın önce bir yapay zekâ ajanından geçmesi; ajan yalnızca riski azaltabilir.</p></div>
+      <div><h3><span class="dot" style="background:var(--s-kisa)"></span>Kısa vade</h3><p>Aynı kuralların hızlı sürümü. Dört saatte bir karar verir, 1.000 dolarla çalışır.</p></div>
+      <div><h3><span class="dot" style="background:var(--s-altut_btc)"></span>Al-tut</h3><p>İlk gün alınıp hiç dokunulmayan kıyas portföyleri. Stratejinin işe yarayıp yaramadığı bunlara bakarak anlaşılır.</p></div>
+    </div>
+  </div>
+
+  <footer>Coinler: BTC, ETH, SOL, BNB, XRP. Yalnızca spot, kaldıraç yok. Her işlemde tek yön %0,15 komisyon ve fiyat kayması düşülür. Fiyatlar Binance'ten alınır, panel dört saatte bir güncellenir.</footer>
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
 const el = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) k === 'class' ? e.className = v : k === 'style' ? e.style.cssText = v : e.setAttribute(k, v);
-  for (const k of kids) e.append(k);
+  for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null && v !== false) k === 'class' ? e.className = v : k === 'style' ? e.style.cssText = v : e.setAttribute(k, v);
+  for (const k of kids) if (k !== null && k !== undefined && k !== '') e.append(k);
   return e;
 };
 const nf = (v, d = 0) => v.toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
 const usd = (v, d = 0) => nf(v, d) + ' $';
-const pct = (v, d = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v) * 100, d) + '%';
+const sign = v => v > 0 ? '+' : v < 0 ? '−' : '';
+const pct = (v, d = 1) => (Math.abs(v) < 0.5 * 10 ** (-d - 2) ? '' : sign(v)) + '%' + nf(Math.abs(v) * 100, d);
 const price = v => v >= 100 ? nf(v, 0) : v >= 1 ? nf(v, 2) : nf(v, 4);
 const cls = v => v > 0.00005 ? 'up' : v < -0.00005 ? 'down' : '';
 const ts = s => Date.parse(s.length <= 10 ? s + 'T00:00:00Z' : s.replace(' ', 'T') + ':00Z');
-const fmtT = (ms, withTime = true) => new Date(ms).toLocaleString('tr-TR', Object.assign(
-  {day: '2-digit', month: 'short', timeZone: 'Europe/Istanbul'}, withTime ? {hour: '2-digit', minute: '2-digit'} : {year: 'numeric'}));
+const TZ = 'Europe/Istanbul';
+const fmtT = (ms, withTime = true) => new Date(ms).toLocaleString('tr-TR', withTime
+  ? {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: TZ}
+  : {day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ});
+const when = s => fmtT(ts(s));
 const color = id => `var(--s-${id})`;
 const dot = id => el('span', {class: 'dot', style: `background:${color(id)}`});
-let D, rangeDays = 0;
+const who = (id, label) => el('span', {class: 'who'}, dot(id), label);
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ve ' + a[a.length - 1];
+const money = v => sign(v) + usd(Math.abs(v), Math.abs(v) < 100 ? 2 : 0);
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+let D, rangeDays = 0, hidden = new Set(), shown = {trades: 25, closed: 15};
 
-function table(heads, rows) {
-  const t = el('table');
-  t.append(el('thead', {}, el('tr', {}, ...heads.map(h => el('th', h.num ? {class: 'num'} : {}, h.t)))));
+function table(heads, rows, opt = {}) {
+  const t = el('table', {class: 'stack'});
+  t.append(el('thead', {}, el('tr', {}, ...heads.map(h => el('th', {class: h.num ? 'num' : ''}, h.t)))));
   const b = el('tbody');
-  rows.forEach(r => b.append(el('tr', {}, ...r.map((c, i) => {
-    const td = el('td', {class: [heads[i].num ? 'num' : '', heads[i].cls || '', c && c.cls || ''].join(' ').trim()});
-    td.append(c && c.node ? c.node : c && c.v !== undefined ? c.v : c ?? '');
-    return td;
+  rows.forEach((r, ri) => b.append(el('tr', {class: opt.sep === ri ? 'sep' : ''}, ...r.map((c, i) => {
+    const o = c !== null && typeof c === 'object' && !(c instanceof Node) ? c : {v: c};
+    const blank = o.v === '' || o.v === null || o.v === undefined;
+    return el('td', {class: [heads[i].num ? 'num' : '', heads[i].cls || '', o.cls || '', blank ? 'gone' : ''].join(' ').trim() || undefined, 'data-l': heads[i].t}, o.v ?? '');
   }))));
   t.append(b);
   return t;
 }
 const empty = msg => el('div', {class: 'empty'}, msg);
+const strat = () => D.portfolios.filter(p => !p.benchmark);
+const byId = id => D.portfolios.find(p => p.id === id);
 
-function renderCards() {
-  const c = $('cards'); c.replaceChildren();
-  D.portfolios.forEach(p => {
-    const held = p.positions.map(x => `${x.coin} %${nf(x.weight * 100)}`).join(', ') || 'Nakitte';
-    c.append(el('div', {class: 'card'},
-      el('div', {class: 'name'}, dot(p.id), p.label),
-      el('div', {class: 'val'}, usd(p.value)),
-      el('div', {class: 'row'}, el('span', {class: 'muted'}, 'Getiri'), el('span', {class: cls(p.ret)}, pct(p.ret))),
-      el('div', {class: 'row'}, el('span', {class: 'muted'}, 'En büyük düşüş'), el('span', {}, pct(Math.min(p.maxdd, 0)))),
-      el('div', {class: 'row'}, el('span', {class: 'muted'}, 'Başlangıç'), el('span', {}, usd(p.initial))),
-      el('div', {class: 'small muted', style: 'margin-top:8px'}, held)));
-  });
+function renderHero() {
+  const held = [...new Set(strat().flatMap(p => p.positions.map(x => x.coin)))];
+  const sig = (D.signals || []).filter(s => s.daily.trend && s.daily.mom).map(s => s.coin);
+  const n = (D.signals || []).length || 5;
+  $('headline').textContent = held.length
+    ? `Bot şu an ${held.length} coinde pozisyonda: ${list(held)}.`
+    : 'Bot şu an nakitte bekliyor.';
+  const s = $('summary'); s.replaceChildren();
+  if (!held.length) s.append(sig.length
+    ? `${list(sig)} için alım sinyali açık; bir sonraki kararda değerlendirilecek. `
+    : `${n} coinin hiçbirinde alım sinyali yok. Piyasa yükselişe döndüğünde ilk alım burada görünecek. `);
+  const k = byId('kurallar'), b = byId('altut_btc');
+  if (k && b) s.append('Kurallar portföyü başlangıçtan beri ', el('b', {class: cls(k.ret)}, pct(k.ret)), ', aynı sürede yalnızca Bitcoin tutmak ', el('b', {class: cls(b.ret)}, pct(b.ret)), ' getirdi.');
+  const age = (Date.now() - Date.parse(D.updated)) / 36e5, f = $('fresh');
+  f.classList.toggle('stale', age > 9);
+  f.lastElementChild.textContent = (age > 9 ? 'Veri gecikmiş, son güncelleme ' : 'Son güncelleme ') + fmtT(Date.parse(D.updated));
+}
+
+function renderPortfolios() {
+  const b = byId('altut_btc');
+  const rows = D.portfolios.map(p => [
+    {v: who(p.id, p.label), cls: 'title'},
+    {v: usd(p.value), cls: 'strong'},
+    {v: pct(p.ret), cls: cls(p.ret)},
+    !p.benchmark && b ? {v: sign(p.ret - b.ret) + nf(Math.abs(p.ret - b.ret) * 100, 1) + ' puan', cls: cls(p.ret - b.ret)} : '',
+    pct(Math.min(p.maxdd, 0)),
+    {v: p.positions.length ? p.positions.map(x => x.coin).join(', ') : 'Nakitte', cls: 'muted'}]);
+  $('portfolios').replaceChildren(table(
+    [{t: 'Portföy'}, {t: 'Değer', num: 1}, {t: 'Getiri', num: 1}, {t: 'Bitcoin\'e fark', num: 1}, {t: 'En büyük düşüş', num: 1}, {t: 'Elinde'}],
+    rows, {sep: D.portfolios.findIndex(p => p.benchmark)}));
+}
+
+function mark(label, on) {
+  const s = sv('svg', {viewBox: '0 0 14 14', 'aria-hidden': 'true'});
+  s.append(sv('path', on ? {d: 'M2.5 7.5l3 3 6-7', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}
+    : {d: 'M3.5 7h7', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round'}));
+  return el('span', {class: 'mark' + (on ? ' on' : ''), title: label + (on ? ' olumlu' : ' olumsuz')}, s, label);
+}
+function renderSignals() {
+  const S = D.signals || [];
+  if (!S.length) return $('signals').replaceChildren(empty('Sinyal durumu bir sonraki güncellemede burada görünecek.'));
+  const both = x => el('span', {}, mark('Trend', x.trend), mark('Momentum', x.mom));
+  $('signals').replaceChildren(table(
+    [{t: 'Coin'}, {t: 'Fiyat', num: 1}, {t: '24 saat', num: 1}, {t: 'Günlük'}, {t: '4 saatlik'}, {t: 'Durum'}],
+    S.map(s => {
+      const d = s.daily.trend && s.daily.mom, k = s.short.trend && s.short.mom;
+      return [{v: s.coin, cls: 'title'}, price(s.price), {v: pct(s.chg24), cls: cls(s.chg24)}, both(s.daily), both(s.short),
+        {v: d && k ? 'Alım sinyali açık' : d ? 'Günlük sinyal açık' : k ? 'Kısa vade sinyali açık' : 'Bekleniyor', cls: d || k ? 'up strong' : 'muted'}];
+    })));
 }
 
 function renderChart() {
   const host = $('chart'), tip = $('tip');
   host.querySelector('svg')?.remove();
-  const W = 1000, H = 380, m = {l: 54, r: 16, t: 12, b: 30};
+  const narrow = host.clientWidth < 560, W = narrow ? 560 : 1000, H = narrow ? 330 : 380, m = {l: 52, r: 14, t: 10, b: 28};
   const all = D.portfolios.map(p => ({id: p.id, label: p.label, pts: p.series.map(([t, v]) => [ts(t), v * 100])}));
-  const tmax = Math.max(...all.flatMap(s => s.pts.map(p => p[0])));
-  const tmin0 = Math.min(...all.flatMap(s => s.pts.map(p => p[0])));
+  const tmax = Math.max(...all.flatMap(s => s.pts.map(p => p[0]))), tmin0 = Math.min(...all.flatMap(s => s.pts.map(p => p[0])));
   const tmin = rangeDays ? Math.max(tmin0, tmax - rangeDays * 864e5) : tmin0;
-  const ser = all.map(s => {
-    const inside = s.pts.filter(p => p[0] >= tmin);
-    const before = s.pts.filter(p => p[0] < tmin).pop();
+  const ser = all.filter(s => !hidden.has(s.id)).map(s => {
+    const inside = s.pts.filter(p => p[0] >= tmin), before = s.pts.filter(p => p[0] < tmin).pop();
     return {...s, pts: before ? [[tmin, before[1]], ...inside] : inside};
   }).filter(s => s.pts.length);
   let lo = Math.min(0, ...ser.flatMap(s => s.pts.map(p => p[1]))), hi = Math.max(0, ...ser.flatMap(s => s.pts.map(p => p[1])));
-  if (hi - lo < 0.5) { hi += 0.25; lo -= 0.25; }
-  const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+  if (hi - lo < 1) { hi += 0.5; lo -= 0.5; }
+  const pad = (hi - lo) * 0.07; lo -= pad; hi += pad;
   const span = Math.max(tmax - tmin, 36e5);
   const x = t => m.l + (t - tmin) / span * (W - m.l - m.r), y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
-  const NS = 'http://www.w3.org/2000/svg';
-  const s = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
-  const svg = s('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Portföylerin başlangıçtan bu yana getirisi'});
-  const step = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100].find(q => (hi - lo) / q <= 6) || 200;
-  const dec = step < 1 ? 1 : 0;
-  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Portföylerin başlangıçtan bu yana getirisi'});
+  const step = [0.2, 0.5, 1, 2, 5, 10, 20, 50, 100].find(q => (hi - lo) / q <= 6) || 200, dec = step < 1 ? 1 : 0;
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) {
     const zero = Math.abs(v) < step / 2;
-    svg.append(s('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: zero ? 'var(--axis)' : 'var(--grid)', 'stroke-width': 1}));
-    const tx = s('text', {x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--ink2)'});
-    tx.textContent = zero ? '0%' : pct(v / 100, dec); svg.append(tx);
+    svg.append(sv('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: zero ? 'var(--axis)' : 'var(--grid)', 'stroke-width': 1}));
+    const tx = sv('text', {x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--ink2)'});
+    tx.textContent = zero ? '%0' : pct(v / 100, dec); svg.append(tx);
   }
-  const nx = 5;
+  const nx = narrow ? 3 : 5, short = span < 4 * 864e5;
   for (let i = 0; i <= nx; i++) {
     const t = tmin + span * i / nx;
-    const tx = s('text', {x: x(t), y: H - 8, 'text-anchor': i === 0 ? 'start' : i === nx ? 'end' : 'middle', 'font-size': 12, fill: 'var(--ink2)'});
-    tx.textContent = fmtT(t, span < 4 * 864e5).replace(/ \d{4}$/, ''); svg.append(tx);
+    const tx = sv('text', {x: x(t), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === nx ? 'end' : 'middle', 'font-size': 12, fill: 'var(--ink2)'});
+    tx.textContent = new Date(t).toLocaleString('tr-TR', short ? {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: TZ} : {day: 'numeric', month: 'short', timeZone: TZ});
+    svg.append(tx);
   }
-  ser.forEach(q => {
-    if (q.pts.length === 1) svg.append(s('circle', {cx: x(q.pts[0][0]), cy: y(q.pts[0][1]), r: 4, fill: color(q.id)}));
-    else svg.append(s('path', {d: q.pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join(''),
-      fill: 'none', stroke: color(q.id), 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
-  });
-  const cross = s('line', {y1: m.t, y2: H - m.b, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden'});
-  const marks = ser.map(q => s('circle', {r: 4, fill: color(q.id), stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden'}));
+  ser.forEach(q => svg.append(q.pts.length === 1
+    ? sv('circle', {cx: x(q.pts[0][0]), cy: y(q.pts[0][1]), r: 4, fill: color(q.id)})
+    : sv('path', {d: q.pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join(''), fill: 'none', stroke: color(q.id), 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'})));
+  const cross = sv('line', {y1: m.t, y2: H - m.b, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden'});
+  const marks = ser.map(q => sv('circle', {r: 4.5, fill: color(q.id), stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden'}));
   svg.append(cross, ...marks);
   const move = ev => {
     const r = svg.getBoundingClientRect(), px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) / r.width * W;
     const t = Math.min(tmax, Math.max(tmin, tmin + (px - m.l) / (W - m.l - m.r) * span));
     cross.setAttribute('x1', x(t)); cross.setAttribute('x2', x(t)); cross.setAttribute('visibility', 'visible');
     tip.replaceChildren(el('div', {class: 't'}, fmtT(t)));
-    ser.forEach((q, i) => {
-      const p = q.pts.filter(p => p[0] <= t).pop();
-      if (!p) { marks[i].setAttribute('visibility', 'hidden'); return; }
-      marks[i].setAttribute('cx', x(t)); marks[i].setAttribute('cy', y(p[1])); marks[i].setAttribute('visibility', 'visible');
-      tip.append(el('div', {class: 'r'}, el('span', {}, dot(q.id), q.label), el('span', {}, pct(p[1] / 100, 2))));
+    const at = ser.map((q, i) => ({q, i, p: q.pts.filter(p => p[0] <= t).pop()}));
+    at.filter(o => o.p).sort((a, b) => b.p[1] - a.p[1]).forEach(({q, p}) =>
+      tip.append(el('div', {class: 'r'}, who(q.id, q.label), el('span', {}, pct(p[1] / 100, 2)))));
+    at.forEach(({i, p}) => {
+      marks[i].setAttribute('visibility', p ? 'visible' : 'hidden');
+      if (p) { marks[i].setAttribute('cx', x(t)); marks[i].setAttribute('cy', y(p[1])); }
     });
     tip.style.display = 'block';
-    const left = (x(t) / W) * r.width;
-    tip.style.left = Math.min(Math.max(left + 12, 0), r.width - tip.offsetWidth - 4) + 'px';
-    if (left + 12 + tip.offsetWidth > r.width) tip.style.left = Math.max(left - tip.offsetWidth - 12, 0) + 'px';
-    tip.style.top = '8px';
+    const left = 10 + (x(t) / W) * r.width, room = host.clientWidth;
+    tip.style.left = (left + 14 + tip.offsetWidth > room ? Math.max(left - tip.offsetWidth - 14, 4) : left + 14) + 'px';
+    tip.style.top = '18px';
   };
   const leave = () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); marks.forEach(c => c.setAttribute('visibility', 'hidden')); };
-  svg.addEventListener('mousemove', move); svg.addEventListener('touchmove', move, {passive: true});
-  svg.addEventListener('touchstart', move, {passive: true}); svg.addEventListener('mouseleave', leave);
+  svg.addEventListener('mousemove', move); svg.addEventListener('touchstart', move, {passive: true});
+  svg.addEventListener('touchmove', move, {passive: true}); svg.addEventListener('mouseleave', leave); svg.addEventListener('touchend', leave);
   host.prepend(svg);
-  $('legend').replaceChildren(...all.map(q => el('span', {}, dot(q.id), q.label)));
+  $('legend').replaceChildren(...all.map(q => {
+    const b = el('button', {'aria-pressed': String(!hidden.has(q.id)), type: 'button'}, dot(q.id), q.label);
+    b.addEventListener('click', () => { if (hidden.has(q.id)) hidden.delete(q.id); else if (hidden.size < all.length - 1) hidden.add(q.id); renderChart(); });
+    return b;
+  }));
 }
 
 function renderPositions() {
   const rows = [];
-  D.portfolios.filter(p => !p.benchmark).forEach(p => p.positions.forEach(x => rows.push([
-    {node: el('span', {style: 'display:inline-flex;align-items:center;gap:8px'}, dot(p.id), p.label)},
-    x.coin, x.opened ? fmtT(ts(x.opened), x.opened.length > 10) : '',
-    usd(x.value), '%' + nf(x.weight * 100), x.avg_price ? price(x.avg_price) : '', price(x.price),
-    {v: `${usd(x.pnl)} (${pct(x.pnl_pct)})`, cls: cls(x.pnl)}])));
+  strat().forEach(p => p.positions.forEach(x => rows.push([
+    {v: el('span', {class: 'who'}, el('b', {}, x.coin), who(p.id, p.label)), cls: 'title'},
+    x.opened ? when(x.opened) : '', usd(x.value, x.value < 100 ? 2 : 0), '%' + nf(x.weight * 100),
+    x.avg_price ? price(x.avg_price) : '', price(x.price),
+    {v: `${money(x.pnl)} (${pct(x.pnl_pct)})`, cls: cls(x.pnl)}])));
   $('positions').replaceChildren(rows.length ? table(
-    [{t: 'Portföy'}, {t: 'Coin'}, {t: 'Açılış'}, {t: 'Değer', num: 1}, {t: 'Ağırlık', num: 1}, {t: 'Ort. maliyet', num: 1}, {t: 'Güncel fiyat', num: 1}, {t: 'Kâr / zarar', num: 1}], rows)
-    : empty('Şu an açık pozisyon yok; strateji portföyleri nakitte bekliyor. Kurallar yükseliş trendi görünce ilk alım burada görünecek.'));
+    [{t: 'Pozisyon'}, {t: 'Açılış'}, {t: 'Değer', num: 1}, {t: 'Portföydeki payı', num: 1}, {t: 'Ortalama maliyet', num: 1}, {t: 'Güncel fiyat', num: 1}, {t: 'Kâr / zarar', num: 1}], rows)
+    : empty('Şu an açık pozisyon yok. Strateji portföyleri nakitte; bot bir coin aldığında giriş fiyatı ve anlık kâr ya da zararıyla burada listelenir.'));
 }
 
+function moreBtn(key, total, render) {
+  if (total <= shown[key]) return '';
+  const b = el('button', {class: 'more', type: 'button'}, `Daha fazla göster (${total - shown[key]} işlem daha)`);
+  b.addEventListener('click', () => { shown[key] += 50; render(); });
+  return b;
+}
 function renderTrades() {
   const f = $('pf').value;
-  const list = D.trades.filter(t => f === 'all' ? !t.pid.startsWith('altut') : t.pid === f).slice(0, 120);
-  $('trades').replaceChildren(list.length ? table(
-    [{t: 'Zaman'}, {t: 'Portföy'}, {t: 'Coin'}, {t: 'Yön'}, {t: 'Tutar', num: 1}, {t: 'Fiyat', num: 1}, {t: 'Neden', cls: 'why'}],
-    list.map(t => [fmtT(ts(t.t), t.t.length > 10),
-      {node: el('span', {style: 'display:inline-flex;align-items:center;gap:8px;white-space:nowrap'}, dot(t.pid), t.portfolio)},
-      t.coin, {node: el('span', {class: 'tag ' + (t.side === 'AL' ? 'buy' : 'sell')}, t.side === 'AL' ? 'Alım' : 'Satım')},
-      usd(t.amount, t.amount < 100 ? 2 : 0), price(t.price), t.why || '']))
-    : empty('Henüz işlem yok. Bot bir alım ya da satım yaptığında zamanı, tutarı, fiyatı ve nedeniyle burada listelenir.'));
+  const all = D.trades.filter(t => f === 'all' ? !t.pid.startsWith('altut') : t.pid === f), rows = all.slice(0, shown.trades);
+  $('trades').replaceChildren(...(rows.length ? [table(
+    [{t: 'İşlem'}, {t: 'Zaman'}, {t: 'Portföy'}, {t: 'Tutar', num: 1}, {t: 'Fiyat', num: 1}, {t: 'Neden', cls: 'why wide'}],
+    rows.map(t => [
+      {v: el('span', {class: 'who nowrap'}, el('span', {class: 'side ' + (t.side === 'AL' ? 'up' : 'down')}, t.side === 'AL' ? 'Alım' : 'Satım'), el('b', {}, t.coin)), cls: 'title'},
+      {v: when(t.t), cls: 'nowrap'}, {v: who(t.pid, t.portfolio), cls: 'nowrap'},
+      usd(t.amount, t.amount < 100 ? 2 : 0), price(t.price), t.why || ''])), moreBtn('trades', all.length, renderTrades)]
+    : [empty('Henüz işlem yok. Bot bir alım ya da satım yaptığında zamanı, tutarı, fiyatı ve nedeniyle burada listelenir.')]));
 }
 
 function renderClosed() {
-  const list = D.closed.filter(c => !c.pid.startsWith('altut')).slice(0, 80);
-  $('closed').replaceChildren(list.length ? table(
-    [{t: 'Portföy'}, {t: 'Coin'}, {t: 'Açılış'}, {t: 'Kapanış'}, {t: 'Süre', num: 1}, {t: 'Yatırılan', num: 1}, {t: 'Sonuç', num: 1}],
-    list.map(c => {
+  const all = D.closed.filter(c => !c.pid.startsWith('altut')), rows = all.slice(0, shown.closed);
+  if (all.length) {
+    const wins = all.filter(c => c.pnl > 0).length, total = all.reduce((a, c) => a + c.pnl, 0);
+    $('closedLead').textContent = `${all.length} işlem kapandı, ${wins} tanesi kârla. Toplam sonuç ${money(total)}. Trend takibinde işlemlerin çoğunun küçük zararla, azının büyük kârla kapanması olağandır.`;
+  }
+  $('closed').replaceChildren(...(rows.length ? [table(
+    [{t: 'Pozisyon'}, {t: 'Açılış'}, {t: 'Kapanış'}, {t: 'Süre', num: 1}, {t: 'Yatırılan', num: 1}, {t: 'Sonuç', num: 1}],
+    rows.map(c => {
       const h = (ts(c.closed) - ts(c.opened)) / 36e5;
-      return [{node: el('span', {style: 'display:inline-flex;align-items:center;gap:8px;white-space:nowrap'}, dot(c.pid), c.portfolio)},
-        c.coin, fmtT(ts(c.opened), c.opened.length > 10), fmtT(ts(c.closed), c.closed.length > 10),
+      return [{v: el('span', {class: 'who'}, el('b', {}, c.coin), who(c.pid, c.portfolio)), cls: 'title'}, when(c.opened), when(c.closed),
         h < 48 ? nf(h) + ' saat' : nf(h / 24) + ' gün', usd(c.invested, c.invested < 100 ? 2 : 0),
-        {v: `${usd(c.pnl, Math.abs(c.pnl) < 100 ? 2 : 0)} (${pct(c.pnl_pct)})`, cls: cls(c.pnl)}];
-    }))
-    : empty('Henüz kapanan işlem yok.'));
+        {v: `${money(c.pnl)} (${pct(c.pnl_pct)})`, cls: cls(c.pnl)}];
+    })), moreBtn('closed', all.length, renderClosed)]
+    : [empty('Henüz kapanan işlem yok. Bir pozisyon satıldığında kaç gün sürdüğü ve ne kazandırdığı burada görünür.')]));
 }
 
 function renderDecisions() {
-  const names = {onay: 'Onay', yarim: 'Yarıya indirildi', ret: 'Reddedildi'};
+  const names = {onay: 'onaylandı', yarim: 'yarıya indirildi', ret: 'reddedildi'};
   $('decisions').replaceChildren(...(D.decisions.length ? D.decisions.slice(0, 30).map(d => el('div', {class: 'dec'},
-    el('div', {class: 'h'}, `${fmtT(ts(d.t), false)} · ${d.coin} · ${names[d.decision] || d.decision}`),
-    el('div', {class: 'small'}, d.why || (d.error ? 'Ajana ulaşılamadı; kurallar olduğu gibi uygulandı.' : '')),
-    d.against ? el('div', {class: 'small muted'}, 'Karşı görüşler: ' + d.against) : ''))
-    : [empty('Henüz ajan kararı yok. Ajan yalnızca kurallar yeni bir alım önerdiğinde devreye girer.')]));
+    el('div', {class: 'h'}, `${d.coin} alımı ${names[d.decision] || d.decision}`, el('span', {class: 'muted', style: 'font-weight:400;margin-left:10px'}, fmtT(ts(d.t), false))),
+    el('div', {class: 'w'}, d.why || (d.error ? 'Ajana ulaşılamadı; kurallar olduğu gibi uygulandı.' : '')),
+    d.against ? el('div', {class: 'a'}, 'Karşı görüşler: ' + d.against) : ''))
+    : [empty('Henüz ajan kararı yok. Ajan yalnızca kurallar yeni bir alım önerdiğinde devreye girer; kararı gerekçesi ve karşı görüşleriyle burada yayımlanır.')]));
 }
 
 function render() {
-  const age = (Date.now() - Date.parse(D.updated)) / 36e5;
-  $('updated').textContent = `Son güncelleme: ${fmtT(Date.parse(D.updated))} (Türkiye saati)` + (age > 9 ? ' · veri gecikmiş olabilir' : '');
-  const sel = $('pf');
-  sel.replaceChildren(el('option', {value: 'all'}, 'Strateji portföyleri'), ...D.portfolios.map(p => el('option', {value: p.id}, p.label)));
-  renderCards(); renderChart(); renderPositions(); renderTrades(); renderClosed(); renderDecisions();
+  $('pf').replaceChildren(el('option', {value: 'all'}, 'Tüm strateji portföyleri'), ...D.portfolios.map(p => el('option', {value: p.id}, p.label)));
+  renderHero(); renderPortfolios(); renderSignals(); renderChart(); renderPositions(); renderTrades(); renderClosed(); renderDecisions();
 }
-
 $('range').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   rangeDays = +b.dataset.d;
-  $('range').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('range').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   renderChart();
 });
-$('pf').addEventListener('change', renderTrades);
-fetch('data.json?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+$('pf').addEventListener('change', () => { shown.trades = 25; renderTrades(); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => D && renderChart(), 150); });
+const src = new URLSearchParams(location.search).get('veri') || 'data.json';
+fetch((/^[\w.-]+\.json$/.test(src) ? src : 'data.json') + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => { D = d; render(); })
-  .catch(() => { $('updated').textContent = 'Veri yüklenemedi. Birkaç dakika sonra yeniden deneyin.'; });
+  .catch(() => {
+    $('headline').textContent = 'Veri yüklenemedi';
+    $('summary').textContent = 'Sayfayı birkaç dakika sonra yenileyin. Panel dört saatte bir güncellenir.';
+    $('fresh').classList.add('stale'); $('fresh').lastElementChild.textContent = 'Bağlantı kurulamadı';
+  });
 </script>
 </body>
 </html>
