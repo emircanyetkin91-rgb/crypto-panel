@@ -56,8 +56,9 @@ main{max-width:1060px;margin:0 auto;padding:22px 20px 64px}
 .duo{display:flex;flex-wrap:wrap;gap:28px}
 .duo>.main{flex:999 1 560px;min-width:0}
 .duo>.aside{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:28px}
-.ai{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
-.ai .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ai{padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 44px}
+.ai>.muted{flex:1 1 280px}
+.ai .g{display:flex;gap:36px}
 .ai .k{font-size:12.5px;color:var(--ink2)}
 .sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .sig{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
@@ -197,8 +198,8 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
     <div class="sheet" id="balances"></div>
   </div>
 
-  <div class="block duo">
-    <div class="main">
+  <div class="block">
+    <div>
       <div class="head">
         <div><h2>Başlangıçtan bu yana getiri</h2><p class="lead">Bir portföyü gizlemek ya da göstermek için adına bas.</p></div>
         <div class="seg" id="range" role="group" aria-label="Zaman aralığı">
@@ -209,12 +210,11 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
       </div>
       <div class="sheet"><div id="chart"><div id="tip"></div></div><div class="legend" id="legend"></div></div>
     </div>
-    <div class="aside">
-      <div class="fill">
-        <div class="head"><div><h2>Yapay zekâ harcaması</h2><p class="lead">Ajanın haber okuyup karar vermek için kullandığı API ücreti.</p></div></div>
-        <div class="sheet ai" id="ai"></div>
-      </div>
-    </div>
+  </div>
+
+  <div class="block">
+    <div class="head"><div><h2>Yapay zekâ harcaması</h2><p class="lead">Ajanın haber okuyup karar vermek için kullandığı API ücreti.</p></div></div>
+    <div class="sheet ai" id="ai"></div>
   </div>
 
   <div class="block">
