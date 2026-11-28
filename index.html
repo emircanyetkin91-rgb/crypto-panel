@@ -35,21 +35,24 @@ main{max-width:1060px;margin:0 auto;padding:22px 20px 64px}
 .hero p{margin:14px 0 0;font-size:17px;line-height:1.5;color:var(--ink2);max-width:62ch}
 .hero p b{color:var(--ink);font-weight:600}
 .hero p b.up{color:var(--pos)}.hero p b.down{color:var(--neg)}
-.herow{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:flex-end;justify-content:space-between}
+.herow{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;justify-content:space-between}
 .herow>div:first-child{flex:1 1 520px;min-width:0}
-.total{flex:0 1 320px;display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.total{flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;gap:4px;padding:20px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
 .total .k{font-size:13px;color:var(--ink2)}
+.total .big{font-size:42px;line-height:1.1}
+.cta{display:block;text-align:center;margin-top:14px;padding:12px;border-radius:7px;background:var(--ink);color:var(--surface);font-weight:600;text-decoration:none}
 .big{font-size:30px;font-weight:700;letter-spacing:-.01em}
 .bar{height:8px;border-radius:4px;overflow:hidden;display:flex;background:var(--soft)}
 .bar>i{display:block;height:100%}
 .split{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink2)}
 .split b{color:var(--ink);font-weight:600}
-.bal{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 18px;border-top:1px solid var(--soft)}
+.bal{display:grid;grid-template-columns:minmax(180px,1.2fr) 110px 76px minmax(220px,2fr);align-items:center;gap:10px 20px;padding:14px 18px;border-top:1px solid var(--soft)}
 .bal:first-child{border-top:0}
-.bal .n{flex:1 1 210px;min-width:0;font-weight:600}
-.bal .v{flex:0 0 110px;text-align:right;font-weight:700}
-.bal .r{flex:0 0 72px;text-align:right}
-.bal .s{flex:2 1 260px;display:flex;flex-direction:column;gap:5px}
+.bal .n{min-width:0;font-weight:600}
+.bal .v{text-align:right;font-weight:700}
+.bal .r{text-align:right}
+.bal .s{display:flex;flex-direction:column;gap:5px}
+@media (max-width:680px){.bal{grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px;padding:14px}.bal .s{grid-column:1/-1}.total{max-width:none}.herow{align-items:stretch}}
 .duo{display:flex;flex-wrap:wrap;gap:28px}
 .duo>.main{flex:999 1 560px;min-width:0}
 .duo>.aside{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:28px}
@@ -186,7 +189,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
   </div>
 
   <div>
-    <div class="head"><div><h2>Bakiyeler</h2><p class="lead">Her portföyün parası şu an nerede duruyor. Çubuğun dolu kısmı coin, boş kısmı nakit.</p></div></div>
+    <div class="head"><div><h2>Diğer portföyler</h2><p class="lead">Ana portföyle kıyaslamak için çalışan deneme ve al-tut portföyleri. Her biri ayrı bir sanal hesaptır.</p></div></div>
     <div class="sheet" id="balances"></div>
   </div>
 
@@ -240,7 +243,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
   <div class="block">
     <h2>Portföyler ne yapıyor</h2>
     <div class="how">
-      <div><h3><span class="dot" style="background:var(--s-kurallar)"></span>Kurallar</h3><p>Yükseliş trendindeki coini alır, trend bozulunca nakde döner. Günde bir kez karar verir.</p></div>
+      <div><h3><span class="dot" style="background:var(--s-kurallar)"></span>Ana portföy</h3><p>Yükseliş trendindeki coini alır, trend bozulunca nakde döner. Günde bir kez karar verir.</p></div>
       <div><h3><span class="dot" style="background:var(--s-ajan)"></span>Kurallar + ajan</h3><p>Aynı kurallar. Farkı, her yeni alımın önce bir yapay zekâ ajanından geçmesi; ajan yalnızca riski azaltabilir.</p></div>
       <div><h3><span class="dot" style="background:var(--s-agresif)"></span>Agresif</h3><p>Kurallarla aynı anda alır ve satar, ama pozisyonları küçültmez. Yükselişte daha çok kazanır, düşüşte daha çok kaybeder.</p></div>
       <div><h3><span class="dot" style="background:var(--s-kisa)"></span>Kısa vade</h3><p>Aynı kuralların hızlı sürümü. Dört saatte bir karar verir, 1.000 dolarla çalışır.</p></div>
@@ -310,11 +313,16 @@ function renderHero() {
     ? `${list(sig)} için alım sinyali açık; bir sonraki kararda değerlendirilecek. `
     : `${n} coinin hiçbirinde alım sinyali yok. Piyasa yükselişe döndüğünde ilk alım burada görünecek. `);
   const k = byId('kurallar'), b = byId('altut_btc');
-  if (k && b) s.append('Kurallar portföyü başlangıçtan beri ', el('b', {class: cls(k.ret)}, pct(k.ret)), ', aynı sürede yalnızca Bitcoin tutmak ', el('b', {class: cls(b.ret)}, pct(b.ret)), ' getirdi.');
-  const tv = strat().reduce((a, p) => a + p.value, 0), tc = strat().reduce((a, p) => a + p.cash, 0);
-  $('total').replaceChildren(el('div', {class: 'k'}, 'Strateji portföylerinin toplamı'), el('div', {class: 'big'}, usd(tv)),
-    el('div', {class: 'bar', style: 'height:10px;border-radius:5px;margin:6px 0 4px'}, el('i', {style: `width:${(tv - tc) / tv * 100}%;background:var(--ink)`})),
-    el('div', {class: 'split', style: 'font-size:13px'}, el('span', {}, 'Coinde ', el('b', {}, usd(tv - tc))), el('span', {}, 'Nakitte ', el('b', {}, usd(tc)))));
+  if (k && b) s.append('Ana portföy başlangıçtan beri ', el('b', {class: cls(k.ret)}, pct(k.ret)), ', aynı sürede yalnızca Bitcoin tutmak ', el('b', {class: cls(b.ret)}, pct(b.ret)), ' getirdi.');
+  const inv = k.invested ?? (k.value - k.cash), diff = k.ret - b.ret;
+  $('total').replaceChildren(
+    el('div', {class: 'pname'}, dot('kurallar'), 'Ana portföy'),
+    el('div', {class: 'big'}, usd(k.value)),
+    el('div', {class: 'facts', style: 'font-size:14px;margin:0 0 8px'}, el('span', {class: cls(k.ret), style: 'font-weight:600'}, pct(k.ret) + ' başlangıçtan beri'),
+      el('span', {}, 'Bitcoin\'e göre ', el('b', {class: cls(diff)}, sign(diff) + nf(Math.abs(diff) * 100, 1) + ' puan'))),
+    el('div', {class: 'bar', style: 'height:12px;border-radius:6px'}, el('i', {style: `width:${Math.max(0, Math.min(100, inv / k.value * 100))}%;background:${color('kurallar')}`})),
+    el('div', {class: 'split', style: 'font-size:13.5px;margin-top:6px'}, el('span', {}, 'Coinde ', el('b', {}, usd(inv))), el('span', {}, 'Nakitte ', el('b', {}, usd(k.cash)))),
+    el('a', {class: 'cta', href: '#ana'}, 'Ana portföyün ayrıntıları'));
   const age = (Date.now() - Date.parse(D.updated)) / 36e5, f = $('fresh');
   f.classList.toggle('stale', age > 9);
   f.lastElementChild.textContent = (age > 9 ? 'Veri gecikmiş, son güncelleme ' : 'Son güncelleme ') + fmtT(Date.parse(D.updated));
@@ -368,7 +376,7 @@ function route() {
 addEventListener('hashchange', route);
 
 function renderPortfolios() {
-  $('balances').replaceChildren(...D.portfolios.map(p => {
+  $('balances').replaceChildren(...D.portfolios.filter(p => p.id !== 'kurallar').map(p => {
     const inv = p.invested ?? (p.value - p.cash), share = Math.max(0, Math.min(100, inv / p.value * 100));
     return el('div', {class: 'bal'},
       el('div', {class: 'n'}, LINKS[p.id] ? el('span', {class: 'who'}, dot(p.id), el('a', {class: 'plink', href: '#' + LINKS[p.id]}, p.label)) : who(p.id, p.label)),
