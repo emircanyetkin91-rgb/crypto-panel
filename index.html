@@ -63,6 +63,19 @@ main{max-width:1060px;margin:0 auto;padding:22px 20px 64px}
 .sig .st{font-size:13px;font-weight:600;color:var(--ink2);text-align:right}
 .sig .st.on{color:var(--pos)}
 .sig .sub{display:block;font-weight:400;font-size:12px;color:var(--ink2)}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none;min-height:44px}
+.back svg{width:16px;height:16px}
+.pname{display:flex;align-items:center;gap:10px;font-weight:600}
+.pname .dot{width:12px;height:12px}
+.huge{font-size:clamp(38px,6vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.025em;margin-top:10px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px;font-size:16px;color:var(--ink2)}
+.facts b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+@media (max-width:680px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats .k{font-size:12.5px;color:var(--ink2)}
+.stats .x{font-size:20px;font-weight:700}
+a.plink{color:var(--ink);text-underline-offset:3px}
+[hidden]{display:none!important}
 .note{margin:18px 0 0;font-size:13px;color:var(--ink2);max-width:70ch}
 h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0}
 .lead{margin:4px 0 0;font-size:13.5px;color:var(--ink2);max-width:68ch}
@@ -95,9 +108,9 @@ select{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);
 button:focus-visible,select:focus-visible{outline:2px solid var(--s-kurallar);outline-offset:2px}
 #chart{position:relative;padding:14px 10px 4px}
 #chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
-#tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--rule);border-radius:7px;padding:9px 11px;font-size:12.5px;box-shadow:0 6px 18px rgba(20,32,28,.14);display:none;min-width:206px;z-index:2}
-#tip .t{color:var(--ink2);margin-bottom:5px}
-#tip .r{display:flex;justify-content:space-between;gap:16px;line-height:1.65}
+#tip,.tipbox{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--rule);border-radius:7px;padding:9px 11px;font-size:12.5px;box-shadow:0 6px 18px rgba(20,32,28,.14);display:none;min-width:206px;z-index:2}
+#tip .t,.tipbox .t{color:var(--ink2);margin-bottom:5px}
+#tip .r,.tipbox .r{display:flex;justify-content:space-between;gap:16px;line-height:1.65}
 .legend{display:flex;flex-wrap:wrap;gap:4px 6px;padding:6px 12px 14px}
 .legend button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;font:inherit;font-size:13px;color:var(--ink);padding:5px 8px;border-radius:6px;cursor:pointer}
 .legend button:hover{background:var(--soft)}
@@ -138,6 +151,32 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
     <div class="fresh" id="fresh"><i></i><span>Yükleniyor</span></div>
   </div>
 
+  <div id="detail" hidden>
+    <div class="hero" style="padding-bottom:24px">
+      <div id="dName"></div>
+      <div id="dValue"></div>
+      <div class="facts" id="dFacts"></div>
+      <p id="dDesc" style="margin:14px 0 0;color:var(--ink2);max-width:64ch"></p>
+    </div>
+    <div class="sheet" style="padding:18px">
+      <div class="bar" style="height:14px;border-radius:7px" id="dBar"></div>
+      <div class="stats" id="dStats"></div>
+    </div>
+    <div class="block">
+      <div class="head"><div><h2>Coin bakiyeleri</h2><p class="lead">Bu portföyün elinde tuttuğu coinler.</p></div></div>
+      <div class="sheet scroll" id="dHold"></div>
+    </div>
+    <div class="block">
+      <div class="head"><div><h2>Getiri: bu portföy ve Bitcoin</h2><p class="lead">Aynı gün başlayan Bitcoin al-tut portföyüyle karşılaştırma.</p></div></div>
+      <div class="sheet"><div id="dChart" style="position:relative;padding:14px 10px 4px"><div id="dTip" class="tipbox"></div></div><div class="legend" id="dLegend"></div></div>
+    </div>
+    <div class="block">
+      <div class="head"><div><h2>Bu portföyün işlemleri</h2><p class="lead">En yeni işlem üstte.</p></div></div>
+      <div class="sheet scroll" id="dTrades"></div>
+    </div>
+  </div>
+
+  <div id="overview">
   <div class="hero">
     <div class="herow">
       <div><h1 id="headline">Veri yükleniyor</h1><p id="summary"></p></div>
@@ -207,6 +246,8 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
       <div><h3><span class="dot" style="background:var(--s-kisa)"></span>Kısa vade</h3><p>Aynı kuralların hızlı sürümü. Dört saatte bir karar verir, 1.000 dolarla çalışır.</p></div>
       <div><h3><span class="dot" style="background:var(--s-altut_btc)"></span>Al-tut</h3><p>İlk gün alınıp hiç dokunulmayan kıyas portföyleri. Stratejinin işe yarayıp yaramadığı bunlara bakarak anlaşılır.</p></div>
     </div>
+  </div>
+
   </div>
 
   <footer>Coinler: BTC, ETH, SOL, BNB, XRP. Yalnızca spot, kaldıraç yok. Her işlemde tek yön %0,15 komisyon ve fiyat kayması düşülür. Fiyatlar Binance'ten alınır, panel dört saatte bir güncellenir.</footer>
@@ -279,11 +320,58 @@ function renderHero() {
   f.lastElementChild.textContent = (age > 9 ? 'Veri gecikmiş, son güncelleme ' : 'Son güncelleme ') + fmtT(Date.parse(D.updated));
 }
 
+const LINKS = {kurallar: 'ana', agresif: 'agresif'};
+const DESC = {
+  kurallar: 'Ana portföy kurallarla çalışır: yükseliş trendindeki coini alır, trend bozulunca nakde döner. Oynak dönemlerde pozisyonları küçülterek düşüşleri sınırlar.',
+  agresif: 'Agresif portföy ana portföyle aynı gün alır ve satar, ama pozisyonları küçültmez. Yükselişte daha çok kazanır, düşüşte daha çok kaybeder.'};
+
+function renderDetail(pid) {
+  const p = byId(pid), b = byId('altut_btc');
+  if (!p) return;
+  document.title = p.label + ' · Kripto paper trading paneli';
+  const back = el('a', {class: 'back', href: '#'});
+  back.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  back.append('Panele dön');
+  $('dName').replaceChildren(back);
+  $('dValue').replaceChildren(el('div', {class: 'pname', style: 'margin-top:14px'}, dot(p.id), p.label), el('div', {class: 'huge'}, usd(p.value)));
+  const diff = p.ret - b.ret, inv = p.invested ?? (p.value - p.cash), st = p.stats || {};
+  $('dFacts').replaceChildren(el('span', {class: cls(p.ret), style: 'font-weight:600'}, pct(p.ret) + ' başlangıçtan beri'),
+    el('span', {}, 'Bitcoin\'e göre ', el('b', {class: cls(diff)}, sign(diff) + nf(Math.abs(diff) * 100, 1) + ' puan')),
+    el('span', {}, 'En büyük düşüş ', el('b', {}, pct(Math.min(p.maxdd, 0)))));
+  $('dDesc').textContent = DESC[pid] || '';
+  $('dBar').replaceChildren(el('i', {style: `width:${Math.max(0, Math.min(100, inv / p.value * 100))}%;background:${color(p.id)}`}));
+  const stat = (k, v) => el('div', {}, el('div', {class: 'k'}, k), el('div', {class: 'x'}, v));
+  $('dStats').replaceChildren(stat('Coinde', usd(inv)), stat('Nakitte', usd(p.cash)), stat('Başlangıç', usd(p.initial)),
+    stat('Kapanan işlem', st.closed ? `${st.closed} (${st.wins} kârlı)` : '0'));
+  const qty = q => nf(q, q < 1 ? 4 : q < 100 ? 2 : 0);
+  $('dHold').replaceChildren(p.positions.length ? table(
+    [{t: 'Coin'}, {t: 'Açılış'}, {t: 'Adet', num: 1}, {t: 'Değer', num: 1}, {t: 'Pay', num: 1}, {t: 'Ortalama maliyet', num: 1}, {t: 'Güncel fiyat', num: 1}, {t: 'Kâr / zarar', num: 1}],
+    p.positions.map(x => [{v: x.coin, cls: 'title strong'}, x.opened ? when(x.opened) : '', x.qty !== undefined ? qty(x.qty) : '', usd(x.value),
+      '%' + nf(x.weight * 100), x.avg_price ? price(x.avg_price) : '', price(x.price), {v: `${money(x.pnl)} (${pct(x.pnl_pct)})`, cls: cls(x.pnl)}]))
+    : empty('Bu portföy şu an tamamen nakitte. Bir coin aldığında adedi, maliyeti ve anlık kâr ya da zararıyla burada görünür.'));
+  renderChart({host: 'dChart', tip: 'dTip', legend: 'dLegend', ids: [pid, 'altut_btc']});
+  const tr = D.trades.filter(t => t.pid === pid).slice(0, 60);
+  $('dTrades').replaceChildren(tr.length ? table(
+    [{t: 'İşlem'}, {t: 'Zaman'}, {t: 'Tutar', num: 1}, {t: 'Fiyat', num: 1}, {t: 'Neden', cls: 'why wide'}],
+    tr.map(t => [{v: el('span', {class: 'who nowrap'}, el('span', {class: 'side ' + (t.side === 'AL' ? 'up' : 'down')}, t.side === 'AL' ? 'Alım' : 'Satım'), el('b', {}, t.coin)), cls: 'title'},
+      {v: when(t.t), cls: 'nowrap'}, usd(t.amount, t.amount < 100 ? 2 : 0), price(t.price), t.why || '']))
+    : empty('Bu portföy henüz işlem yapmadı.'));
+}
+
+function route() {
+  if (!D) return;
+  const key = location.hash.slice(1), pid = Object.keys(LINKS).find(k => LINKS[k] === key);
+  $('detail').hidden = !pid; $('overview').hidden = !!pid;
+  if (pid) { renderDetail(pid); scrollTo(0, 0); }
+  else { document.title = 'Kripto paper trading paneli'; renderChart(); }
+}
+addEventListener('hashchange', route);
+
 function renderPortfolios() {
   $('balances').replaceChildren(...D.portfolios.map(p => {
     const inv = p.invested ?? (p.value - p.cash), share = Math.max(0, Math.min(100, inv / p.value * 100));
     return el('div', {class: 'bal'},
-      el('div', {class: 'n'}, who(p.id, p.label)),
+      el('div', {class: 'n'}, LINKS[p.id] ? el('span', {class: 'who'}, dot(p.id), el('a', {class: 'plink', href: '#' + LINKS[p.id]}, p.label)) : who(p.id, p.label)),
       el('div', {class: 'v'}, usd(p.value)),
       el('div', {class: 'r ' + cls(p.ret)}, pct(p.ret)),
       el('div', {class: 's'}, el('div', {class: 'bar'}, el('i', {style: `width:${share}%;background:${color(p.id)}`})),
@@ -317,14 +405,14 @@ function renderSignals() {
   }));
 }
 
-function renderChart() {
-  const host = $('chart'), tip = $('tip');
+function renderChart(o = {}) {
+  const host = $(o.host || 'chart'), tip = $(o.tip || 'tip'), legendEl = $(o.legend || 'legend'), only = o.ids, hid = only ? new Set() : hidden;
   host.querySelector('svg')?.remove();
   const cw = Math.max(300, host.clientWidth - 20), narrow = cw < 560, W = cw, H = Math.round(Math.min(380, Math.max(280, cw * 0.5))), m = {l: 52, r: 14, t: 10, b: 28};
-  const all = D.portfolios.map(p => ({id: p.id, label: p.label, pts: p.series.map(([t, v]) => [ts(t), v * 100])}));
+  const all = D.portfolios.filter(p => !only || only.includes(p.id)).map(p => ({id: p.id, label: p.label, pts: p.series.map(([t, v]) => [ts(t), v * 100])}));
   const tmax = Math.max(...all.flatMap(s => s.pts.map(p => p[0]))), tmin0 = Math.min(...all.flatMap(s => s.pts.map(p => p[0])));
   const tmin = rangeDays ? Math.max(tmin0, tmax - rangeDays * 864e5) : tmin0;
-  const ser = all.filter(s => !hidden.has(s.id)).map(s => {
+  const ser = all.filter(s => !hid.has(s.id)).map(s => {
     const inside = s.pts.filter(p => p[0] >= tmin), before = s.pts.filter(p => p[0] < tmin).pop();
     return {...s, pts: before ? [[tmin, before[1]], ...inside] : inside};
   }).filter(s => s.pts.length);
@@ -375,7 +463,8 @@ function renderChart() {
   svg.addEventListener('mousemove', move); svg.addEventListener('touchstart', move, {passive: true});
   svg.addEventListener('touchmove', move, {passive: true}); svg.addEventListener('mouseleave', leave); svg.addEventListener('touchend', leave);
   host.prepend(svg);
-  $('legend').replaceChildren(...all.map(q => {
+  if (only) { legendEl.replaceChildren(...all.map(q => el('span', {class: 'who', style: 'font-size:13px;padding:5px 8px'}, dot(q.id), q.label))); return; }
+  legendEl.replaceChildren(...all.map(q => {
     const b = el('button', {'aria-pressed': String(!hidden.has(q.id)), type: 'button'}, dot(q.id), q.label);
     b.addEventListener('click', () => { if (hidden.has(q.id)) hidden.delete(q.id); else if (hidden.size < all.length - 1) hidden.add(q.id); renderChart(); });
     return b;
@@ -450,10 +539,10 @@ $('range').addEventListener('click', e => {
   renderChart();
 });
 $('pf').addEventListener('change', () => { shown.trades = 25; renderTrades(); });
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => D && renderChart(), 150); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => D && route(), 150); });
 const src = new URLSearchParams(location.search).get('veri') || 'data.json';
 fetch((/^[\w.-]+\.json$/.test(src) ? src : 'data.json') + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { D = d; render(); })
+  .then(d => { D = d; render(); route(); })
   .catch(() => {
     $('headline').textContent = 'Veri yüklenemedi';
     $('summary').textContent = 'Sayfayı birkaç dakika sonra yenileyin. Panel dört saatte bir güncellenir.';
