@@ -35,6 +35,34 @@ main{max-width:1060px;margin:0 auto;padding:22px 20px 64px}
 .hero p{margin:14px 0 0;font-size:17px;line-height:1.5;color:var(--ink2);max-width:62ch}
 .hero p b{color:var(--ink);font-weight:600}
 .hero p b.up{color:var(--pos)}.hero p b.down{color:var(--neg)}
+.herow{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:flex-end;justify-content:space-between}
+.herow>div:first-child{flex:1 1 520px;min-width:0}
+.total{flex:0 1 320px;display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.total .k{font-size:13px;color:var(--ink2)}
+.big{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.bar{height:8px;border-radius:4px;overflow:hidden;display:flex;background:var(--soft)}
+.bar>i{display:block;height:100%}
+.split{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink2)}
+.split b{color:var(--ink);font-weight:600}
+.bal{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 18px;border-top:1px solid var(--soft)}
+.bal:first-child{border-top:0}
+.bal .n{flex:1 1 210px;min-width:0;font-weight:600}
+.bal .v{flex:0 0 110px;text-align:right;font-weight:700}
+.bal .r{flex:0 0 72px;text-align:right}
+.bal .s{flex:2 1 260px;display:flex;flex-direction:column;gap:5px}
+.duo{display:flex;flex-wrap:wrap;gap:28px}
+.duo>.main{flex:999 1 560px;min-width:0}
+.duo>.aside{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.ai{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.ai .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ai .k{font-size:12.5px;color:var(--ink2)}
+.sig{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--soft)}
+.sig:first-child{border-top:0}
+.sig .c{font-weight:600;width:44px}
+.sig .p{flex:1;color:var(--ink2);white-space:nowrap}
+.sig .st{font-size:13px;font-weight:600;color:var(--ink2);text-align:right}
+.sig .st.on{color:var(--pos)}
+.sig .sub{display:block;font-weight:400;font-size:12px;color:var(--ink2)}
 .note{margin:18px 0 0;font-size:13px;color:var(--ink2);max-width:70ch}
 h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0}
 .lead{margin:4px 0 0;font-size:13.5px;color:var(--ink2);max-width:68ch}
@@ -111,35 +139,44 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
   </div>
 
   <div class="hero">
-    <h1 id="headline">Veri yükleniyor</h1>
-    <p id="summary"></p>
+    <div class="herow">
+      <div><h1 id="headline">Veri yükleniyor</h1><p id="summary"></p></div>
+      <div class="total" id="total"></div>
+    </div>
     <div class="note">Buradaki tüm portföyler sanal parayla çalışır; gerçek alım satım yapılmaz. Sonuçlar bir deneyin kaydıdır, yatırım tavsiyesi değildir.</div>
   </div>
 
   <div>
-    <div class="head"><div><h2>Portföyler</h2><p class="lead">Dört strateji ve iki kıyas portföyü aynı gün, aynı fiyatlardan başladı.</p></div></div>
-    <div class="sheet scroll" id="portfolios"></div>
+    <div class="head"><div><h2>Bakiyeler</h2><p class="lead">Her portföyün parası şu an nerede duruyor. Çubuğun dolu kısmı coin, boş kısmı nakit.</p></div></div>
+    <div class="sheet" id="balances"></div>
   </div>
 
-  <div class="block">
-    <div class="head"><div><h2>Bot neyi bekliyor</h2><p class="lead">Bir coin, trend ve momentum birlikte olumluya döndüğünde alınır. Günlük sütun ana portföyleri, 4 saatlik sütun kısa vade portföyünü yönetir.</p></div></div>
-    <div class="sheet scroll" id="signals"></div>
-  </div>
-
-  <div class="block">
-    <div class="head">
-      <div><h2>Başlangıçtan bu yana getiri</h2><p class="lead">Bir portföyü gizlemek ya da göstermek için adına bas.</p></div>
-      <div class="seg" id="range" role="group" aria-label="Zaman aralığı">
-        <button data-d="7" aria-pressed="false">7 gün</button>
-        <button data-d="30" aria-pressed="false">30 gün</button>
-        <button data-d="0" aria-pressed="true">Tümü</button>
+  <div class="block duo">
+    <div class="main">
+      <div class="head">
+        <div><h2>Başlangıçtan bu yana getiri</h2><p class="lead">Bir portföyü gizlemek ya da göstermek için adına bas.</p></div>
+        <div class="seg" id="range" role="group" aria-label="Zaman aralığı">
+          <button data-d="7" aria-pressed="false">7 gün</button>
+          <button data-d="30" aria-pressed="false">30 gün</button>
+          <button data-d="0" aria-pressed="true">Tümü</button>
+        </div>
+      </div>
+      <div class="sheet"><div id="chart"><div id="tip"></div></div><div class="legend" id="legend"></div></div>
+    </div>
+    <div class="aside">
+      <div>
+        <div class="head"><div><h2>Yapay zekâ harcaması</h2><p class="lead">Ajanın haber okuyup karar vermek için kullandığı API ücreti.</p></div></div>
+        <div class="sheet ai" id="ai"></div>
+      </div>
+      <div>
+        <div class="head"><div><h2>Bot neyi bekliyor</h2><p class="lead">Alım için trend ve momentum birlikte olumlu olmalı.</p></div></div>
+        <div class="sheet" id="signals"></div>
       </div>
     </div>
-    <div class="sheet"><div id="chart"><div id="tip"></div></div><div class="legend" id="legend"></div></div>
   </div>
 
   <div class="block">
-    <div class="head"><div><h2>Açık pozisyonlar</h2><p class="lead">Strateji portföylerinin şu an elinde tuttuğu coinler.</p></div></div>
+    <div class="head"><div><h2>Coin bakiyeleri</h2><p class="lead">Her portföyde hangi coinden ne kadar var.</p></div></div>
     <div class="sheet scroll" id="positions"></div>
   </div>
 
@@ -233,23 +270,33 @@ function renderHero() {
     : `${n} coinin hiçbirinde alım sinyali yok. Piyasa yükselişe döndüğünde ilk alım burada görünecek. `);
   const k = byId('kurallar'), b = byId('altut_btc');
   if (k && b) s.append('Kurallar portföyü başlangıçtan beri ', el('b', {class: cls(k.ret)}, pct(k.ret)), ', aynı sürede yalnızca Bitcoin tutmak ', el('b', {class: cls(b.ret)}, pct(b.ret)), ' getirdi.');
+  const tv = strat().reduce((a, p) => a + p.value, 0), tc = strat().reduce((a, p) => a + p.cash, 0);
+  $('total').replaceChildren(el('div', {class: 'k'}, 'Strateji portföylerinin toplamı'), el('div', {class: 'big'}, usd(tv)),
+    el('div', {class: 'bar', style: 'height:10px;border-radius:5px;margin:6px 0 4px'}, el('i', {style: `width:${(tv - tc) / tv * 100}%;background:var(--ink)`})),
+    el('div', {class: 'split', style: 'font-size:13px'}, el('span', {}, 'Coinde ', el('b', {}, usd(tv - tc))), el('span', {}, 'Nakitte ', el('b', {}, usd(tc)))));
   const age = (Date.now() - Date.parse(D.updated)) / 36e5, f = $('fresh');
   f.classList.toggle('stale', age > 9);
   f.lastElementChild.textContent = (age > 9 ? 'Veri gecikmiş, son güncelleme ' : 'Son güncelleme ') + fmtT(Date.parse(D.updated));
 }
 
 function renderPortfolios() {
-  const b = byId('altut_btc');
-  const rows = D.portfolios.map(p => [
-    {v: who(p.id, p.label), cls: 'title'},
-    {v: usd(p.value), cls: 'strong'},
-    {v: pct(p.ret), cls: cls(p.ret)},
-    !p.benchmark && b ? {v: sign(p.ret - b.ret) + nf(Math.abs(p.ret - b.ret) * 100, 1) + ' puan', cls: cls(p.ret - b.ret)} : '',
-    pct(Math.min(p.maxdd, 0)),
-    {v: p.positions.length ? p.positions.map(x => x.coin).join(', ') : 'Nakitte', cls: 'muted'}]);
-  $('portfolios').replaceChildren(table(
-    [{t: 'Portföy'}, {t: 'Değer', num: 1}, {t: 'Getiri', num: 1}, {t: 'Bitcoin\'e fark', num: 1}, {t: 'En büyük düşüş', num: 1}, {t: 'Elinde'}],
-    rows, {sep: D.portfolios.findIndex(p => p.benchmark)}));
+  $('balances').replaceChildren(...D.portfolios.map(p => {
+    const inv = p.invested ?? (p.value - p.cash), share = Math.max(0, Math.min(100, inv / p.value * 100));
+    return el('div', {class: 'bal'},
+      el('div', {class: 'n'}, who(p.id, p.label)),
+      el('div', {class: 'v'}, usd(p.value)),
+      el('div', {class: 'r ' + cls(p.ret)}, pct(p.ret)),
+      el('div', {class: 's'}, el('div', {class: 'bar'}, el('i', {style: `width:${share}%;background:${color(p.id)}`})),
+        el('div', {class: 'split'}, el('span', {}, 'Coinde ', el('b', {}, usd(inv))), el('span', {}, 'Nakitte ', el('b', {}, usd(p.cash))))));
+  }));
+}
+
+function renderAI() {
+  const a = D.ai_spend;
+  $('ai').replaceChildren(el('div', {class: 'big'}, usd(a ? a.usd : 0, 2)),
+    el('div', {class: 'g'}, el('div', {}, el('div', {class: 'k'}, 'Çağrı sayısı'), el('div', {style: 'font-weight:600'}, a ? nf(a.calls) : '0')),
+      el('div', {}, el('div', {class: 'k'}, 'Çağrı başına'), el('div', {style: 'font-weight:600'}, a && a.per_call ? usd(a.per_call, 3) : '–'))),
+    el('div', {class: 'muted', style: 'font-size:13px'}, 'Ajan yalnızca kurallar yeni bir alım önerdiğinde çalışır; test çağrıları da bu toplama dahildir.'));
 }
 
 function mark(label, on) {
@@ -261,20 +308,19 @@ function mark(label, on) {
 function renderSignals() {
   const S = D.signals || [];
   if (!S.length) return $('signals').replaceChildren(empty('Sinyal durumu bir sonraki güncellemede burada görünecek.'));
-  const both = x => el('span', {}, mark('Trend', x.trend), mark('Momentum', x.mom));
-  $('signals').replaceChildren(table(
-    [{t: 'Coin'}, {t: 'Fiyat', num: 1}, {t: '24 saat', num: 1}, {t: 'Günlük'}, {t: '4 saatlik'}, {t: 'Durum'}],
-    S.map(s => {
-      const d = s.daily.trend && s.daily.mom, k = s.short.trend && s.short.mom;
-      return [{v: s.coin, cls: 'title'}, price(s.price), {v: pct(s.chg24), cls: cls(s.chg24)}, both(s.daily), both(s.short),
-        {v: d && k ? 'Alım sinyali açık' : d ? 'Günlük sinyal açık' : k ? 'Kısa vade sinyali açık' : 'Bekleniyor', cls: d || k ? 'up strong' : 'muted'}];
-    })));
+  $('signals').replaceChildren(...S.map(s => {
+    const d = s.daily.trend && s.daily.mom, k = s.short.trend && s.short.mom;
+    const miss = [s.daily.trend ? '' : 'trend', s.daily.mom ? '' : 'momentum'].filter(Boolean);
+    return el('div', {class: 'sig'}, el('span', {class: 'c'}, s.coin), el('span', {class: 'p'}, price(s.price) + ' $'),
+      el('span', {class: 'st' + (d || k ? ' on' : '')}, d ? 'Alım sinyali açık' : k ? 'Kısa vade sinyali açık' : 'Bekleniyor',
+        d ? '' : el('span', {class: 'sub'}, 'Günlük: ' + miss.join(' ve ') + ' olumsuz')));
+  }));
 }
 
 function renderChart() {
   const host = $('chart'), tip = $('tip');
   host.querySelector('svg')?.remove();
-  const narrow = host.clientWidth < 560, W = narrow ? 560 : 1000, H = narrow ? 330 : 380, m = {l: 52, r: 14, t: 10, b: 28};
+  const cw = Math.max(300, host.clientWidth - 20), narrow = cw < 560, W = cw, H = Math.round(Math.min(380, Math.max(280, cw * 0.5))), m = {l: 52, r: 14, t: 10, b: 28};
   const all = D.portfolios.map(p => ({id: p.id, label: p.label, pts: p.series.map(([t, v]) => [ts(t), v * 100])}));
   const tmax = Math.max(...all.flatMap(s => s.pts.map(p => p[0]))), tmin0 = Math.min(...all.flatMap(s => s.pts.map(p => p[0])));
   const tmin = rangeDays ? Math.max(tmin0, tmax - rangeDays * 864e5) : tmin0;
@@ -295,7 +341,7 @@ function renderChart() {
     const tx = sv('text', {x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--ink2)'});
     tx.textContent = zero ? '%0' : pct(v / 100, dec); svg.append(tx);
   }
-  const nx = narrow ? 3 : 5, short = span < 4 * 864e5;
+  const nx = cw < 760 ? 3 : 5, short = span < 4 * 864e5;
   for (let i = 0; i <= nx; i++) {
     const t = tmin + span * i / nx;
     const tx = sv('text', {x: x(t), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === nx ? 'end' : 'middle', 'font-size': 12, fill: 'var(--ink2)'});
@@ -337,15 +383,16 @@ function renderChart() {
 }
 
 function renderPositions() {
+  const qty = q => nf(q, q < 1 ? 4 : q < 100 ? 2 : 0);
   const rows = [];
-  strat().forEach(p => p.positions.forEach(x => rows.push([
+  D.portfolios.forEach(p => p.positions.forEach(x => rows.push([
     {v: el('span', {class: 'who'}, el('b', {}, x.coin), who(p.id, p.label)), cls: 'title'},
-    x.opened ? when(x.opened) : '', usd(x.value, x.value < 100 ? 2 : 0), '%' + nf(x.weight * 100),
+    x.qty !== undefined ? qty(x.qty) : '', usd(x.value), '%' + nf(x.weight * 100),
     x.avg_price ? price(x.avg_price) : '', price(x.price),
     {v: `${money(x.pnl)} (${pct(x.pnl_pct)})`, cls: cls(x.pnl)}])));
   $('positions').replaceChildren(rows.length ? table(
-    [{t: 'Pozisyon'}, {t: 'Açılış'}, {t: 'Değer', num: 1}, {t: 'Portföydeki payı', num: 1}, {t: 'Ortalama maliyet', num: 1}, {t: 'Güncel fiyat', num: 1}, {t: 'Kâr / zarar', num: 1}], rows)
-    : empty('Şu an açık pozisyon yok. Strateji portföyleri nakitte; bot bir coin aldığında giriş fiyatı ve anlık kâr ya da zararıyla burada listelenir.'));
+    [{t: 'Coin'}, {t: 'Adet', num: 1}, {t: 'Değer', num: 1}, {t: 'Portföydeki payı', num: 1}, {t: 'Ortalama maliyet', num: 1}, {t: 'Güncel fiyat', num: 1}, {t: 'Kâr / zarar', num: 1}], rows)
+    : empty('Hiçbir portföyde coin yok.'));
 }
 
 function moreBtn(key, total, render) {
@@ -394,7 +441,7 @@ function renderDecisions() {
 
 function render() {
   $('pf').replaceChildren(el('option', {value: 'all'}, 'Tüm strateji portföyleri'), ...D.portfolios.map(p => el('option', {value: p.id}, p.label)));
-  renderHero(); renderPortfolios(); renderSignals(); renderChart(); renderPositions(); renderTrades(); renderClosed(); renderDecisions();
+  renderHero(); renderPortfolios(); renderAI(); renderSignals(); renderChart(); renderPositions(); renderTrades(); renderClosed(); renderDecisions();
 }
 $('range').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
