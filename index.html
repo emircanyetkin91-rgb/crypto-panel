@@ -10,17 +10,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{
+  color-scheme:light;
   --page:#EEF1EC;--surface:#FFFFFF;--ink:#14201C;--ink2:#5B6B64;--rule:#D9DED7;--soft:#E4E9E2;
   --pos:#0B7A4B;--neg:#B93A2A;--grid:#E6EAE4;--axis:#B9C2BA;
   --s-kurallar:#257de0;--s-ajan:#f47230;--s-agresif:#6a4ce2;--s-kisa:#00b894;--s-altut_btc:#f2a600;--s-altut_5:#ee7fac;
 }
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
   --page:#0E1412;--surface:#151D1A;--ink:#E9EFEA;--ink2:#94A39B;--rule:#26302C;--soft:#1C2622;
   --pos:#4CC38A;--neg:#F08A7B;--grid:#232D29;--axis:#3C4843;
   --s-kurallar:#338ced;--s-ajan:#e76624;--s-agresif:#9887ef;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;
 }}
+:root[data-theme=dark]{color-scheme:dark;
+  --page:#0E1412;--surface:#151D1A;--ink:#E9EFEA;--ink2:#94A39B;--rule:#26302C;--soft:#1C2622;
+  --pos:#4CC38A;--neg:#F08A7B;--grid:#232D29;--axis:#3C4843;
+  --s-kurallar:#338ced;--s-ajan:#e76624;--s-agresif:#9887ef;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;
+}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.5 "Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -60,11 +67,11 @@ main{max-width:1060px;margin:0 auto;padding:22px 20px 64px}
 .ai>.muted{flex:1 1 280px}
 .ai .g{display:flex;gap:36px}
 .ai .k{font-size:12.5px;color:var(--ink2)}
-.sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .sig{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
-.sig .c{font-weight:700}
+.sig .c{font-weight:700;font-size:16px}
 .sig .p{color:var(--ink2)}
-.sig .st{margin-top:8px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.sig .st{margin-top:12px;font-size:13.5px;font-weight:600;color:var(--ink2)}
 .sig .st.on{color:var(--pos)}
 .sig .sub{font-size:12.5px;color:var(--ink2)}
 .duo{align-items:stretch}
@@ -84,6 +91,35 @@ main{max-width:1060px;margin:0 auto;padding:22px 20px 64px}
 .stats .x{font-size:20px;font-weight:700}
 a.plink{color:var(--ink);text-underline-offset:3px}
 [hidden]{display:none!important}
+.tright{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.tbtn{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid var(--rule);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.tbtn:hover{background:var(--soft)}
+.tbtn svg{width:15px;height:15px}
+.alloc{display:flex;gap:2px;overflow:hidden;background:var(--soft)}
+.alloc>i{display:block;height:100%;min-width:3px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--ink2)}
+.chips b{color:var(--ink);font-weight:600}
+.cmp{display:grid;grid-template-columns:minmax(170px,1.1fr) 100px minmax(200px,2fr) 110px;align-items:center;gap:8px 18px;padding:13px 18px;border-top:1px solid var(--soft)}
+.cmp:first-child{border-top:0;border-radius:8px 8px 0 0}
+.cmp.me{background:var(--soft)}
+.cmp .n{font-weight:600;min-width:0}
+.cmp .v{text-align:right;font-weight:700}
+.cmp .h{font-size:12.5px;color:var(--ink2);text-align:right}
+.dv{position:relative;height:22px}
+.dv::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--axis)}
+.dv>i{position:absolute;top:5px;height:12px;border-radius:3px;min-width:3px}
+.dv>span{position:absolute;top:1px;font-size:13px;font-weight:600;white-space:nowrap}
+.sig .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sig .ch{font-size:12.5px;font-weight:600;white-space:nowrap}
+.sig .pr{font-size:21px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+.sig svg.sp{display:block;width:100%;height:44px;margin:8px 0 4px}
+.gz{margin-top:9px}
+.gz .l{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink2)}
+.gz .l b{color:var(--ink);font-weight:600}
+.gz .t{position:relative;height:8px;border-radius:4px;background:var(--soft);margin-top:5px}
+.gz .t>i{position:absolute;top:0;height:8px;border-radius:4px;min-width:3px}
+.gz .t::after{content:"";position:absolute;left:75%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
+@media (max-width:680px){.cmp{grid-template-columns:minmax(0,1fr) auto;padding:13px 14px}.cmp .dv,.cmp .h{grid-column:1/-1}.cmp .h{text-align:left}}
 .note{margin:18px 0 0;font-size:13px;color:var(--ink2);max-width:70ch}
 h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0}
 .lead{margin:4px 0 0;font-size:13.5px;color:var(--ink2);max-width:68ch}
@@ -156,7 +192,10 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <main>
   <div class="top">
     <div class="brand">Kripto paper trading paneli</div>
-    <div class="fresh" id="fresh"><i></i><span>Yükleniyor</span></div>
+    <div class="tright">
+      <div class="fresh" id="fresh"><i></i><span>Yükleniyor</span></div>
+      <button class="tbtn" id="theme" type="button"></button>
+    </div>
   </div>
 
   <div id="detail" hidden>
@@ -194,32 +233,25 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
   </div>
 
   <div>
-    <div class="head"><div><h2>Diğer portföyler</h2><p class="lead">Ana portföyle kıyaslamak için çalışan deneme ve al-tut portföyleri. Her biri ayrı bir sanal hesaptır.</p></div></div>
-    <div class="sheet" id="balances"></div>
-  </div>
-
-  <div class="block">
-    <div>
-      <div class="head">
-        <div><h2>Başlangıçtan bu yana getiri</h2><p class="lead">Bir portföyü gizlemek ya da göstermek için adına bas.</p></div>
-        <div class="seg" id="range" role="group" aria-label="Zaman aralığı">
-          <button data-d="7" aria-pressed="false">7 gün</button>
-          <button data-d="30" aria-pressed="false">30 gün</button>
-          <button data-d="0" aria-pressed="true">Tümü</button>
-        </div>
-      </div>
-      <div class="sheet"><div id="chart"><div id="tip"></div></div><div class="legend" id="legend"></div></div>
-    </div>
-  </div>
-
-  <div class="block">
-    <div class="head"><div><h2>Yapay zekâ harcaması</h2><p class="lead">Ajanın haber okuyup karar vermek için kullandığı API ücreti.</p></div></div>
-    <div class="sheet ai" id="ai"></div>
-  </div>
-
-  <div class="block">
-    <div class="head"><div><h2>Bot neyi bekliyor</h2><p class="lead">Alım için trend ve momentum birlikte olumlu olmalı.</p></div></div>
+    <div class="head"><div><h2>Bot neyi bekliyor</h2><p class="lead">Bir coin, trend ve momentum çubukları dikey alım çizgisinin sağına geçtiğinde alınır. Çubuk, çizgiye kalan mesafedir.</p></div></div>
     <div class="sigs" id="signals"></div>
+  </div>
+
+  <div class="block">
+    <div class="head">
+      <div><h2>Başlangıçtan bu yana getiri</h2><p class="lead">Bir portföyü gizlemek ya da göstermek için adına bas.</p></div>
+      <div class="seg" id="range" role="group" aria-label="Zaman aralığı">
+        <button data-d="7" aria-pressed="false">7 gün</button>
+        <button data-d="30" aria-pressed="false">30 gün</button>
+        <button data-d="0" aria-pressed="true">Tümü</button>
+      </div>
+    </div>
+    <div class="sheet"><div id="chart"><div id="tip"></div></div><div class="legend" id="legend"></div><p class="lead" id="chartNote" style="margin:0;padding:0 14px 12px" hidden></p></div>
+  </div>
+
+  <div class="block">
+    <div class="head"><div><h2>Portföy karşılaştırması</h2><p class="lead">Çubuk başlangıçtan bu yana getiriyi gösterir; ortadaki çizgi sıfırdır. Her portföy ayrı bir sanal hesaptır.</p></div></div>
+    <div class="sheet" id="balances"></div>
   </div>
 
   <div class="block">
@@ -243,6 +275,11 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
   <div class="block">
     <div class="head"><div><h2>Ajan kararları</h2><p class="lead">Yapay zekâ ajanı her yeni alımı haberlere bakarak onaylar, yarıya indirir ya da reddeder.</p></div></div>
     <div class="sheet" id="decisions"></div>
+  </div>
+
+  <div class="block">
+    <div class="head"><div><h2>Yapay zekâ harcaması</h2><p class="lead">Ajanın haber okuyup karar vermek için kullandığı API ücreti.</p></div></div>
+    <div class="sheet ai" id="ai"></div>
   </div>
 
   <div class="block">
@@ -325,8 +362,7 @@ function renderHero() {
     el('div', {class: 'big'}, usd(k.value)),
     el('div', {class: 'facts', style: 'font-size:14px;margin:0 0 8px'}, el('span', {class: cls(k.ret), style: 'font-weight:600'}, pct(k.ret) + ' başlangıçtan beri'),
       el('span', {}, 'Bitcoin\'e göre ', el('b', {class: cls(diff)}, sign(diff) + nf(Math.abs(diff) * 100, 1) + ' puan'))),
-    el('div', {class: 'bar', style: 'height:12px;border-radius:6px'}, el('i', {style: `width:${Math.max(0, Math.min(100, inv / k.value * 100))}%;background:${color('kurallar')}`})),
-    el('div', {class: 'split', style: 'font-size:13.5px;margin-top:6px'}, el('span', {}, 'Coinde ', el('b', {}, usd(inv))), el('span', {}, 'Nakitte ', el('b', {}, usd(k.cash)))),
+    alloc(k, 14), chips(k),
     el('a', {class: 'cta', href: '#ana'}, 'Ana portföyün ayrıntıları'));
   const age = (Date.now() - Date.parse(D.updated)) / 36e5, f = $('fresh');
   f.classList.toggle('stale', age > 9);
@@ -352,7 +388,7 @@ function renderDetail(pid) {
     el('span', {}, 'Bitcoin\'e göre ', el('b', {class: cls(diff)}, sign(diff) + nf(Math.abs(diff) * 100, 1) + ' puan')),
     el('span', {}, 'En büyük düşüş ', el('b', {}, pct(Math.min(p.maxdd, 0)))));
   $('dDesc').textContent = DESC[pid] || '';
-  $('dBar').replaceChildren(el('i', {style: `width:${Math.max(0, Math.min(100, inv / p.value * 100))}%;background:${color(p.id)}`}));
+  $('dBar').className = ''; $('dBar').style.cssText = ''; $('dBar').replaceChildren(alloc(p, 16), chips(p));
   const stat = (k, v) => el('div', {}, el('div', {class: 'k'}, k), el('div', {class: 'x'}, v));
   $('dStats').replaceChildren(stat('Coinde', usd(inv)), stat('Nakitte', usd(p.cash)), stat('Başlangıç', usd(p.initial)),
     stat('Kapanan işlem', st.closed ? `${st.closed} (${st.wins} kârlı)` : '0'));
@@ -380,15 +416,29 @@ function route() {
 }
 addEventListener('hashchange', route);
 
+function alloc(p, h) {
+  return el('div', {class: 'alloc', style: `height:${h}px;border-radius:${h / 2}px`, role: 'img', 'aria-label': 'Coin ve nakit dağılımı'},
+    ...p.positions.map(x => el('i', {style: `width:${x.weight * 100}%;background:${color(p.id)}`, title: `${x.coin} %${nf(x.weight * 100)}`})));
+}
+function chips(p) {
+  const cashShare = Math.max(0, p.cash / p.value);
+  if (!p.positions.length) return el('div', {class: 'chips'}, el('span', {}, 'Tamamı nakitte: ', el('b', {}, usd(p.cash))));
+  return el('div', {class: 'chips'}, ...p.positions.map(x => el('span', {}, el('b', {}, x.coin), ' %' + nf(x.weight * 100))),
+    el('span', {}, el('b', {}, 'Nakit'), ` %${nf(cashShare * 100)} (${usd(p.cash)})`));
+}
+
 function renderPortfolios() {
-  $('balances').replaceChildren(...D.portfolios.filter(p => p.id !== 'kurallar').map(p => {
+  const scale = Math.max(0.02, ...D.portfolios.map(p => Math.abs(p.ret)));
+  $('balances').replaceChildren(...D.portfolios.map(p => {
     const inv = p.invested ?? (p.value - p.cash), share = Math.max(0, Math.min(100, inv / p.value * 100));
-    return el('div', {class: 'bal'},
+    const w = Math.abs(p.ret) / scale * 38, neg = p.ret < -0.00005, side = neg ? 'right' : 'left';
+    return el('div', {class: 'cmp' + (p.id === 'kurallar' ? ' me' : '')},
       el('div', {class: 'n'}, LINKS[p.id] ? el('span', {class: 'who'}, dot(p.id), el('a', {class: 'plink', href: '#' + LINKS[p.id]}, p.label)) : who(p.id, p.label)),
       el('div', {class: 'v'}, usd(p.value)),
-      el('div', {class: 'r ' + cls(p.ret)}, pct(p.ret)),
-      el('div', {class: 's'}, el('div', {class: 'bar'}, el('i', {style: `width:${share}%;background:${color(p.id)}`})),
-        el('div', {class: 'split'}, el('span', {}, 'Coinde ', el('b', {}, usd(inv))), el('span', {}, 'Nakitte ', el('b', {}, usd(p.cash))))));
+      el('div', {class: 'dv', role: 'img', 'aria-label': `${p.label} getirisi ${pct(p.ret)}`},
+        el('i', {style: `${side}:50%;width:${w}%;background:${color(p.id)}`}),
+        el('span', {class: cls(p.ret), style: `${side}:calc(50% + ${w}% + 8px)`}, pct(p.ret))),
+      el('div', {class: 'h'}, share < 0.5 ? 'Tamamı nakitte' : `%${nf(share)} coinde`));
   }));
 }
 
@@ -406,15 +456,35 @@ function mark(label, on) {
     : {d: 'M3.5 7h7', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round'}));
   return el('span', {class: 'mark' + (on ? ' on' : ''), title: label + (on ? ' olumlu' : ' olumsuz')}, s, label);
 }
+function spark(vals, up) {
+  const W = 200, H = 44, lo = Math.min(...vals), hi = Math.max(...vals), r = hi - lo || 1;
+  const x = i => i / (vals.length - 1) * W, y = v => 4 + (hi - v) / r * (H - 8);
+  const s = sv('svg', {class: 'sp', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': 'Son 7 günün fiyat seyri'});
+  s.append(sv('path', {d: vals.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(''), fill: 'none',
+    stroke: up ? 'var(--pos)' : 'var(--neg)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke'}));
+  return s;
+}
+function gauge(label, v, text) {
+  const pos = Math.max(0, Math.min(1, (v + 0.30) / 0.40)) * 100, on = v > 0;
+  return el('div', {class: 'gz'}, el('div', {class: 'l'}, el('span', {}, label), el('b', {class: on ? 'up' : ''}, text)),
+    el('div', {class: 't', role: 'img', 'aria-label': `${label}: ${text}`},
+      el('i', {style: on ? `left:75%;width:${pos - 75}%;background:var(--pos)` : `left:${pos}%;width:${75 - pos}%;background:var(--axis)`})));
+}
 function renderSignals() {
   const S = D.signals || [];
   if (!S.length) return $('signals').replaceChildren(empty('Sinyal durumu bir sonraki güncellemede burada görünecek.'));
+  const dist = g => g > 0 ? `%${nf(g * 100)} üstünde` : `%${nf(-g * 100)} altında`;
   $('signals').replaceChildren(...S.map(s => {
-    const d = s.daily.trend && s.daily.mom, k = s.short.trend && s.short.mom;
-    const miss = [s.daily.trend ? '' : 'Trend', s.daily.mom ? '' : 'momentum'].filter(Boolean).join(' ve ');
-    return el('div', {class: 'sig'}, el('span', {class: 'c'}, s.coin), el('span', {class: 'p'}, price(s.price) + ' $'),
-      el('span', {class: 'st' + (d || k ? ' on' : '')}, d ? 'Alım sinyali açık' : k ? 'Kısa vade sinyali açık' : 'Bekleniyor'),
-      d ? '' : el('span', {class: 'sub'}, miss.charAt(0).toUpperCase() + miss.slice(1) + ' olumsuz'));
+    const d = s.daily.trend && s.daily.mom, k = s.short.trend && s.short.mom, has = s.daily.gap !== undefined;
+    return el('div', {class: 'sig'},
+      el('div', {class: 'hd'}, el('span', {class: 'c'}, s.coin), el('span', {class: 'ch ' + cls(s.chg24)}, '24 saat ' + pct(s.chg24))),
+      el('div', {class: 'pr'}, price(s.price) + ' $'),
+      s.spark && s.spark.length > 2 ? spark(s.spark, s.chg7 >= 0) : '',
+      s.spark && s.spark.length > 2 ? el('div', {class: 'sub'}, '7 günde ', el('b', {class: cls(s.chg7)}, pct(s.chg7))) : '',
+      has ? gauge('Trend', s.daily.gap, dist(s.daily.gap)) : '',
+      has ? gauge('Momentum', s.daily.ret, pct(s.daily.ret)) : '',
+      el('div', {class: 'st' + (d || k ? ' on' : '')}, d ? 'Alım sinyali açık' : k ? 'Kısa vade sinyali açık' : 'Bekleniyor'),
+      has && !k ? el('div', {class: 'sub'}, `Kısa vade: çizginin ${dist(s.short.gap)}`) : '');
   }));
 }
 
@@ -477,6 +547,9 @@ function renderChart(o = {}) {
   svg.addEventListener('touchmove', move, {passive: true}); svg.addEventListener('mouseleave', leave); svg.addEventListener('touchend', leave);
   host.prepend(svg);
   if (only) { legendEl.replaceChildren(...all.map(q => el('span', {class: 'who', style: 'font-size:13px;padding:5px 8px'}, dot(q.id), q.label))); return; }
+  const flat = all.filter(q => !hidden.has(q.id) && q.pts.every(p => Math.abs(p[1]) < 1e-9)), note = $('chartNote');
+  note.hidden = flat.length < 2;
+  note.textContent = flat.length < 2 ? '' : `${list(flat.map(q => q.label))} nakitte olduğu için çizgileri %0'da üst üste biniyor.`;
   legendEl.replaceChildren(...all.map(q => {
     const b = el('button', {'aria-pressed': String(!hidden.has(q.id)), type: 'button'}, dot(q.id), q.label);
     b.addEventListener('click', () => { if (hidden.has(q.id)) hidden.delete(q.id); else if (hidden.size < all.length - 1) hidden.add(q.id); renderChart(); });
@@ -515,13 +588,29 @@ function renderTrades() {
     : [empty('Henüz işlem yok. Bot bir alım ya da satım yaptığında zamanı, tutarı, fiyatı ve nedeniyle burada listelenir.')]));
 }
 
+function closedChart(all) {
+  const list = all.slice(0, 40).reverse(), W = Math.max(300, $('closed').clientWidth - 28), H = 132, m = {t: 10, b: 22};
+  const hi = Math.max(0.01, ...list.map(c => c.pnl_pct)), lo = Math.min(-0.01, ...list.map(c => c.pnl_pct));
+  const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b), step = W / list.length, bw = Math.min(26, step - 2);
+  const s = sv('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Kapanan işlemlerin sonuçları', style: 'display:block;width:100%;height:auto'});
+  list.forEach((c, i) => {
+    const top = Math.min(y(c.pnl_pct), y(0)), h = Math.max(2, Math.abs(y(c.pnl_pct) - y(0)));
+    const r = sv('rect', {x: i * step + (step - bw) / 2, y: top, width: bw, height: h, rx: 3, fill: c.pnl >= 0 ? 'var(--pos)' : 'var(--neg)'});
+    const t = sv('title'); t.textContent = `${c.coin} · ${c.portfolio} · ${pct(c.pnl_pct)} (${money(c.pnl)})`; r.append(t); s.append(r);
+  });
+  s.append(sv('line', {x1: 0, x2: W, y1: y(0), y2: y(0), stroke: 'var(--axis)', 'stroke-width': 1}));
+  const cap = sv('text', {x: 0, y: H - 5, 'font-size': 12, fill: 'var(--ink2)'});
+  cap.textContent = `Her çubuk bir işlem, eskiden yeniye. En iyi ${pct(hi)}, en kötü ${pct(lo)}.`; s.append(cap);
+  return el('div', {style: 'padding:14px 14px 4px;border-bottom:1px solid var(--soft)'}, s);
+}
+
 function renderClosed() {
   const all = D.closed.filter(c => !c.pid.startsWith('altut')), rows = all.slice(0, shown.closed);
   if (all.length) {
     const wins = all.filter(c => c.pnl > 0).length, total = all.reduce((a, c) => a + c.pnl, 0);
     $('closedLead').textContent = `${all.length} işlem kapandı, ${wins} tanesi kârla. Toplam sonuç ${money(total)}. Trend takibinde işlemlerin çoğunun küçük zararla, azının büyük kârla kapanması olağandır.`;
   }
-  $('closed').replaceChildren(...(rows.length ? [table(
+  $('closed').replaceChildren(...(rows.length ? [closedChart(all), table(
     [{t: 'Pozisyon'}, {t: 'Açılış'}, {t: 'Kapanış'}, {t: 'Süre', num: 1}, {t: 'Yatırılan', num: 1}, {t: 'Sonuç', num: 1}],
     rows.map(c => {
       const h = (ts(c.closed) - ts(c.opened)) / 36e5;
@@ -552,6 +641,17 @@ $('range').addEventListener('click', e => {
   renderChart();
 });
 $('pf').addEventListener('change', () => { shown.trades = 25; renderTrades(); });
+const SUN = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const MOON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark';
+const paintTheme = () => { $('theme').innerHTML = isDark() ? SUN : MOON; $('theme').append(isDark() ? 'Açık tema' : 'Koyu tema'); };
+$('theme').addEventListener('click', () => {
+  const t = isDark() ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('tema', t); } catch (e) {}
+  paintTheme();
+});
+paintTheme();
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => D && route(), 150); });
 const src = new URLSearchParams(location.search).get('veri') || 'data.json';
 fetch((/^[\w.-]+\.json$/.test(src) ? src : 'data.json') + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
