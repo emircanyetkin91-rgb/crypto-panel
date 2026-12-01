@@ -3,38 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kripto Bot · sanal portföy paneli</title>
+<title>Agentx · sanal portföy paneli</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Sanal parayla çalışan bir kripto alım satım botunun canlı paneli.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23122063'/%3E%3Cpath d='M7 21l6-6 4 3 8-9' fill='none' stroke='%237aa2ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#050B1F">
+<link rel="preload" href="fonts/GoogleSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Google Sans";src:url(fonts/GoogleSans-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Google Sans";src:url(fonts/GoogleSans-Medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Google Sans";src:url(fonts/GoogleSans-SemiBold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Google Sans";src:url(fonts/GoogleSans-Bold.woff2) format("woff2");font-weight:700 800;font-style:normal;font-display:swap}
+</style>
 <script>try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{
   color-scheme:dark;
-  --page:#040817;--card:linear-gradient(180deg,#0b1434 0%,#080f29 100%);--cardsolid:#0a1230;--navbg:rgba(4,8,23,.78);
-  --line:rgba(112,140,255,.17);--line2:rgba(112,140,255,.09);--pill:rgba(77,124,255,.12);--accline:rgba(108,145,255,.55);
-  --ink:#eef2ff;--ink2:#8f9cc8;--label:#7b97ff;--acc:#4d7cff;--acc2:#7aa2ff;
+  --page:#050B1F;--card:linear-gradient(180deg,#0D1B44 0%,#0B1738 100%);--cardsolid:#0B1738;--navbg:rgba(5,11,31,.8);
+  --line:rgba(110,140,255,.17);--line2:rgba(110,140,255,.09);--pill:rgba(61,115,255,.14);--accline:rgba(61,115,255,.6);
+  --ink:#EAF1FF;--ink2:#93A0C8;--label:#8C9DFF;--acc:#3D73FF;--acc2:#5EDCFF;--lav:#9B8CFF;
+  --brand:linear-gradient(100deg,#5EDCFF 0%,#3D73FF 55%,#9B8CFF 100%);
   --pos:#3ddc97;--neg:#ff6f6f;--warn:#f2b441;--grid:rgba(112,140,255,.10);--axis:rgba(150,170,255,.32);
   --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 18px 40px -24px rgba(0,0,0,.8);
-  --glow:radial-gradient(1100px 560px at 85% -12%,rgba(46,92,255,.30),transparent 62%),radial-gradient(900px 520px at -12% 28%,rgba(36,70,220,.16),transparent 60%),radial-gradient(800px 500px at 60% 110%,rgba(30,60,200,.14),transparent 60%);
+  --glow:radial-gradient(1100px 560px at 85% -12%,rgba(61,115,255,.30),transparent 62%),radial-gradient(900px 520px at -12% 28%,rgba(155,140,255,.12),transparent 60%),radial-gradient(800px 500px at 60% 110%,rgba(94,220,255,.08),transparent 60%);
   --s-kurallar:#338ced;--s-ajan:#e76624;--s-agresif:#9887ef;--s-teyit:#eb6263;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;--s-btcf:#0aac23;
 }
 :root[data-theme=light]{
   color-scheme:light;
-  --page:#eef2fb;--card:#ffffff;--cardsolid:#ffffff;--navbg:rgba(238,242,251,.85);
-  --line:#dce3f3;--line2:#e8edf8;--pill:#e7edff;--accline:#9db3ff;
-  --ink:#0c1430;--ink2:#56628a;--label:#3152d8;--acc:#2f5bff;--acc2:#2f5bff;
+  --page:#EEF3FF;--card:#ffffff;--cardsolid:#ffffff;--navbg:rgba(238,243,255,.85);
+  --line:#dbe3f5;--line2:#e8eef9;--pill:#e6edff;--accline:#9db5ff;
+  --ink:#0B1738;--ink2:#55618a;--label:#3157e0;--acc:#3D73FF;--acc2:#1f8fc2;--lav:#6a5ce0;
+  --brand:linear-gradient(100deg,#2fb6e8 0%,#3D73FF 55%,#7b6cf0 100%);
   --pos:#0b8a55;--neg:#cf3f2e;--warn:#a86b00;--grid:#e6ebf6;--axis:#b8c3df;
   --shadow:0 1px 2px rgba(12,20,48,.05);
-  --glow:radial-gradient(1000px 500px at 85% -15%,rgba(47,91,255,.10),transparent 60%);
+  --glow:radial-gradient(1000px 500px at 85% -15%,rgba(61,115,255,.10),transparent 60%),radial-gradient(800px 460px at -10% 30%,rgba(155,140,255,.08),transparent 60%);
   --s-kurallar:#257de0;--s-ajan:#f47230;--s-agresif:#6a4ce2;--s-teyit:#ec4647;--s-kisa:#00b894;--s-altut_btc:#f2a600;--s-altut_5:#ee7fac;--s-btcf:#008a17;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:var(--glow),var(--page);background-attachment:fixed;color:var(--ink);font:500 14px/1.5 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{margin:0;min-height:100vh;background:var(--glow),var(--page);background-attachment:fixed;color:var(--ink);font:400 14px/1.5 "Google Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 a{color:inherit}
 [hidden]{display:none!important}
 button{font:inherit}
@@ -45,7 +53,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(
 .nav{position:sticky;top:0;z-index:20;background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:0 20px;height:62px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16.5px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
-.logo svg{width:30px;height:30px;flex:none}
+.logo img{width:32px;height:32px;flex:none;display:block}
 .logo small{font-weight:600;font-size:12px;color:var(--ink2);letter-spacing:0}
 .links{display:flex;gap:2px;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none}
 .links::-webkit-scrollbar{display:none}
@@ -303,9 +311,9 @@ footer p{margin:0;max-width:90ch}
 <body>
 <nav class="nav" aria-label="Ana menü">
   <div class="in">
-    <a class="logo" href="#">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a67ff"/><stop offset="1" stop-color="#1a2f8f"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg1)"/><path d="M7 21l6-6 4 3 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="9" r="2.4" fill="#3ddc97"/></svg>
-      <span>Kripto Bot <small>sanal portföy</small></span>
+    <a class="logo" href="#" aria-label="Agentx ana sayfa">
+      <img src="logo-64.png" alt="" width="32" height="32">
+      <span>Agentx <small>sanal portföy</small></span>
     </a>
     <div class="links" id="links">
       <a href="#" data-r="panel"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Panel</a>
@@ -925,7 +933,7 @@ function renderBots() {
 function renderBot(pid) {
   const p = byId(pid); if (!p) return;
   const meta = BOTS[pid] || {}, b = byId('altut_btc'), st = p.stats || {};
-  document.title = p.label + ' · Kripto Bot';
+  document.title = p.label + ' · Agentx';
   $('bName').replaceChildren(who(pid, p.label));
   $('bDesc').textContent = meta.desc || '';
   $('botSwitch').replaceChildren(...D.portfolios.map(q => el('a', {class: q.id === pid ? 'on' : '', href: '#bot/' + q.id}, dot(q.id), q.label)));
@@ -1075,12 +1083,12 @@ function route() {
   const [pg, arg] = h.split('/'), page = PAGES.includes(pg) ? pg : 'panel';
   PAGES.forEach(x => $('p-' + x).hidden = x !== page);
   $('links').querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.r === (page === 'bot' ? 'botlar' : page)));
-  if (page === 'panel') { document.title = 'Kripto Bot · sanal portföy paneli'; lineChart(); }
-  else if (page === 'botlar') { document.title = 'Botlar · Kripto Bot'; renderBots(); }
+  if (page === 'panel') { document.title = 'Agentx · sanal portföy paneli'; lineChart(); }
+  else if (page === 'botlar') { document.title = 'Botlar · Agentx'; renderBots(); }
   else if (page === 'bot') renderBot(byId(arg) ? arg : 'kurallar');
-  else if (page === 'piyasa') { document.title = 'Piyasa · Kripto Bot'; if (arg) ui.coin = arg.toUpperCase(); renderMarketPage(); }
-  else if (page === 'islemler') { document.title = 'İşlemler · Kripto Bot'; renderTradesPage(); }
-  else { document.title = 'Nasıl çalışır · Kripto Bot'; renderHow(); }
+  else if (page === 'piyasa') { document.title = 'Piyasa · Agentx'; if (arg) ui.coin = arg.toUpperCase(); renderMarketPage(); }
+  else if (page === 'islemler') { document.title = 'İşlemler · Agentx'; renderTradesPage(); }
+  else { document.title = 'Nasıl çalışır · Agentx'; renderHow(); }
 }
 let lastPage = '';
 addEventListener('hashchange', () => { const pg = location.hash.slice(1).split('/')[0]; if (pg !== lastPage) scrollTo(0, 0); lastPage = pg; route(); });
