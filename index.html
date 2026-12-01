@@ -77,7 +77,7 @@ main{max-width:1060px;margin:0 auto;padding:22px 20px 64px}
 .duo{align-items:stretch}
 .aside .fill{flex:1;display:flex;flex-direction:column}
 .aside .fill .sheet{flex:1;justify-content:center}
-@media (max-width:680px){.sigs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.sigs{grid-template-columns:repeat(2,minmax(0,1fr))}.sig:last-child:nth-child(odd){grid-column:1/-1}}
 .back{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none;min-height:44px}
 .back svg{width:16px;height:16px}
 .pname{display:flex;align-items:center;gap:10px;font-weight:600}
@@ -116,8 +116,9 @@ a.plink{color:var(--ink);text-underline-offset:3px}
 .gz{margin-top:9px}
 .grp{margin-top:12px;padding-top:10px;border-top:1px solid var(--soft);font-size:12px;font-weight:600;color:var(--ink2)}
 .thr{display:flex;justify-content:flex-end;font-size:11px;color:var(--ink2);margin-top:3px;padding-right:calc(25% - 26px)}
-.gz .l{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink2)}
-.gz .l b{color:var(--ink);font-weight:600}
+.gz .l{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.gz .l span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gz .l b{color:var(--ink);font-weight:600;flex-shrink:0}
 .gz .t{position:relative;height:8px;border-radius:4px;background:var(--soft);margin-top:5px}
 .gz .t>i{position:absolute;top:0;height:8px;border-radius:4px;min-width:3px}
 .gz .t::after{content:"";position:absolute;left:75%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
@@ -490,11 +491,11 @@ function renderSignals() {
       s.spark && s.spark.length > 2 ? spark(s.spark, s.chg7 >= 0) : '',
       s.spark && s.spark.length > 2 ? el('div', {class: 'sub'}, '7 günde ', el('b', {class: cls(s.chg7)}, pct(s.chg7))) : '',
       has ? el('div', {class: 'grp'}, 'Günlük kurallar') : '',
-      has ? gauge('Ortalamaya uzaklık', s.daily.gap, dist(s.daily.gap)) : '',
+      has ? gauge('Ortalama', s.daily.gap, dist(s.daily.gap)) : '',
       has ? gauge('Momentum', s.daily.ret, pct(s.daily.ret)) : '',
       has ? el('div', {class: 'thr'}, 'alım çizgisi') : '',
       has ? el('div', {class: 'grp'}, 'Kısa vade kuralları') : '',
-      has ? gauge('Ortalamaya uzaklık', s.short.gap, dist(s.short.gap)) : '',
+      has ? gauge('Ortalama', s.short.gap, dist(s.short.gap)) : '',
       has ? gauge('Momentum', s.short.ret, pct(s.short.ret)) : '',
       el('div', {class: 'st' + (d || k ? ' on' : '')}, d ? 'Alım sinyali açık' : k ? 'Kısa vade alım sinyali açık' : 'Bekleniyor'),
       has ? el('div', {class: 'sub'}, why(s.daily, 'Günlük')) : '',
