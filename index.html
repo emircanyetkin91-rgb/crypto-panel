@@ -16,17 +16,17 @@
   color-scheme:light;
   --page:#EEF1EC;--surface:#FFFFFF;--ink:#14201C;--ink2:#5B6B64;--rule:#D9DED7;--soft:#E4E9E2;
   --pos:#0B7A4B;--neg:#B93A2A;--grid:#E6EAE4;--axis:#B9C2BA;
-  --s-kurallar:#257de0;--s-ajan:#f47230;--s-agresif:#6a4ce2;--s-kisa:#00b894;--s-altut_btc:#f2a600;--s-altut_5:#ee7fac;
+  --s-kurallar:#257de0;--s-ajan:#f47230;--s-agresif:#6a4ce2;--s-teyit:#ec4647;--s-kisa:#00b894;--s-altut_btc:#f2a600;--s-altut_5:#ee7fac;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
   --page:#0E1412;--surface:#151D1A;--ink:#E9EFEA;--ink2:#94A39B;--rule:#26302C;--soft:#1C2622;
   --pos:#4CC38A;--neg:#F08A7B;--grid:#232D29;--axis:#3C4843;
-  --s-kurallar:#338ced;--s-ajan:#e76624;--s-agresif:#9887ef;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;
+  --s-kurallar:#338ced;--s-ajan:#e76624;--s-agresif:#9887ef;--s-teyit:#eb6263;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;
 }}
 :root[data-theme=dark]{color-scheme:dark;
   --page:#0E1412;--surface:#151D1A;--ink:#E9EFEA;--ink2:#94A39B;--rule:#26302C;--soft:#1C2622;
   --pos:#4CC38A;--neg:#F08A7B;--grid:#232D29;--axis:#3C4843;
-  --s-kurallar:#338ced;--s-ajan:#e76624;--s-agresif:#9887ef;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;
+  --s-kurallar:#338ced;--s-ajan:#e76624;--s-agresif:#9887ef;--s-teyit:#eb6263;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -114,6 +114,8 @@ a.plink{color:var(--ink);text-underline-offset:3px}
 .sig .pr{font-size:21px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
 .sig svg.sp{display:block;width:100%;height:44px;margin:8px 0 4px}
 .gz{margin-top:9px}
+.grp{margin-top:12px;padding-top:10px;border-top:1px solid var(--soft);font-size:12px;font-weight:600;color:var(--ink2)}
+.thr{display:flex;justify-content:flex-end;font-size:11px;color:var(--ink2);margin-top:3px;padding-right:calc(25% - 26px)}
 .gz .l{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink2)}
 .gz .l b{color:var(--ink);font-weight:600}
 .gz .t{position:relative;height:8px;border-radius:4px;background:var(--soft);margin-top:5px}
@@ -233,7 +235,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
   </div>
 
   <div>
-    <div class="head"><div><h2>Bot neyi bekliyor</h2><p class="lead">Bir coin, trend ve momentum çubukları dikey alım çizgisinin sağına geçtiğinde alınır. Çubuk, çizgiye kalan mesafedir.</p></div></div>
+    <div class="head"><div><h2>Bot neyi bekliyor</h2><p class="lead">Bot bir coini, iki çubuğu da siyah alım çizgisini geçip yeşile döndüğünde alır; biri geri döndüğünde satar. Çizgi sıfır noktasıdır: trend için fiyatın ortalamaya eşit olduğu, momentum için fiyatın değişmediği yer. Günlük kurallar (100 günlük ortalama, 30 günlük değişim) ana, agresif, ajanlı ve teyitli portföyü; kısa vade kuralları (30 günlük ortalama, 7 günlük değişim) kısa vade portföyünü yönetir.</p></div></div>
     <div class="sigs" id="signals"></div>
   </div>
 
@@ -288,6 +290,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
       <div><h3><span class="dot" style="background:var(--s-kurallar)"></span>Ana portföy</h3><p>Yükseliş trendindeki coini alır, trend bozulunca nakde döner. Günde bir kez karar verir.</p></div>
       <div><h3><span class="dot" style="background:var(--s-ajan)"></span>Kurallar + ajan</h3><p>Aynı kurallar. Farkı, her yeni alımın önce bir yapay zekâ ajanından geçmesi; ajan yalnızca riski azaltabilir.</p></div>
       <div><h3><span class="dot" style="background:var(--s-agresif)"></span>Agresif</h3><p>Kurallarla aynı anda alır ve satar, ama pozisyonları küçültmez. Yükselişte daha çok kazanır, düşüşte daha çok kaybeder.</p></div>
+      <div><h3><span class="dot" style="background:var(--s-teyit)"></span>3 gün teyitli</h3><p>Ana portföyle aynı kurallar, ama yeni alım için sinyalin üç gün üst üste açık kalmasını bekler; satışı beklemeden yapar. Gereksiz al-satları azaltıp azaltmadığını görmek için çalışan bir deney.</p></div>
       <div><h3><span class="dot" style="background:var(--s-kisa)"></span>Kısa vade</h3><p>Aynı kuralların hızlı sürümü. Dört saatte bir karar verir, 1.000 dolarla çalışır.</p></div>
       <div><h3><span class="dot" style="background:var(--s-altut_btc)"></span>Al-tut</h3><p>İlk gün alınıp hiç dokunulmayan kıyas portföyleri. Stratejinin işe yarayıp yaramadığı bunlara bakarak anlaşılır.</p></div>
     </div>
@@ -474,6 +477,11 @@ function renderSignals() {
   const S = D.signals || [];
   if (!S.length) return $('signals').replaceChildren(empty('Sinyal durumu bir sonraki güncellemede burada görünecek.'));
   const dist = g => g > 0 ? `%${nf(g * 100)} üstünde` : `%${nf(-g * 100)} altında`;
+  const why = (d, label) => {
+    if (d.trend && d.mom) return `${label}: alım koşulu sağlandı`;
+    const need = [d.trend ? '' : 'fiyat ortalamayı geçmeli', d.mom ? '' : 'momentum artıya dönmeli'].filter(Boolean);
+    return `${label}: ${need.join(' ve ')}`;
+  };
   $('signals').replaceChildren(...S.map(s => {
     const d = s.daily.trend && s.daily.mom, k = s.short.trend && s.short.mom, has = s.daily.gap !== undefined;
     return el('div', {class: 'sig'},
@@ -481,10 +489,16 @@ function renderSignals() {
       el('div', {class: 'pr'}, price(s.price) + ' $'),
       s.spark && s.spark.length > 2 ? spark(s.spark, s.chg7 >= 0) : '',
       s.spark && s.spark.length > 2 ? el('div', {class: 'sub'}, '7 günde ', el('b', {class: cls(s.chg7)}, pct(s.chg7))) : '',
-      has ? gauge('Trend', s.daily.gap, dist(s.daily.gap)) : '',
+      has ? el('div', {class: 'grp'}, 'Günlük kurallar') : '',
+      has ? gauge('Ortalamaya uzaklık', s.daily.gap, dist(s.daily.gap)) : '',
       has ? gauge('Momentum', s.daily.ret, pct(s.daily.ret)) : '',
-      el('div', {class: 'st' + (d || k ? ' on' : '')}, d ? 'Alım sinyali açık' : k ? 'Kısa vade sinyali açık' : 'Bekleniyor'),
-      has && !k ? el('div', {class: 'sub'}, `Kısa vade: çizginin ${dist(s.short.gap)}`) : '');
+      has ? el('div', {class: 'thr'}, 'alım çizgisi') : '',
+      has ? el('div', {class: 'grp'}, 'Kısa vade kuralları') : '',
+      has ? gauge('Ortalamaya uzaklık', s.short.gap, dist(s.short.gap)) : '',
+      has ? gauge('Momentum', s.short.ret, pct(s.short.ret)) : '',
+      el('div', {class: 'st' + (d || k ? ' on' : '')}, d ? 'Alım sinyali açık' : k ? 'Kısa vade alım sinyali açık' : 'Bekleniyor'),
+      has ? el('div', {class: 'sub'}, why(s.daily, 'Günlük')) : '',
+      has ? el('div', {class: 'sub'}, why(s.short, '4 saatlik')) : '');
   }));
 }
 
