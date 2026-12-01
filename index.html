@@ -147,6 +147,7 @@ tr.child td:first-child{padding-left:44px;position:relative}
 tr.child td:first-child::before{content:"";position:absolute;left:27px;top:0;bottom:50%;width:10px;border-left:1px solid var(--axis);border-bottom:1px solid var(--axis)}
 .num{text-align:right;white-space:nowrap}
 td.strong{font-weight:700}
+th.mob,td.mob{display:none}
 td.why{color:var(--ink2);font-size:13px;min-width:200px}
 .side{font-weight:800}
 .nowrap{white-space:nowrap}
@@ -284,6 +285,12 @@ footer p{margin:0;max-width:90ch}
   table.stack td.title::before,table.stack td.wide::before{display:none}
   table.stack td.wide{grid-column:1/-1}
   table.stack td.gone{display:none}
+  table.stack td.desk{display:none}
+  table.stack td.mob{display:block}
+  .bc .ds{height:auto;margin-bottom:4px}
+  .bc .flat{height:36px}
+  .tabs>.pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .tabs select{width:100%}
   table.stack tr.child{padding-left:30px}
   table.stack tr.child td:first-child{padding-left:0}
   table.stack tr.child td:first-child::before{display:none}
@@ -902,14 +909,14 @@ function renderBots() {
       el('span', {class: 'go'}, 'Botu aç'));
   }));
   const scale = Math.max(0.02, ...D.portfolios.map(p => Math.abs(p.ret)));
-  $('compare').replaceChildren(table([{t: 'Bot'}, {t: 'Bakiye', num: 1}, {t: 'Getiri'}, {t: 'Coinde', num: 1}, {t: 'İşlem', num: 1}],
+  $('compare').replaceChildren(table([{t: 'Bot'}, {t: 'Bakiye', num: 1}, {t: 'Getiri'}, {t: 'Getiri', cls: 'mob'}, {t: 'Coinde', num: 1}, {t: 'İşlem', num: 1}],
     D.portfolios.map(p => {
       const w = Math.abs(p.ret) / scale * 46, neg = p.ret < -0.00005, side = neg ? 'right' : 'left', share = Math.max(0, Math.min(100, invested(p) / p.value * 100));
       const bar = el('div', {style: 'position:relative;height:22px;min-width:200px', role: 'img', 'aria-label': `${p.label} getirisi ${pct(p.ret)}`},
         el('span', {style: 'position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--axis)'}),
         el('i', {style: `position:absolute;top:5px;height:12px;border-radius:4px;min-width:3px;${side}:50%;width:${w}%;background:${color(p.id)}`}),
         el('span', {class: 'n ' + cls(p.ret), style: `position:absolute;top:1px;font-size:12.5px;font-weight:700;white-space:nowrap;${side}:calc(50% + ${w}% + 8px)`}, pct(p.ret)));
-      return [{v: el('a', {href: '#bot/' + p.id, style: 'text-decoration:none'}, who(p.id, p.label)), cls: 'title strong'}, usd(p.value), {v: bar, cls: 'wide'}, share < .5 ? 'nakitte' : '%' + nf(share), String(p.stats?.trades ?? 0)];
+      return [{v: el('a', {href: '#bot/' + p.id, style: 'text-decoration:none'}, who(p.id, p.label)), cls: 'title strong'}, usd(p.value), {v: bar, cls: 'wide desk'}, {v: pct(p.ret), cls: cls(p.ret) || 'muted'}, share < .5 ? 'nakitte' : '%' + nf(share), String(p.stats?.trades ?? 0)];
     })));
 }
 
