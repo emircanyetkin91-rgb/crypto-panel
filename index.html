@@ -73,6 +73,8 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g21{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}
 .g11{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cb.mid{display:flex;flex-direction:column;justify-content:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0;display:flex;flex-direction:column;box-shadow:var(--shadow);position:relative}
 .ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:13px 18px;border-bottom:1px solid var(--line2);min-height:54px}
 .ch h2{font-size:14.5px;font-weight:700;margin:0;display:flex;align-items:center;gap:8px}
@@ -105,7 +107,7 @@ select{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);background
 .ov .dn .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .ov .dn .c b{font-size:19px;font-weight:800;letter-spacing:-.01em}
 .ov .dn .c span{font-size:11px;color:var(--label);font-weight:700}
-.ov .lg{flex:1;min-width:150px;display:flex;flex-direction:column;gap:9px}
+.ov .lg{flex:1;min-width:150px;max-width:440px;display:flex;flex-direction:column;gap:9px}
 .lgr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 9px;align-items:center}
 .lgr .k{font-weight:700;font-size:12.5px}
 .lgr .q{grid-column:2;font-size:12px;color:var(--ink2)}
@@ -152,7 +154,7 @@ td.why{color:var(--ink2);font-size:13px;min-width:200px}
 .more:hover{color:var(--ink);background:var(--pill)}
 
 /* sinyal radarı */
-.rad{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr)) 150px;gap:10px 18px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line2);text-decoration:none}
+.rad{display:grid;grid-template-columns:96px repeat(4,minmax(0,1fr)) 200px;gap:10px 22px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--line2);text-decoration:none}
 .rad:last-child{border-bottom:0}
 .rad.h{padding-top:10px;padding-bottom:10px}
 .rad.h div{font-size:12px;color:var(--label);font-weight:700}
@@ -207,8 +209,12 @@ a.rad:hover{background:var(--pill)}
 /* bot kartları */
 .bc{display:flex;flex-direction:column;gap:2px;padding:16px 18px;text-decoration:none}
 .bc .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.bc .nm{font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px}
-.bc .ds{font-size:12.5px;color:var(--ink2);margin:4px 0 10px;min-height:38px}
+.bc .nm{font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap}
+.bc .nm span:last-child{overflow:hidden;text-overflow:ellipsis}
+.bc .row.sub{white-space:nowrap;font-size:12px}
+.bc .ds{font-size:12.5px;line-height:1.5;color:var(--ink2);margin:4px 0 8px;height:3em;overflow:hidden}
+.bc .flat{height:56px;margin:4px 0 8px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink2)}
+.bc .flat::before,.bc .flat::after{content:"";flex:1;border-top:1px dashed var(--axis)}
 .bc svg.mini{display:block;width:100%;height:56px;margin:4px 0 8px}
 .bc .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .bc .row .big{font-size:22px}
@@ -235,19 +241,28 @@ a.rad:hover{background:var(--pill)}
 footer{max-width:1240px;margin:0 auto;padding:18px 20px 40px;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line)}
 footer p{margin:0;max-width:90ch}
 
+@media (min-width:761px){.rad:not(.h) .gz .l span{display:none}}
+@media (max-width:1140px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1060px){
   .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .g3>.card:last-child:nth-child(odd){grid-column:1/-1}
+  .row1>.card:first-child{grid-column:1/-1}
+  .row1>.card:last-child:nth-child(odd){grid-column:auto}
   .g21{grid-template-columns:minmax(0,1fr)}
   .rad{grid-template-columns:96px repeat(4,minmax(0,1fr))}
   .rad .stc{grid-column:2/-1}
   .stats{grid-auto-rows:auto}
   .rad.h .stc{display:none}
 }
-@media (max-width:760px){
-  .nav .in{flex-wrap:wrap;height:auto;padding:10px 14px 0;gap:8px}
+@media (max-width:1000px){
+  .nav .in{flex-wrap:wrap;height:auto;padding:10px 20px 0;gap:8px}
   .logo{flex:1}
-  .links{order:3;flex-basis:100%;justify-content:flex-start;margin:0 -14px;padding:0 10px 8px}
+  .links{order:3;flex-basis:100%;justify-content:flex-start;margin:0 -20px;padding:0 16px 8px}
+}
+@media (max-width:760px){
+  .nav .in{padding:10px 14px 0}
+  .links{margin:0 -14px;padding:0 10px 8px}
+  .g4{grid-template-columns:minmax(0,1fr)}
   .live span{display:none}
   .wrap{padding:18px 14px 48px}
   .g3,.g11{grid-template-columns:minmax(0,1fr)}
@@ -301,19 +316,18 @@ footer p{margin:0;max-width:90ch}
   <!-- PANEL -->
   <section id="p-panel">
     <div class="ph"><div><h1>Genel bakış</h1><p id="status">Veri yükleniyor.</p></div></div>
-    <div class="grid g3">
+    <div class="grid g3 row1">
       <div class="card">
         <div class="ch"><h2>Ana portföy</h2><a class="lnk" href="#bot/kurallar">Ayrıntılar</a></div>
-        <div class="cb"><div class="ov" id="overview"></div></div>
+        <div class="cb mid"><div class="ov" id="overview"></div></div>
       </div>
       <div class="card">
         <div class="ch"><h2>Kâr ve zarar</h2><div class="pills" id="pnlPick" role="group" aria-label="Bot seç"></div></div>
-        <div class="cb" id="pnl"></div>
+        <div class="cb mid" id="pnl"></div>
       </div>
       <div class="card">
-        <div class="ch"><h2>Aktif botlar</h2><span class="sub" id="botCount"></span></div>
-        <div class="bots" id="activeBots"></div>
-        <div class="cf"><a href="#botlar">Tüm botları gör</a></div>
+        <div class="ch"><h2>Yapay zekâ harcaması</h2></div>
+        <div class="cb mid" id="ai"></div>
       </div>
     </div>
     <div class="grid g21">
@@ -324,22 +338,16 @@ footer p{margin:0;max-width:90ch}
         <p class="sub" id="chartNote" style="margin:0;padding:0 18px 14px" hidden></p>
       </div>
       <div class="card">
-        <div class="ch"><h2>Piyasa</h2><span class="sub">son 7 gün</span></div>
-        <div class="mk" id="market"></div>
-        <div class="cf"><a href="#piyasa">Mum grafikleri</a></div>
+        <div class="ch"><h2>Aktif botlar</h2><span class="sub" id="botCount"></span></div>
+        <div class="bots" id="activeBots"></div>
+        <div class="cf"><a href="#botlar">Tüm botları gör</a></div>
       </div>
     </div>
     <div class="grid">
       <div class="card">
         <div class="ch"><h2>Bot neyi bekliyor</h2><a class="lnk" href="#nasil">Göstergeler nasıl okunur</a></div>
-        <p class="sub" style="margin:0;padding:12px 18px 2px;max-width:100ch">Bot bir coini, iki çubuk da siyah alım çizgisini geçip yeşile döndüğünde alır; biri geri döndüğünde satar. Günlük kurallar ana, agresif, ajanlı, teyitli ve BTC filtreli botu; 4 saatlik kurallar kısa vade botunu yönetir.</p>
+        <p class="sub" style="margin:0;padding:12px 18px 4px;max-width:100ch">Bot bir coini, iki çubuk da siyah alım çizgisini geçip yeşile döndüğünde alır; biri geri döndüğünde satar. Günlük kurallar ana, agresif, ajanlı, teyitli ve BTC filtreli botu; 4 saatlik kurallar kısa vade botunu yönetir.</p>
         <div id="radar"></div>
-      </div>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="ch"><h2>Coin bakiyeleri</h2><span class="sub">tüm botlar</span></div>
-        <div id="holdings"></div>
       </div>
     </div>
     <div class="grid g21">
@@ -348,8 +356,15 @@ footer p{margin:0;max-width:90ch}
         <div class="scroll" id="recent"></div>
       </div>
       <div class="card">
-        <div class="ch"><h2>Yapay zekâ harcaması</h2></div>
-        <div class="cb" id="ai"></div>
+        <div class="ch"><h2>Piyasa</h2><span class="sub">son 7 gün</span></div>
+        <div class="mk" id="market"></div>
+        <div class="cf"><a href="#piyasa">Mum grafikleri</a></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ch"><h2>Coin bakiyeleri</h2><span class="sub">tüm botlar</span></div>
+        <div id="holdings"></div>
       </div>
     </div>
   </section>
@@ -357,7 +372,7 @@ footer p{margin:0;max-width:90ch}
   <!-- BOTLAR -->
   <section id="p-botlar" hidden>
     <div class="ph"><div><h1>Botlar</h1><p>Her bot ayrı bir sanal hesapla çalışır. Al-tut portföyleri kıyas içindir: ilk gün alınıp hiç dokunulmaz.</p></div></div>
-    <div class="grid g3" id="botCards"></div>
+    <div class="grid g4" id="botCards"></div>
     <div class="grid">
       <div class="card">
         <div class="ch"><h2>Karşılaştırma</h2><span class="sub">başlangıçtan bu yana</span></div>
@@ -623,7 +638,7 @@ function overviewCard(p, host) {
 }
 
 function pnlBars(p) {
-  const W = 300, H = 170, m = {t: 26, b: 40};
+  const W = 300, H = 150, m = {t: 24, b: 34};
   const items = [['24 saat', 1], ['7 gün', 7], ['30 gün', 30], ['Tümü', 0]].map(([l, d]) => ({l, v: usdAgo(p, d)}));
   const hi = Math.max(1, ...items.map(i => i.v)), lo = Math.min(0, ...items.map(i => i.v)), span = hi - lo || 1;
   const y = v => m.t + (hi - v) / span * (H - m.t - m.b), step = W / items.length, bw = Math.min(30, step * .42);
@@ -637,7 +652,7 @@ function pnlBars(p) {
     const r = sv('rect', {x: cx - bw / 2, y: it.v >= 0 ? y(0) - h : y(0), width: bw, height: h, rx: 4, fill: it.v >= 0 ? `url(#${id})` : 'var(--neg)', opacity: Math.abs(it.v) < .005 ? .45 : 1});
     const tt = sv('title'); tt.textContent = `${it.l}: ${money(it.v)}`; r.append(tt); s.append(r);
     s.append(svgText({x: cx, y: it.v >= 0 ? y(0) - h - 7 : y(0) - 7, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: it.v > .005 ? 'var(--pos)' : it.v < -.005 ? 'var(--neg)' : 'var(--ink2)'}, money(it.v)));
-    s.append(svgText({x: cx, y: H - 12, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: 'var(--label)'}, it.l));
+    s.append(svgText({x: cx, y: H - 8, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: 'var(--label)'}, it.l));
   });
   return s;
 }
@@ -879,11 +894,11 @@ function renderBots() {
   $('botCards').replaceChildren(...D.portfolios.map(p => {
     const vals = p.series.map(s => s[1]);
     return el('a', {class: 'card bc', href: '#bot/' + p.id},
-      el('div', {class: 'top'}, el('div', {class: 'nm'}, dot(p.id), p.label), p.benchmark ? el('span', {class: 'chip'}, 'kıyas') : chip(busy(p), `${p.positions.length} coinde`, 'nakitte')),
+      el('div', {class: 'top'}, el('div', {class: 'nm', title: p.label}, dot(p.id), el('span', {}, p.label.replace(/ \((günlük|4 saatlik)\)$/, ''))), p.benchmark ? el('span', {class: 'chip'}, 'kıyas') : chip(busy(p), `${p.positions.length} coinde`, 'nakitte')),
       el('div', {class: 'ds'}, BOTS[p.id]?.short || ''),
-      vals.length > 2 && vals.some(v => Math.abs(v) > 1e-9) ? spark(vals, p.ret >= 0, 300, 56, true, color(p.id)) : el('div', {style: 'height:56px;display:flex;align-items:center', class: 'sub'}, 'Henüz hareket yok: bakiye başlangıçta.'),
+      vals.length > 2 && vals.some(v => Math.abs(v) > 1e-9) ? spark(vals, p.ret >= 0, 300, 56, true, color(p.id)) : el('div', {class: 'flat'}, 'henüz hareket yok'),
       el('div', {class: 'row'}, el('span', {class: 'big n'}, usd(p.value)), el('b', {class: 'n ' + cls(p.ret)}, pct(p.ret))),
-      el('div', {class: 'row sub'}, el('span', {}, 'Başlangıç ' + usd(p.initial)), el('span', {}, 'En büyük düşüş ' + pct(Math.min(p.maxdd, 0)))),
+      el('div', {class: 'row sub'}, el('span', {}, 'Başlangıç ' + usd(p.initial)), el('span', {}, 'Maks. düşüş ' + pct(Math.min(p.maxdd, 0)))),
       el('span', {class: 'go'}, 'Botu aç'));
   }));
   const scale = Math.max(0.02, ...D.portfolios.map(p => Math.abs(p.ret)));
