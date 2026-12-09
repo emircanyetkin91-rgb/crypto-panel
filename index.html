@@ -27,7 +27,7 @@
   --pos:#3ddc97;--neg:#ff6f6f;--warn:#f2b441;--grid:rgba(112,140,255,.10);--axis:rgba(150,170,255,.32);
   --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 18px 40px -24px rgba(0,0,0,.8);
   --glow:radial-gradient(1100px 560px at 85% -12%,rgba(61,115,255,.30),transparent 62%),radial-gradient(900px 520px at -12% 28%,rgba(155,140,255,.12),transparent 60%),radial-gradient(800px 500px at 60% 110%,rgba(94,220,255,.08),transparent 60%);
-  --s-kurallar:#338ced;--s-ajan:#e76624;--s-agresif:#9887ef;--s-teyit:#eb6263;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;--s-btcf:#0aac23;
+  --s-kurallar:#338ced;--s-ajan:#e76624;--s-agresif:#9887ef;--s-teyit:#eb6263;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;--s-btcf:#0aac23;--s-dip:#25a9d6;
 }
 :root[data-theme=light]{
   color-scheme:light;
@@ -38,7 +38,7 @@
   --pos:#0b8a55;--neg:#cf3f2e;--warn:#a86b00;--grid:#e6ebf6;--axis:#b8c3df;
   --shadow:0 1px 2px rgba(12,20,48,.05);
   --glow:radial-gradient(1000px 500px at 85% -15%,rgba(61,115,255,.10),transparent 60%),radial-gradient(800px 460px at -10% 30%,rgba(155,140,255,.08),transparent 60%);
-  --s-kurallar:#257de0;--s-ajan:#f47230;--s-agresif:#6a4ce2;--s-teyit:#ec4647;--s-kisa:#00b894;--s-altut_btc:#f2a600;--s-altut_5:#ee7fac;--s-btcf:#008a17;
+  --s-kurallar:#257de0;--s-ajan:#f47230;--s-agresif:#6a4ce2;--s-teyit:#ec4647;--s-kisa:#00b894;--s-altut_btc:#f2a600;--s-altut_5:#ee7fac;--s-btcf:#008a17;--s-dip:#0b8fb5;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -363,7 +363,7 @@ footer p{margin:0;max-width:90ch}
     <div class="grid">
       <div class="card">
         <div class="ch"><h2>Bot neyi bekliyor</h2><a class="lnk" href="#nasil">Göstergeler nasıl okunur</a></div>
-        <p class="sub" style="margin:0;padding:12px 18px 4px;max-width:100ch">Bot bir coini, iki çubuk da siyah alım çizgisini geçip yeşile döndüğünde alır; biri geri döndüğünde satar. Günlük kurallar ana, agresif, ajanlı, teyitli ve BTC filtreli botu; 4 saatlik kurallar kısa vade botunu yönetir.</p>
+        <p class="sub" style="margin:0;padding:12px 18px 4px;max-width:100ch">Bot bir coini, iki çubuk da siyah alım çizgisini geçip yeşile döndüğünde alır; biri geri döndüğünde satar. Günlük kurallar ana, agresif, ajanlı, teyitli ve BTC filtreli botu; dipten al botu bunlardan bağımsız, düşüşte alıp toparlanmada satar; 4 saatlik kurallar kısa vade botunu yönetir.</p>
         <div id="radar"></div>
       </div>
     </div>
@@ -532,6 +532,8 @@ const BOTS = {
     desc: 'Aynı kuralların hızlı sürümü: 30 günlük ortalama ve 7 günlük değişime bakar, dört saatte bir karar verir. 1.000 dolarla çalışır.'},
   btcf: {iv: '1d', risk: 'Orta', freq: 'Günde bir', short: 'Ana kurallar; Bitcoin düşüş trendindeyken diğer coinleri tutmaz.',
     desc: 'Ana portföyle aynı kurallar, ama Bitcoin 100 günlük ortalamasının altındayken ETH, SOL, BNB ve XRP almaz, eldekileri satar. Altcoinlerin Bitcoin düşerken daha sert düştüğü fikrini sınayan bir deney.'},
+  dip: {iv: '1d', risk: 'Yüksek', freq: 'Günde bir', short: 'Düşüşte alır, toparlanmada satar; trend takibinin tersi.',
+    desc: 'Trend takibinin tersi: coin sert düşüp aşırı satım bölgesine inince alır, toparlayıp aşırı alıma yaklaşınca satar. Zarar kesme ve bekleme süresi sınırı vardır. Düşen piyasada nakitte beklemek yerine dibi yakalayıp yakalayamadığını sınayan bir deney; geçmiş testte trend takibinden zayıf çıktı.'},
   altut_btc: {iv: '1d', risk: 'Yüksek', freq: 'Hiç', short: 'İlk gün Bitcoin alınır, hiç dokunulmaz.', desc: 'Kıyas portföyü: ilk gün tamamı Bitcoin\'e yatırılır ve hiç dokunulmaz.'},
   altut_5: {iv: '1d', risk: 'Yüksek', freq: 'Hiç', short: 'İlk gün beş coin eşit alınır, hiç dokunulmaz.', desc: 'Kıyas portföyü: ilk gün beş coine eşit dağıtılır ve hiç dokunulmaz.'}};
 
@@ -539,6 +541,11 @@ function rules(id) {
   const kw = (k, c) => el('span', {class: 'kw ' + c}, k);
   const p = (...k) => el('p', {}, ...k);
   if (id.startsWith('altut')) return [p(kw('AL', 'buy'), id === 'altut_btc' ? 'ilk gün tamamını Bitcoin\'e yatır.' : 'ilk gün beş coine eşit dağıt.'), p(kw('BEKLE', 'wait'), 'hiç satma. Bu portföy yalnızca kıyas için tutulur.')];
+  if (id === 'dip') return [
+    p(kw('EĞER', 'if'), 'bir coin sert düşüp aşırı satım bölgesine inerse (momentum göstergesi çok düşükse) ve elde değilse'),
+    p(kw('AL', 'buy'), 'portföyün küçük bir payı kadar (en fazla beş coine ayrı ayrı).'),
+    p(kw('SAT', 'sell'), 'fiyat toparlayıp aşırı alıma yaklaşınca (tepeden satış), ', kw('YA DA', 'if'), 'fiyat girişin belirgin altına inerse (zarar kes), ', kw('YA DA', 'if'), 'bekleme süresi dolarsa.'),
+    p(kw('KONTROL', 'if'), 'günde bir, kapanmış günlük mumlarla.')];
   const k = id === 'kisa', avg = k ? '30 günlük' : '100 günlük', mom = k ? '7 günlük' : '30 günlük';
   const out = [p(kw('EĞER', 'if'), `bir coinin fiyatı ${avg} ortalamasının üstündeyse `, kw('VE', 'if'), `${mom} değişimi artıdaysa`)];
   if (id === 'teyit') out.push(p(kw('BEKLE', 'wait'), 'bu durum üç gün üst üste sürsün.'));
@@ -1009,7 +1016,7 @@ function renderMarketPage() {
   $('cChip').replaceChildren(d ? chip(true, 'Günlük sinyal açık') : k ? chip(true, 'Kısa vade sinyali açık') : chip(false, '', 'Bekleniyor'));
   $('cSig').replaceChildren(
     el('div', {class: 'st' + (d || k ? ' on' : '')}, d ? 'Günlük botlar alıma hazır' : k ? 'Kısa vade botu alıma hazır' : 'Alım için koşullar henüz oluşmadı'),
-    el('div', {class: 'grp'}, 'Günlük kurallar · ana, ajanlı, agresif, teyitli, BTC filtreli'),
+    el('div', {class: 'grp'}, 'Günlük kurallar · ana, ajanlı, agresif, teyitli, BTC filtreli, dipten al'),
     gauge('100 günlük ortalamaya göre', s.daily.gap, dist(s.daily.gap)), gauge('30 günlük değişim', s.daily.ret, pct(s.daily.ret)),
     el('div', {class: 'thr'}, 'alım çizgisi'), el('div', {class: 'sub'}, need(s.daily, 'Günlük')),
     el('div', {class: 'grp'}, '4 saatlik kurallar · kısa vade'),
