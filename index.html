@@ -27,7 +27,7 @@
   --pos:#3ddc97;--neg:#ff6f6f;--warn:#f2b441;--grid:rgba(112,140,255,.10);--axis:rgba(150,170,255,.32);
   --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 18px 40px -24px rgba(0,0,0,.8);
   --glow:radial-gradient(1100px 560px at 85% -12%,rgba(61,115,255,.30),transparent 62%),radial-gradient(900px 520px at -12% 28%,rgba(155,140,255,.12),transparent 60%),radial-gradient(800px 500px at 60% 110%,rgba(94,220,255,.08),transparent 60%);
-  --s-kurallar:#338ced;--s-ajan:#e76624;--s-agresif:#9887ef;--s-teyit:#eb6263;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;--s-btcf:#0aac23;--s-dip:#25a9d6;
+  --s-kurallar:#338ced;--s-ajan:#e76624;--s-agresif:#9887ef;--s-teyit:#eb6263;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;--s-btcf:#0aac23;--s-dip:#25a9d6;--s-pkisa:#b9bb3c;--s-porta:#999b1a;--s-puzun:#7f8112;
 }
 :root[data-theme=light]{
   color-scheme:light;
@@ -38,7 +38,7 @@
   --pos:#0b8a55;--neg:#cf3f2e;--warn:#a86b00;--grid:#e6ebf6;--axis:#b8c3df;
   --shadow:0 1px 2px rgba(12,20,48,.05);
   --glow:radial-gradient(1000px 500px at 85% -15%,rgba(61,115,255,.10),transparent 60%),radial-gradient(800px 460px at -10% 30%,rgba(155,140,255,.08),transparent 60%);
-  --s-kurallar:#257de0;--s-ajan:#f47230;--s-agresif:#6a4ce2;--s-teyit:#ec4647;--s-kisa:#00b894;--s-altut_btc:#f2a600;--s-altut_5:#ee7fac;--s-btcf:#008a17;--s-dip:#0b8fb5;
+  --s-kurallar:#257de0;--s-ajan:#f47230;--s-agresif:#6a4ce2;--s-teyit:#ec4647;--s-kisa:#00b894;--s-altut_btc:#f2a600;--s-altut_5:#ee7fac;--s-btcf:#008a17;--s-dip:#0b8fb5;--s-pkisa:#8d8f0c;--s-porta:#747600;--s-puzun:#5c5e00;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -363,7 +363,7 @@ footer p{margin:0;max-width:90ch}
     <div class="grid">
       <div class="card">
         <div class="ch"><h2>Bot neyi bekliyor</h2><a class="lnk" href="#nasil">Göstergeler nasıl okunur</a></div>
-        <p class="sub" style="margin:0;padding:12px 18px 4px;max-width:100ch">Bot bir coini, iki çubuk da siyah alım çizgisini geçip yeşile döndüğünde alır; biri geri döndüğünde satar. Günlük kurallar ana, agresif, ajanlı, teyitli ve BTC filtreli botu; dipten al botu bunlardan bağımsız, düşüşte alıp toparlanmada satar; 4 saatlik kurallar kısa vade botunu yönetir.</p>
+        <p class="sub" style="margin:0;padding:12px 18px 4px;max-width:100ch">Bot bir coini, iki çubuk da siyah alım çizgisini geçip yeşile döndüğünde alır; biri geri döndüğünde satar. Günlük kurallar ana, agresif, ajanlı, teyitli ve BTC filtreli botu; dipten al botu bunlardan bağımsız, düşüşte alıp toparlanmada satar; 4 saatlik kurallar kısa vade botunu yönetir. DOGE, ADA, LINK, AVAX ve DOT'u yalnızca popüler coin botları izler: günlük kural orta vadeyi, 4 saatlik kural kısa vadeyi yönetir.</p>
         <div id="radar"></div>
       </div>
     </div>
@@ -426,7 +426,7 @@ footer p{margin:0;max-width:90ch}
 
   <!-- PİYASA -->
   <section id="p-piyasa" hidden>
-    <div class="ph"><div><h1>Piyasa</h1><p>Botun izlediği beş coinin mum grafikleri ve alım koşullarına ne kadar uzak oldukları.</p></div><div class="pills" id="coinPick" role="group" aria-label="Coin seç"></div></div>
+    <div class="ph"><div><h1>Piyasa</h1><p>Botların izlediği on coinin mum grafikleri ve alım koşullarına ne kadar uzak oldukları.</p></div><div class="pills" id="coinPick" role="group" aria-label="Coin seç"></div></div>
     <div class="grid g21">
       <div class="card">
         <div class="ch"><h2 id="cTitle"></h2><div class="pills" id="ivPick" role="group" aria-label="Mum aralığı"><button data-iv="1d" aria-pressed="true">Günlük</button><button data-iv="4h" aria-pressed="false">4 saatlik</button></div></div>
@@ -460,15 +460,16 @@ footer p{margin:0;max-width:90ch}
         <div class="ch"><h2>Kurallar</h2></div>
         <div class="cb prose">
           <p>Bot trend takip eder. Bir coini, fiyatı <b>100 günlük ortalamasının üstündeyken</b> ve <b>son 30 günde artıdayken</b> alır. İki koşuldan biri bozulduğunda satar ve nakde döner. Karar günde bir kez, kapanmış günlük mumlara bakılarak verilir; işlem botun çalıştığı andaki güncel fiyattan yapılır.</p>
-          <p>Pozisyon büyüklüğü coinin oynaklığına göre ayarlanır: sakin dönemde daha büyük, çalkantılı dönemde daha küçük alır. Beş coin eşit ağırlıkla izlenir. Kaldıraç ve açığa satış yoktur.</p>
-          <p>Kısa vade botu aynı mantığı daha hızlı ölçülerle uygular: 30 günlük ortalama ve 7 günlük değişim, dört saatte bir kontrol.</p>
+          <p>Pozisyon büyüklüğü coinin oynaklığına göre ayarlanır: sakin dönemde daha büyük, çalkantılı dönemde daha küçük alır. Her bot beş coini eşit ağırlıkla izler. Kaldıraç ve açığa satış yoktur.</p>
+          <p>Kısa vade botu aynı mantığı daha hızlı ölçülerle uygular: 30 günlük ortalama ve 7 günlük değişim, dört saatte bir kontrol. Boş al-satları azaltmak için fiyatın ortalamayı %3 geçmesini bekler.</p>
+          <p>Popüler coin botları DOGE, ADA, LINK, AVAX ve DOT'u üç vadede izler: kısa (4 saatlik), orta (ana kuralın aynısı) ve uzun (200 günlük ortalama, 90 günlük değişim).</p>
         </div>
       </div>
       <div class="card">
         <div class="ch"><h2>Göstergeler nasıl okunur</h2></div>
         <div class="cb prose">
           <p>Her coin için iki çubuk vardır. <b>Ortalama</b> çubuğu fiyatın ortalamaya göre nerede olduğunu, <b>momentum</b> çubuğu fiyatın son dönemde ne kadar değiştiğini gösterir.</p>
-          <p>Çubuğun üstündeki siyah çizgi <b>alım çizgisidir</b>, yani sıfır noktası: ortalama için fiyatın ortalamaya eşit olduğu, momentum için fiyatın değişmediği yer. Çubuk çizginin solunda gri, sağında yeşil görünür.</p>
+          <p>Çubuğun üstündeki siyah çizgi <b>alım çizgisidir</b>, ortalama için fiyatın ortalamaya eşit olduğu (kısa vadede %3 üstü), momentum için fiyatın değişmediği yer. Çubuk çizginin solunda gri, sağında yeşil görünür.</p>
           <p>İki çubuk da yeşile döndüğünde alım sinyali açılır. Biri geri griye döndüğünde bot satar.</p>
         </div>
       </div>
@@ -481,7 +482,7 @@ footer p{margin:0;max-width:90ch}
     </div>
   </section>
 </main>
-<footer><p>Coinler: BTC, ETH, SOL, BNB, XRP. Yalnızca spot, kaldıraç yok. Her işlemde tek yön %0,15 komisyon ve fiyat kayması düşülür. Fiyatlar Binance'ten alınır, panel dört saatte bir güncellenir. Tüm portföyler sanal parayla çalışır; sonuçlar yatırım tavsiyesi değildir.</p></footer>
+<footer><p>Coinler: BTC, ETH, SOL, BNB, XRP; popüler botlarda DOGE, ADA, LINK, AVAX, DOT. Yalnızca spot, kaldıraç yok. Her işlemde tek yön %0,15 komisyon ve fiyat kayması düşülür. Fiyatlar Binance'ten alınır, panel dört saatte bir güncellenir. Tüm portföyler sanal parayla çalışır; sonuçlar yatırım tavsiyesi değildir.</p></footer>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -515,8 +516,10 @@ const svgText = (a, txt) => { const t = sv('text', a); t.textContent = txt; retu
 let D, rangeDays = 0, hidden = new Set(), shown = {trades: 30, closed: 20}, uid = 0;
 const ui = {pnl: 'kurallar', tab: 'perf', coin: 'BTC', iv: '1d', bcoin: null, ttab: 'all'};
 
-const COIN_C = {BTC: '#f7931a', ETH: '#627eea', SOL: '#9945ff', BNB: '#e0a800', XRP: '#8fa3c4'};
-const COIN_N = {BTC: 'Bitcoin', ETH: 'Ethereum', SOL: 'Solana', BNB: 'BNB', XRP: 'XRP'};
+const COIN_C = {BTC: '#f7931a', ETH: '#627eea', SOL: '#9945ff', BNB: '#e0a800', XRP: '#8fa3c4', DOGE: '#b59a30', ADA: '#2a6fdb', LINK: '#4a7bf0', AVAX: '#e84142', DOT: '#e6007a'};
+const COIN_N = {BTC: 'Bitcoin', ETH: 'Ethereum', SOL: 'Solana', BNB: 'BNB', XRP: 'XRP', DOGE: 'Dogecoin', ADA: 'Cardano', LINK: 'Chainlink', AVAX: 'Avalanche', DOT: 'Polkadot'};
+const POP = ['DOGE', 'ADA', 'LINK', 'AVAX', 'DOT'], isPop = id => ['pkisa', 'porta', 'puzun'].includes(id);
+const DASH = {pkisa: '2 5', porta: '9 5'};   // popüler botlar aynı renk ailesinde; çizgi deseni ayırır
 const coinBadge = c => el('span', {class: 'coin', style: `background:${COIN_C[c] || '#3a4a7a'}`}, c.slice(0, 3));
 
 const BOTS = {
@@ -529,11 +532,17 @@ const BOTS = {
   teyit: {iv: '1d', risk: 'Orta', freq: 'Günde bir', short: 'Yeni alım için sinyalin 3 gün açık kalmasını bekler.',
     desc: 'Ana portföyle aynı kurallar, ama yeni alım için sinyalin üç gün üst üste açık kalmasını bekler; satışı beklemeden yapar. Gereksiz al-satları azaltıp azaltmadığını görmek için çalışan bir deney.'},
   kisa: {iv: '4h', risk: 'Orta-yüksek', freq: 'Dört saatte bir', short: 'Aynı mantık, 4 saatlik mumlar ve kısa ölçüler.',
-    desc: 'Aynı kuralların hızlı sürümü: 30 günlük ortalama ve 7 günlük değişime bakar, dört saatte bir karar verir. 1.000 dolarla çalışır.'},
+    desc: 'Aynı kuralların hızlı sürümü: 30 günlük ortalama ve 7 günlük değişime bakar, dört saatte bir karar verir. Fiyat ortalamanın çevresinde gidip gelirken boş yere al-sat yapmamak için %3 tampon kullanır. 1.000 dolarla çalışır.'},
   btcf: {iv: '1d', risk: 'Orta', freq: 'Günde bir', short: 'Ana kurallar; Bitcoin düşüş trendindeyken diğer coinleri tutmaz.',
     desc: 'Ana portföyle aynı kurallar, ama Bitcoin 100 günlük ortalamasının altındayken ETH, SOL, BNB ve XRP almaz, eldekileri satar. Altcoinlerin Bitcoin düşerken daha sert düştüğü fikrini sınayan bir deney.'},
   dip: {iv: '1d', risk: 'Yüksek', freq: 'Günde bir', short: 'Düşüşte alır, toparlanmada satar; trend takibinin tersi.',
     desc: 'Trend takibinin tersi: coin sert düşüp aşırı satım bölgesine inince alır, toparlayıp aşırı alıma yaklaşınca satar. Zarar kesme ve bekleme süresi sınırı vardır. Düşen piyasada nakitte beklemek yerine dibi yakalayıp yakalayamadığını sınayan bir deney; geçmiş testte trend takibinden zayıf çıktı.'},
+  pkisa: {iv: '4h', risk: 'Yüksek', freq: 'Dört saatte bir', short: 'DOGE, ADA, LINK, AVAX, DOT; 4 saatlik mumlar, hızlı ölçüler.',
+    desc: 'Popüler coinlerin kısa vade botu: DOGE, ADA, LINK, AVAX ve DOT. 30 günlük ortalama ve 7 günlük değişime bakar, dört saatte bir karar verir, %3 tampon kullanır.'},
+  porta: {iv: '1d', risk: 'Yüksek', freq: 'Günde bir', short: 'Aynı beş popüler coin; ana botun günlük kuralları.',
+    desc: 'Popüler coinlerin orta vade botu: ana portföyün kurallarını DOGE, ADA, LINK, AVAX ve DOT üzerinde uygular. Aynı kuralın farklı coinlerde nasıl çalıştığını gösterir.'},
+  puzun: {iv: '1d', risk: 'Yüksek', freq: 'Günde bir', short: 'Aynı beş popüler coin; yavaş ölçüler, seyrek işlem.',
+    desc: 'Popüler coinlerin uzun vade botu: 200 günlük ortalama ve 90 günlük değişime bakar, %5 tampon kullanır, az işlem yapar. Geçmiş testte son üç yılda zarar etti; canlıda nasıl davrandığını görmek için çalışan bir deney.'},
   altut_btc: {iv: '1d', risk: 'Yüksek', freq: 'Hiç', short: 'İlk gün Bitcoin alınır, hiç dokunulmaz.', desc: 'Kıyas portföyü: ilk gün tamamı Bitcoin\'e yatırılır ve hiç dokunulmaz.'},
   altut_5: {iv: '1d', risk: 'Yüksek', freq: 'Hiç', short: 'İlk gün beş coin eşit alınır, hiç dokunulmaz.', desc: 'Kıyas portföyü: ilk gün beş coine eşit dağıtılır ve hiç dokunulmaz.'}};
 
@@ -546,13 +555,13 @@ function rules(id) {
     p(kw('AL', 'buy'), 'portföyün küçük bir payı kadar (en fazla beş coine ayrı ayrı).'),
     p(kw('SAT', 'sell'), 'fiyat toparlayıp aşırı alıma yaklaşınca (tepeden satış), ', kw('YA DA', 'if'), 'fiyat girişin belirgin altına inerse (zarar kes), ', kw('YA DA', 'if'), 'bekleme süresi dolarsa.'),
     p(kw('KONTROL', 'if'), 'günde bir, kapanmış günlük mumlarla.')];
-  const k = id === 'kisa', avg = k ? '30 günlük' : '100 günlük', mom = k ? '7 günlük' : '30 günlük';
-  const out = [p(kw('EĞER', 'if'), `bir coinin fiyatı ${avg} ortalamasının üstündeyse `, kw('VE', 'if'), `${mom} değişimi artıdaysa`)];
+  const k = id === 'kisa' || id === 'pkisa', u = id === 'puzun', avg = k ? '30 günlük' : u ? '200 günlük' : '100 günlük', mom = k ? '7 günlük' : u ? '90 günlük' : '30 günlük', tmp = k ? 3 : u ? 5 : 0;
+  const out = [p(kw('EĞER', 'if'), `bir coinin fiyatı ${avg} ortalamasının ${tmp ? 'en az %' + tmp + ' ' : ''}üstündeyse `, kw('VE', 'if'), `${mom} değişimi artıdaysa`)];
   if (id === 'teyit') out.push(p(kw('BEKLE', 'wait'), 'bu durum üç gün üst üste sürsün.'));
   if (id === 'btcf') out.push(p(kw('VE', 'if'), 'coin Bitcoin değilse: Bitcoin de 100 günlük ortalamasının üstünde olsun.'));
   if (id === 'ajan') out.push(p(kw('SOR', 'ask'), 'yapay zekâ ajanına: haberleri okuyup alımı onaylar, yarıya indirir ya da reddeder.'));
   out.push(p(kw('AL', 'buy'), id === 'agresif' ? 'payına düşen tutarın tamamıyla.' : 'pozisyon büyüklüğünü coinin oynaklığına göre ayarlayarak.'));
-  out.push(p(kw('SAT', 'sell'), id === 'btcf' ? 'koşullardan biri bozulduğunda, beklemeden. Bitcoin ortalamanın altına inerse diğer coinler de satılır.' : 'iki koşuldan biri bozulduğunda, beklemeden.'));
+  out.push(p(kw('SAT', 'sell'), id === 'btcf' ? 'koşullardan biri bozulduğunda, beklemeden. Bitcoin ortalamanın altına inerse diğer coinler de satılır.' : tmp ? `fiyat ortalamanın %${tmp} altına inerse ya da ${mom} değişim −%${tmp} altına düşerse. Arada elindekini tutar.` : 'iki koşuldan biri bozulduğunda, beklemeden.'));
   out.push(p(kw('KONTROL', 'if'), k ? 'dört saatte bir, kapanmış 4 saatlik mumlarla.' : 'günde bir, kapanmış günlük mumlarla.'));
   return out;
 }
@@ -585,6 +594,12 @@ function retAgo(p, days) {
   if (!days) return now[1];
   const cut = now[0] - days * 864e5, then = pts.filter(q => q[0] <= cut).pop() || pts[0];
   return (1 + now[1]) / (1 + then[1]) - 1;
+}
+// Bitcoin'in, verilen bot başladığından beri getirisi (botlar farklı günlerde başladı)
+function btcSince(t0, q) {
+  const b = byId('altut_btc'); if (!b) return 0;
+  const pts = b.series.map(([t, v]) => [ts(t), v]), base = (pts.filter(x => x[0] <= t0).pop() || pts[0])[1];
+  return (1 + (q === undefined ? b.ret : q)) / (1 + base) - 1;
 }
 const usdAgo = (p, days) => {
   const pts = p.series; if (!pts.length) return 0;
@@ -624,14 +639,15 @@ function spark(vals, up, W = 92, H = 34, area = true, col) {
   s.append(sv('path', {d, fill: 'none', stroke: c, 'stroke-width': 1.8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke'}));
   return s;
 }
-function gauge(label, v, text) {
-  const pos = Math.max(0, Math.min(1, (v + 0.30) / 0.40)) * 100, on = v > 0;
+function gauge(label, v, text, line = 0) {     // line: alım çizgisinin yeri (tampon)
+  const pos = Math.max(0, Math.min(1, (v - line + 0.30) / 0.40)) * 100, on = v > line;
   return el('div', {class: 'gz'}, el('div', {class: 'l'}, el('span', {}, label), el('b', {class: on ? 'up' : ''}, text)),
     el('div', {class: 't', role: 'img', 'aria-label': `${label}: ${text}`},
       el('i', {style: on ? `left:75%;width:${pos - 75}%;background:var(--pos)` : `left:${pos}%;width:${75 - pos}%;background:var(--axis)`})));
 }
 const dist = g => g > 0 ? `%${nf(g * 100)} üstünde` : `%${nf(-g * 100)} altında`;
-const need = (d, label) => d.trend && d.mom ? `${label}: alım koşulu sağlandı` : `${label}: ` + [d.trend ? '' : 'fiyat ortalamayı geçmeli', d.mom ? '' : 'momentum artıya dönmeli'].filter(Boolean).join(' ve ');
+const TAMPON = 0.03;
+const need = (d, label, tmp) => d.trend && d.mom ? `${label}: alım koşulu sağlandı` : `${label}: ` + [d.trend ? '' : tmp ? 'fiyat ortalamayı %3 geçmeli' : 'fiyat ortalamayı geçmeli', d.mom ? '' : 'momentum artıya dönmeli'].filter(Boolean).join(' ve ');
 
 /* ---------- PANEL ---------- */
 function renderStatus() {
@@ -656,7 +672,7 @@ function overviewCard(p, host) {
     el('span', {class: 'v n'}, usd(x.value)), el('span', {class: 'q n'}, x.qty !== undefined ? qty(x.qty) + ' adet' : '%' + nf(x.weight * 100))));
   rows.push(el('div', {class: 'lgr'}, el('span', {class: 'dot', style: 'background:var(--acc)'}), el('span', {class: 'k'}, 'Nakit (USDT)'),
     el('span', {class: 'v n'}, usd(p.cash)), el('span', {class: 'q n'}, '%' + nf(Math.max(0, p.cash / p.value) * 100) + ' pay')));
-  const diff = p.ret - (byId('altut_btc')?.ret || 0);
+  const diff = p.ret - btcSince(startOf(p));
   rows.push(el('div', {class: 'sub', style: 'margin-top:2px'}, el('b', {class: cls(p.ret)}, pct(p.ret)), ' başlangıçtan beri · Bitcoin\'e göre ', el('b', {class: cls(diff)}, sign(diff) + nf(Math.abs(diff) * 100, 1) + ' puan')));
   host.replaceChildren(dn, el('div', {class: 'lg'}, ...rows));
 }
@@ -717,9 +733,9 @@ function renderRadar() {
     return el('a', {class: 'rad', href: '#piyasa/' + s.coin},
       el('div', {class: 'cn'}, coinBadge(s.coin), s.coin),
       gauge('Ortalama', s.daily.gap, dist(s.daily.gap)), gauge('Momentum', s.daily.ret, pct(s.daily.ret)),
-      gauge('Ortalama', s.short.gap, dist(s.short.gap)), gauge('Momentum', s.short.ret, pct(s.short.ret)),
+      gauge('Ortalama', s.short.gap, dist(s.short.gap), TAMPON), gauge('Momentum', s.short.ret, pct(s.short.ret)),
       el('div', {class: 'stc'}, d ? chip(true, 'Günlük sinyal açık') : k ? chip(true, 'Kısa vade sinyali açık') : chip(false, '', 'Bekleniyor'),
-        el('div', {class: 'sub', style: 'margin-top:4px;font-size:11.5px'}, d || k ? '' : (!s.short.trend && s.short.mom ? 'Kısa vade: fiyat ortalamayı geçmeli' : 'İki koşul da eksik'))));
+        el('div', {class: 'sub', style: 'margin-top:4px;font-size:11.5px'}, d || k ? '' : (!s.short.trend && s.short.mom ? 'Kısa vade: fiyat ortalamayı %3 geçmeli' : 'İki koşul da eksik'))));
   }));
 }
 
@@ -775,6 +791,10 @@ function lineChart(o = {}) {
   host.querySelector('svg')?.remove();
   const cw = Math.max(300, host.clientWidth - 20), W = cw, H = Math.round(Math.min(340, Math.max(250, cw * 0.42))), m = {l: 52, r: 14, t: 10, b: 28};
   const all = D.portfolios.filter(p => !only || only.includes(p.id)).map(p => ({id: p.id, label: p.label, pts: p.series.map(([t, v]) => [ts(t), v * 100])}));
+  if (only && only[0] !== 'altut_btc') {                 // bot sayfası: Bitcoin çizgisi botun başlangıcından ölçülür
+    const t0 = startOf(byId(only[0]));
+    all.forEach(a => { if (a.id === 'altut_btc') a.pts = a.pts.filter(q => q[0] >= t0).map(([t, v]) => [t, btcSince(t0, v / 100) * 100]); });
+  }
   const tmax = Math.max(...all.flatMap(s => s.pts.map(p => p[0]))), tmin0 = Math.min(...all.flatMap(s => s.pts.map(p => p[0])));
   const rd = only ? 0 : rangeDays, tmin = rd ? Math.max(tmin0, tmax - rd * 864e5) : tmin0;
   const ser = all.filter(s => !hid.has(s.id)).map(s => {
@@ -801,7 +821,7 @@ function lineChart(o = {}) {
   }
   ser.forEach(q => svg.append(q.pts.length === 1
     ? sv('circle', {cx: x(q.pts[0][0]), cy: y(q.pts[0][1]), r: 4, fill: color(q.id)})
-    : sv('path', {d: q.pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join(''), fill: 'none', stroke: color(q.id), 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'})));
+    : sv('path', {d: q.pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join(''), fill: 'none', stroke: color(q.id), 'stroke-width': 2, 'stroke-dasharray': DASH[q.id] || 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round'})));
   const cross = sv('line', {y1: m.t, y2: H - m.b, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden'});
   const marks = ser.map(q => sv('circle', {r: 4.5, fill: color(q.id), stroke: 'var(--cardsolid)', 'stroke-width': 2, visibility: 'hidden'}));
   svg.append(cross, ...marks);
@@ -953,14 +973,14 @@ function renderBot(pid) {
   const s30 = retAgo(p, 30), days = Math.max(1, (Date.now() - start) / 864e5), freq = (st.trades || 0) / days * 30;
   const cost = D.trades.filter(t => t.pid === pid).reduce((a, t) => a + (t.cost || 0), 0);
   const stat = (k, v, c) => el('div', {}, el('span', {class: 'lbl'}, k), el('b', {class: 'n ' + (c || '')}, v));
-  const diff = p.ret - (b?.ret || 0);
+  const diff = p.ret - btcSince(start);
   $('bStats').replaceChildren(
     stat('Bitcoin\'e göre', sign(diff) + nf(Math.abs(diff) * 100, 1) + ' puan', cls(diff)), stat('Son 30 gün', pct(s30), cls(s30)),
     stat('Risk profili', meta.risk || '–'), stat('Karar sıklığı', meta.freq || '–'),
     stat('İşlem sayısı', nf(st.trades || 0)), stat('Ayda ortalama işlem', nf(freq, 1)),
     stat('Kapanan işlem', st.closed ? `${st.closed} (${st.wins} kârlı)` : '0'), stat('En büyük düşüş', pct(Math.min(p.maxdd, 0)), p.maxdd < 0 ? 'down' : ''),
     stat('Coinde', usd(invested(p))), stat('Nakitte (USDT)', usd(p.cash)),
-    stat('Mum aralığı', meta.iv === '4h' ? '4 saat' : '1 gün'), stat('İzlenen coin', 'BTC, ETH, SOL, BNB, XRP'));
+    stat('Mum aralığı', meta.iv === '4h' ? '4 saat' : '1 gün'), stat('İzlenen coin', isPop(pid) ? POP.join(', ') : 'BTC, ETH, SOL, BNB, XRP'));
   $('bLive').replaceChildren(
     el('div', {}, el('span', {class: 'lbl'}, 'Mod'), el('b', {}, 'Sanal para (paper trading)')),
     el('div', {}, el('span', {class: 'lbl'}, 'Başlangıç'), el('b', {}, fmtT(start, false) + ' · ' + usd(p.initial))),
@@ -979,7 +999,7 @@ function renderBotTab(p) {
       el('div', {class: 'chart', id: 'bChart'}, el('div', {class: 'tip', id: 'bTip'})), el('div', {class: 'legend', id: 'bLegend'}));
     lineChart({host: 'bChart', tip: 'bTip', legend: 'bLegend', ids: pid === 'altut_btc' ? [pid] : [pid, 'altut_btc']});
   } else if (ui.tab === 'coin') {
-    const coins = Object.keys(D.candles || {}).length ? Object.keys(D.candles) : ['BTC', 'ETH', 'SOL', 'BNB', 'XRP'];
+    const coins = isPop(pid) ? POP : ['BTC', 'ETH', 'SOL', 'BNB', 'XRP'];
     if (!ui.bcoin || !coins.includes(ui.bcoin)) ui.bcoin = p.positions[0]?.coin || coins[0];
     const iv = BOTS[pid]?.iv || '1d';
     coins.forEach(c => { const bt = el('button', {'aria-pressed': String(c === ui.bcoin), type: 'button'}, c); bt.onclick = () => { ui.bcoin = c; renderBotTab(p); }; tools.append(bt); });
@@ -1012,17 +1032,17 @@ function renderMarketPage() {
     el('div', {}, el('span', {class: 'lbl'}, '30 gün'), el('b', {class: 'n ' + cls(s.daily.ret)}, pct(s.daily.ret, 2)))] : []));
   candleChart($('candle'), $('ctip'), $('clegend'), ui.coin, ui.iv);
   if (!s) return $('cSig').replaceChildren(empty('Sinyal verisi yok.'));
-  const d = s.daily.trend && s.daily.mom, k = s.short.trend && s.short.mom;
+  const d = s.daily.trend && s.daily.mom, k = s.short.trend && s.short.mom, pop = POP.includes(ui.coin);
   $('cChip').replaceChildren(d ? chip(true, 'Günlük sinyal açık') : k ? chip(true, 'Kısa vade sinyali açık') : chip(false, '', 'Bekleniyor'));
   $('cSig').replaceChildren(
-    el('div', {class: 'st' + (d || k ? ' on' : '')}, d ? 'Günlük botlar alıma hazır' : k ? 'Kısa vade botu alıma hazır' : 'Alım için koşullar henüz oluşmadı'),
-    el('div', {class: 'grp'}, 'Günlük kurallar · ana, ajanlı, agresif, teyitli, BTC filtreli, dipten al'),
+    el('div', {class: 'st' + (d || k ? ' on' : '')}, d ? (pop ? 'Orta vade botu alıma hazır' : 'Günlük botlar alıma hazır') : k ? 'Kısa vade botu alıma hazır' : 'Alım için koşullar henüz oluşmadı'),
+    el('div', {class: 'grp'}, pop ? 'Günlük kurallar · popüler orta vade' : 'Günlük kurallar · ana, ajanlı, agresif, teyitli, BTC filtreli, dipten al'),
     gauge('100 günlük ortalamaya göre', s.daily.gap, dist(s.daily.gap)), gauge('30 günlük değişim', s.daily.ret, pct(s.daily.ret)),
     el('div', {class: 'thr'}, 'alım çizgisi'), el('div', {class: 'sub'}, need(s.daily, 'Günlük')),
-    el('div', {class: 'grp'}, '4 saatlik kurallar · kısa vade'),
-    gauge('30 günlük ortalamaya göre', s.short.gap, dist(s.short.gap)), gauge('7 günlük değişim', s.short.ret, pct(s.short.ret)),
-    el('div', {class: 'thr'}, 'alım çizgisi'), el('div', {class: 'sub'}, need(s.short, '4 saatlik')),
-    el('p', {class: 'sub', style: 'margin:6px 0 0'}, 'Grafikteki mavi ve yeşil çizgiler bu ortalamalardır. Fiyat çizginin üstüne çıkıp orada kalırsa ortalama koşulu sağlanır.'));
+    el('div', {class: 'grp'}, pop ? '4 saatlik kurallar · popüler kısa vade' : '4 saatlik kurallar · kısa vade'),
+    gauge('30 günlük ortalamaya göre', s.short.gap, dist(s.short.gap), TAMPON), gauge('7 günlük değişim', s.short.ret, pct(s.short.ret)),
+    el('div', {class: 'thr'}, 'alım çizgisi'), el('div', {class: 'sub'}, need(s.short, '4 saatlik', true)),
+    el('p', {class: 'sub', style: 'margin:6px 0 0'}, 'Grafikteki mavi ve yeşil çizgiler bu ortalamalardır. Kısa vadede fiyatın yeşil çizgiyi %3 geçmesi beklenir.' + (pop ? ' Uzun vade botu 200 günlük ortalamaya bakar; burada gösterilmez.' : '')));
 }
 
 /* ---------- İŞLEMLER ---------- */
