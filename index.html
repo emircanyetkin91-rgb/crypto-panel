@@ -79,6 +79,8 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(
 .back svg{width:16px;height:16px}
 .grid{display:grid;gap:16px;margin-bottom:16px}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.kpi{padding:16px 18px}.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.2;margin:4px 0 2px}.kpi small{font-size:12.5px;color:var(--ink2)}
 .g21{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}
 .g11{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -278,6 +280,7 @@ footer p{margin:0;max-width:90ch}
   .wrap{padding:18px 14px 48px}
   .g3,.g11{grid-template-columns:minmax(0,1fr)}
   .ch{padding:12px 14px}.cb{padding:14px}
+  .kpis{grid-template-columns:minmax(0,1fr);gap:10px}.kpi{padding:12px 14px}.kpi b{font-size:24px}
   .botr,.mkr{padding:11px 14px}
   .rad{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:13px 14px}
   .rad .cn,.rad .stc{grid-column:1/-1}
@@ -333,20 +336,7 @@ footer p{margin:0;max-width:90ch}
   <!-- PANEL -->
   <section id="p-panel">
     <div class="ph"><div><h1>Genel bakış</h1><p id="status">Veri yükleniyor.</p></div></div>
-    <div class="grid g3 row1">
-      <div class="card">
-        <div class="ch"><h2>Ana portföy</h2><a class="lnk" href="#bot/kurallar">Ayrıntılar</a></div>
-        <div class="cb mid"><div class="ov" id="overview"></div></div>
-      </div>
-      <div class="card">
-        <div class="ch"><h2>Kâr ve zarar</h2><div class="pills" id="pnlPick" role="group" aria-label="Bot seç"></div></div>
-        <div class="cb mid" id="pnl"></div>
-      </div>
-      <div class="card">
-        <div class="ch"><h2>Yapay zekâ harcaması</h2></div>
-        <div class="cb mid" id="ai"></div>
-      </div>
-    </div>
+    <div class="kpis" id="kpis"></div>
     <div class="grid g21">
       <div class="card">
         <div class="ch"><h2>Başlangıçtan bu yana getiri</h2><div class="pills" id="range" role="group" aria-label="Zaman aralığı"><button data-d="7" aria-pressed="false">7 gün</button><button data-d="30" aria-pressed="false">30 gün</button><button data-d="0" aria-pressed="true">Tümü</button></div></div>
@@ -355,27 +345,22 @@ footer p{margin:0;max-width:90ch}
         <p class="sub" id="chartNote" style="margin:0;padding:0 18px 14px" hidden></p>
       </div>
       <div class="card">
-        <div class="ch"><h2>Aktif botlar</h2><span class="sub" id="botCount"></span></div>
+        <div class="ch"><h2>Botlar</h2><span class="sub" id="botCount"></span></div>
         <div class="bots" id="activeBots"></div>
         <div class="cf"><a href="#botlar">Tüm botları gör</a></div>
       </div>
     </div>
     <div class="grid">
       <div class="card">
-        <div class="ch"><h2>Bot neyi bekliyor</h2><a class="lnk" href="#nasil">Göstergeler nasıl okunur</a></div>
-        <p class="sub" style="margin:0;padding:12px 18px 4px;max-width:100ch">Bot bir coini, iki çubuk da siyah alım çizgisini geçip yeşile döndüğünde alır; biri geri döndüğünde satar. Günlük kurallar ana, agresif, ajanlı, teyitli ve BTC filtreli botu; dipten al botu bunlardan bağımsız, düşüşte alıp toparlanmada satar; 4 saatlik kurallar kısa vade botunu yönetir. DOGE, ADA, LINK, AVAX ve DOT'u yalnızca popüler coin botları izler: günlük kural orta vadeyi, 4 saatlik kural kısa vadeyi yönetir.</p>
+        <div class="ch"><h2>Alıma en yakın coinler</h2><a class="lnk" href="#nasil">Göstergeler nasıl okunur</a></div>
+        <p class="sub" style="margin:0;padding:12px 18px 4px;max-width:100ch">Bir bot coini, iki çubuk da alım çizgisini geçip yeşile döndüğünde alır. Alıma en yakın coinler üstte.</p>
         <div id="radar"></div>
       </div>
     </div>
-    <div class="grid g21">
+    <div class="grid">
       <div class="card">
         <div class="ch"><h2>Son işlemler</h2><a class="lnk" href="#islemler">Tümü</a></div>
         <div class="scroll" id="recent"></div>
-      </div>
-      <div class="card">
-        <div class="ch"><h2>Piyasa</h2><span class="sub">son 7 gün</span></div>
-        <div class="mk" id="market"></div>
-        <div class="cf"><a href="#piyasa">Mum grafikleri</a></div>
       </div>
     </div>
     <div class="grid">
@@ -478,6 +463,12 @@ footer p{margin:0;max-width:90ch}
       <div class="card">
         <div class="ch"><h2>Botlar ne yapıyor</h2></div>
         <div class="cb"><div class="how" id="how"></div></div>
+      </div>
+    </div>
+    <div class="grid g11">
+      <div class="card">
+        <div class="ch"><h2>Yapay zekâ harcaması</h2></div>
+        <div class="cb mid" id="ai"></div>
       </div>
     </div>
   </section>
@@ -707,6 +698,20 @@ function renderPnl() {
   $('pnl').replaceChildren(pnlBars(p), el('div', {class: 'sub', style: 'text-align:center;margin-top:2px'}, flat ? `${p.label} henüz işlem yapmadı; bakiye başlangıçtaki gibi.` : `${p.label} bakiyesindeki değişim, dolar olarak`));
 }
 
+// İlk açılışta yalnızca hareket eden botlar çizilir; nakitte bekleyenler %0'da üst üste biner.
+let hiddenInit = false;
+function initHidden() {
+  if (hiddenInit) return; hiddenInit = true;
+  D.portfolios.forEach(p => { if (p.id !== 'kurallar' && p.series.every(q => Math.abs(q[1]) < 1e-9)) hidden.add(p.id); });
+}
+function renderKpis() {
+  const S = strat(), b = byId('altut_btc'), tot = S.reduce((a, p) => a + p.value, 0), ini = S.reduce((a, p) => a + p.initial, 0), r = tot / ini - 1;
+  const tile = (l, v, c, sub) => el('div', {class: 'card kpi'}, el('span', {class: 'lbl'}, l), el('b', {class: 'n ' + c}, v), el('small', {}, sub));
+  $('kpis').replaceChildren(
+    tile(`${S.length} botun toplamı`, pct(r), cls(r), `${usd(tot)} · başlangıç ${usd(ini)}`),
+    tile('Bitcoin alıp tutmak', b ? pct(b.ret) : '–', b ? cls(b.ret) : '', b ? `${fmtT(startOf(b), false)} tarihinden beri` : ''),
+    tile('Pozisyondaki bot', `${S.filter(busy).length} / ${S.length}`, '', S.some(busy) ? S.filter(busy).map(p => p.label.replace(/ \(.*/, '')).join(', ') : 'hepsi nakitte bekliyor'));
+}
 function renderActiveBots() {
   const S = strat();
   $('botCount').textContent = `${S.length} bot · ${S.filter(busy).length} pozisyonda`;
@@ -728,7 +733,11 @@ function renderRadar() {
   const S = D.signals || [];
   if (!S.length) return $('radar').replaceChildren(empty('Sinyal durumu bir sonraki güncellemede burada görünecek.'));
   const head = el('div', {class: 'rad h'}, el('div', {}, 'Coin'), el('div', {}, 'Günlük · ortalama'), el('div', {}, 'Günlük · momentum'), el('div', {}, '4 saatlik · ortalama'), el('div', {}, '4 saatlik · momentum'), el('div', {class: 'stc'}, 'Durum'));
-  $('radar').replaceChildren(head, ...S.map(s => {
+  const near = s => Math.max(Math.min(s.daily.gap, s.daily.ret), Math.min(s.short.gap - TAMPON, s.short.ret));
+  const L = [...S].sort((a, b) => near(b) - near(a)), top = ui.radAll ? L : L.slice(0, 3);
+  const more = el('button', {class: 'more', type: 'button'}, ui.radAll ? 'Yalnızca en yakın 3 coini göster' : `${L.length} coinin tümünü göster`);
+  more.onclick = () => { ui.radAll = !ui.radAll; renderRadar(); };
+  $('radar').replaceChildren(head, ...top.map(s => {
     const d = s.daily.trend && s.daily.mom, k = s.short.trend && s.short.mom;
     return el('a', {class: 'rad', href: '#piyasa/' + s.coin},
       el('div', {class: 'cn'}, coinBadge(s.coin), s.coin),
@@ -736,7 +745,7 @@ function renderRadar() {
       gauge('Ortalama', s.short.gap, dist(s.short.gap), TAMPON), gauge('Momentum', s.short.ret, pct(s.short.ret)),
       el('div', {class: 'stc'}, d ? chip(true, 'Günlük sinyal açık') : k ? chip(true, 'Kısa vade sinyali açık') : chip(false, '', 'Bekleniyor'),
         el('div', {class: 'sub', style: 'margin-top:4px;font-size:11.5px'}, d || k ? '' : (!s.short.trend && s.short.mom ? 'Kısa vade: fiyat ortalamayı %3 geçmeli' : 'İki koşul da eksik'))));
-  }));
+  }), L.length > 3 ? more : '');
 }
 
 function renderHoldings() {
@@ -1122,7 +1131,7 @@ addEventListener('hashchange', () => { const pg = location.hash.slice(1).split('
 
 function render() {
   $('pf').replaceChildren(el('option', {value: 'all'}, 'Tüm botlar'), ...D.portfolios.map(p => el('option', {value: p.id}, p.label)));
-  renderStatus(); overviewCard(byId('kurallar'), $('overview')); renderPnl(); renderActiveBots(); renderMarket(); renderRadar(); renderHoldings(); renderAI(); renderRecent();
+  initHidden(); renderStatus(); renderKpis(); renderActiveBots(); renderRadar(); renderHoldings(); renderAI(); renderRecent();
 }
 $('range').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
