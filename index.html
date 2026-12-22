@@ -1,1194 +1,298 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentx · sanal portföy paneli</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Sanal parayla çalışan bir kripto alım satım botunun canlı paneli.">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AgentX · Sanal portföy</title>
+<meta name="description" content="Kripto stratejilerini sanal bakiyeyle karşılaştıran AgentX paneli. Gerçek emir gönderilmez.">
+<meta name="theme-color" content="#0B2924">
+<link rel="icon" type="image/svg+xml" href="brand/AgentX-App.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#050B1F">
-<link rel="preload" href="fonts/GoogleSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Inter-700.woff" as="font" type="font/woff" crossorigin>
 <style>
-@font-face{font-family:"Google Sans";src:url(fonts/GoogleSans-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Google Sans";src:url(fonts/GoogleSans-Medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Google Sans";src:url(fonts/GoogleSans-SemiBold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"Google Sans";src:url(fonts/GoogleSans-Bold.woff2) format("woff2");font-weight:700 800;font-style:normal;font-display:swap}
-</style>
-<script>try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
-<style>
-:root{
-  color-scheme:dark;
-  --page:#050B1F;--card:linear-gradient(180deg,#0D1B44 0%,#0B1738 100%);--cardsolid:#0B1738;--navbg:rgba(5,11,31,.8);
-  --line:rgba(110,140,255,.17);--line2:rgba(110,140,255,.09);--pill:rgba(61,115,255,.14);--accline:rgba(61,115,255,.6);
-  --ink:#EAF1FF;--ink2:#93A0C8;--label:#8C9DFF;--acc:#3D73FF;--acc2:#5EDCFF;--lav:#9B8CFF;
-  --brand:linear-gradient(100deg,#5EDCFF 0%,#3D73FF 55%,#9B8CFF 100%);
-  --pos:#3ddc97;--neg:#ff6f6f;--warn:#f2b441;--grid:rgba(112,140,255,.10);--axis:rgba(150,170,255,.32);
-  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 18px 40px -24px rgba(0,0,0,.8);
-  --glow:radial-gradient(1100px 560px at 85% -12%,rgba(61,115,255,.30),transparent 62%),radial-gradient(900px 520px at -12% 28%,rgba(155,140,255,.12),transparent 60%),radial-gradient(800px 500px at 60% 110%,rgba(94,220,255,.08),transparent 60%);
-  --s-kurallar:#338ced;--s-ajan:#e76624;--s-agresif:#9887ef;--s-teyit:#eb6263;--s-kisa:#00a888;--s-altut_btc:#d28e05;--s-altut_5:#e24d8b;--s-btcf:#0aac23;--s-dip:#25a9d6;--s-pkisa:#b9bb3c;--s-porta:#999b1a;--s-puzun:#7f8112;--s-dipk:#25a9d6;
+@font-face{font-family:I;font-weight:400;font-display:swap;src:url(fonts/Inter-400.woff) format("woff")}
+@font-face{font-family:I;font-weight:700;font-display:swap;src:url(fonts/Inter-700.woff) format("woff")}
+:root{--flow:url(brand/flow.jpg)}
+*{box-sizing:border-box}body{margin:0;background:#F3F6F5;color:#0B2924;font:14px I,sans-serif;letter-spacing:-.25px;font-variant-numeric:tabular-nums}header,nav,.row,.pair,a,.tabs,.label,.tag,.brand,.wrap{display:flex;align-items:center;gap:10px}header{background:white;border-bottom:1px solid #dfe6e3;height:78px}main,.wrap{width:min(1232px,92%);margin:auto}.wrap,.pair{justify-content:space-between}.brand svg{height:35px;fill:currentColor}a{cursor:pointer;color:inherit;text-decoration:none;font-weight:700}nav{gap:5px}nav a,.tabs a{padding:12px 17px;border-radius:10px;color:#536862;font-size:14px}nav a.on,.tabs a.on,.primary{background:#0B2924;color:#fff}nav a.on svg{color:#75F5BF}a:hover{opacity:.76}svg{display:block}small,.muted,p{color:#61756F;font-size:13px;line-height:1.6}small{display:block;font-size:12px;font-weight:400}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1.45px}h2{font-size:18px;letter-spacing:-.6px}h3{font-size:15px}p{font-size:15px;line-height:1.7;margin-top:10px}.title{margin:32px 0 22px}.tag,.label{display:inline-flex;font-size:12px;font-weight:700;gap:6px}.tag{background:#e6f7ef;color:#007859;border-radius:30px;padding:6px 11px}.gray{color:#526864;background:#edf2f0}.neg{color:#C23D50}.pos,.link{color:#007859}.link{font-size:13px}.red{color:#C23D50;background:#fff0f2}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor}.grid,.split,.three,.four,.stack{display:grid;gap:18px;align-items:stretch}.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1.93fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}.stack{grid-template-columns:100%}.box,.hero{background:white;border:1px solid #dfe6e3;border-radius:20px;padding:25px;min-width:0;overflow:hidden}.hero{background:linear-gradient(90deg,#092a25 0%,#092a25cc 29%,transparent 72%),var(--flow) center/cover,#092a25;color:white;border:none;padding:30px}.hero small,.hero p{color:#c0d9d0}.hero .tag{color:#ffffff;background:#ffffff19}.hero p{max-width:49%}.big{font-size:44px;letter-spacing:-2px;font-weight:700;margin:13px 0}.number{font-size:29px;font-weight:700;letter-spacing:-1.1px;margin:10px 0 6px}.metric+.metric{border-left:1px solid #e4eae7;padding-left:25px}.tabs{gap:3px;background:#f0f4f2;padding:4px;border-radius:12px;width:fit-content}.tabs a{font-size:12px;padding:8px 13px;border-radius:9px}.primary{padding:13px 18px;border-radius:12px;font-size:13px}.line{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #e7ece9}.line:last-child{border:none;padding-bottom:0}.coin,.tile{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;font-weight:700;color:white;font-size:18px;flex-shrink:0}.tile{border-radius:11px;background:#e6f6ef;color:#067657}.tile.t1{background:#eeeefe;color:#6255cf}.tile.t2{background:#fff3df;color:#ae6708}.tile.t3{background:#e8f2ff;color:#3576bb}.right{text-align:right}.legend{display:flex;gap:20px;align-items:center;margin:20px 0 10px}.chart{width:100%}.ring{width:192px;height:192px;border-radius:50%;display:grid;place-items:center;margin:25px auto}.ring>div{width:76%;height:76%;border-radius:50%;background:white;display:grid;place-content:center;text-align:center}.bar{height:7px;background:#e7eeeb;border-radius:4px;margin:12px 0;position:relative}.bar div{background:#12aa82;height:100%;border-radius:4px}.table{margin:18px -25px -25px}.tr{display:grid;grid-template-columns:2fr repeat(4,1fr) 1.1fr 18px;align-items:center;padding:13px 25px;gap:15px;border-top:1px solid #e8edea;text-align:right;font-weight:400}.tr>*:first-child{text-align:left}.th{background:#f7f9f8;color:#61756F;font-size:12px}.tx{grid-template-columns:1fr 1fr 1.2fr .8fr .8fr 2fr}.tx>*:last-child{text-align:left;margin-left:24px}.list{grid-template-columns:1.35fr repeat(5,1fr)}.mob{display:none}footer{margin:25px auto 36px;color:#60746d;font-size:12px}summary{cursor:pointer;font-weight:700}details{padding:20px 0;border-bottom:1px solid #e4eae7}.swatch{height:116px;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}.art{background:var(--flow) center/cover,#092a25}.art svg{height:90px;fill:#75F5BF}.app{padding:16px;background:#0B2924;border-radius:20px}.app svg{width:53px;fill:#75F5BF}
+@media(max-width:1040px){main,.wrap{width:92%}nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:white;justify-content:space-evenly;gap:0;border-top:1px solid #dbe5df;padding:7px 0 max(8px,env(safe-area-inset-bottom))}nav a{flex-direction:column;gap:5px;font-size:11px;padding:8px 10px}header{height:61px}.brand svg{height:28px}.desk{display:none!important}.mob{display:block}.split,.grid,.three{grid-template-columns:100%}.four{grid-template-columns:1fr 1fr}.stack,.grid,.split,.three,.four{gap:12px}.box,.hero{border-radius:17px;padding:17px}.hero{background-position:27% center;padding:22px;background-image:linear-gradient(90deg,#092a25 0%,#092a25bb 45%,transparent),var(--flow)}.hero p{max-width:90%;font-size:13px}.title{margin:21px 0 16px}h1{font-size:25px;letter-spacing:-1px}h2{font-size:16px}.big{font-size:34px}.number{font-size:23px}.metric+.metric{padding-left:10px}.metric:nth-child(3){border:none;padding:0}.tabs a{padding:9px 10px}.legend{gap:12px;flex-wrap:wrap}.label,.tag,.link{font-size:11px}.row{gap:8px}.pair{gap:6px}.mobileStack{align-items:flex-start;flex-direction:column;gap:14px}.primary{padding:11px 12px;font-size:12px}.ring{width:161px;height:161px;margin:16px auto}.line{padding:14px 0}.chart{margin-top:8px}footer{padding-bottom:90px;font-size:11px}.art svg{height:54px}.hero small{color:white}.title small{font-size:11px}.X{grid-template-columns:1fr 1fr 1fr}.X .pair{display:block}.wrap>.tag{font-size:11px}p{font-size:14px}.swatch{font-size:12px}}
+
+/* ---------- uygulama eklemeleri ---------- */
+:focus-visible{outline:2px solid #12aa82;outline-offset:2px}
+header .wrap>.sidefoot{display:flex;align-items:center;gap:10px}
+.line>.row{min-width:0}.line>.right{flex-shrink:0;margin-left:14px}.line{align-items:center}
+.hold{display:grid;grid-template-columns:1.5fr 1fr .7fr 1fr 1fr;gap:12px;align-items:center}
+.hold .desk{font-size:14px}.hold small{margin-bottom:1px}
+.empty{color:#61756F;font-size:14px;margin:16px 0 4px;max-width:60ch}
+.cond{margin:26px 0}.cond h3,.cond h2{margin-bottom:2px}
+.wrapt{flex-wrap:wrap;width:auto}.wrapl{flex-wrap:wrap;gap:8px 18px;justify-content:center}
+.chartbox{position:relative}
+.split>.stack{align-content:start}
+.box[data-fit]{display:flex;flex-direction:column}.box[data-fit]>.chartbox{margin-top:auto}
+.tip{position:absolute;top:6px;display:none;pointer-events:none;z-index:2;background:#0B2924;color:#fff;border-radius:10px;padding:9px 11px;font-size:12px;white-space:nowrap}
+.tip small{color:#c0d9d0;margin-bottom:4px}.tip div{display:flex;align-items:center;gap:7px;line-height:1.7}.tip b{margin-left:auto;padding-left:14px}
+.more{justify-content:center;padding:16px 0 0;color:#007859;font-size:13px}
+.why{font-size:13px;margin:0 0 6px}
+a.tag{cursor:pointer}
+summary>.pair{display:inline-flex;width:calc(100% - 22px);vertical-align:middle}
+.tr.tx>span:last-child small{margin-top:1px}
+@media(min-width:1041px){
+ body{padding-left:248px}
+ header{position:fixed;left:0;top:0;bottom:0;width:248px;height:auto;border-bottom:0;border-right:1px solid #dfe6e3;align-items:stretch}
+ header .wrap{flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;margin:0;padding:28px 16px 22px;gap:30px}
+ header .brand{padding:0 10px}
+ header nav{flex-direction:column;align-items:stretch;gap:4px;flex:1;justify-content:flex-start}
+ header nav a{padding:13px 14px;gap:12px}
+ header .wrap>.sidefoot{flex-direction:column;align-items:flex-start;gap:8px;padding:16px 10px 0;border-top:1px solid #e4eae7}
+ main{width:min(1232px,92%)}
 }
-:root[data-theme=light]{
-  color-scheme:light;
-  --page:#EEF3FF;--card:#ffffff;--cardsolid:#ffffff;--navbg:rgba(238,243,255,.85);
-  --line:#dbe3f5;--line2:#e8eef9;--pill:#e6edff;--accline:#9db5ff;
-  --ink:#0B1738;--ink2:#55618a;--label:#3157e0;--acc:#3D73FF;--acc2:#1f8fc2;--lav:#6a5ce0;
-  --brand:linear-gradient(100deg,#2fb6e8 0%,#3D73FF 55%,#7b6cf0 100%);
-  --pos:#0b8a55;--neg:#cf3f2e;--warn:#a86b00;--grid:#e6ebf6;--axis:#b8c3df;
-  --shadow:0 1px 2px rgba(12,20,48,.05);
-  --glow:radial-gradient(1000px 500px at 85% -15%,rgba(61,115,255,.10),transparent 60%),radial-gradient(800px 460px at -10% 30%,rgba(155,140,255,.08),transparent 60%);
-  --s-kurallar:#257de0;--s-ajan:#f47230;--s-agresif:#6a4ce2;--s-teyit:#ec4647;--s-kisa:#00b894;--s-altut_btc:#f2a600;--s-altut_5:#ee7fac;--s-btcf:#008a17;--s-dip:#0b8fb5;--s-pkisa:#8d8f0c;--s-porta:#747600;--s-puzun:#5c5e00;--s-dipk:#0b8fb5;
+@media(max-width:1040px){
+ header .sidefoot small{display:none}
+ .hold{grid-template-columns:1fr auto}
+ nav a.on{border-radius:12px}
+ footer{padding-bottom:96px}
+ .tip{font-size:11px}
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:var(--glow),var(--page);background-attachment:fixed;color:var(--ink);font:400 14px/1.5 "Google Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-a{color:inherit}
-[hidden]{display:none!important}
-button{font:inherit}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
-.n{font-variant-numeric:tabular-nums}
-
-/* üst menü */
-.nav{position:sticky;top:0;z-index:20;background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:0 20px;height:62px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16.5px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
-.logo img{width:32px;height:32px;flex:none;display:block}
-.logo small{font-weight:600;font-size:12px;color:var(--ink2);letter-spacing:0}
-.links{display:flex;gap:2px;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none}
-.links::-webkit-scrollbar{display:none}
-.links a{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:9px;color:var(--label);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap;border:1px solid transparent}
-.links a svg{width:15px;height:15px;flex:none}
-.links a:hover{color:var(--ink)}
-.links a.on{color:var(--ink);background:var(--pill);border-color:var(--line)}
-.right{display:flex;align-items:center;gap:10px}
-.live{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--pos);box-shadow:0 0 0 4px rgba(61,220,151,.14);flex:none}
-.live.stale i{background:var(--neg);box-shadow:0 0 0 4px rgba(255,111,111,.14)}
-.ib{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--pill);color:var(--ink);cursor:pointer}
-.ib svg{width:17px;height:17px}
-
-/* sayfa */
-.wrap{max-width:1240px;margin:0 auto;padding:26px 20px 64px}
-.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:18px}
-.ph h1{font-size:22px;font-weight:800;letter-spacing:-.015em;margin:0;display:flex;align-items:center;gap:10px}
-.ph p{margin:4px 0 0;color:var(--ink2);max-width:72ch}
-.ph p b{color:var(--ink)}
-.back{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;color:var(--label);text-decoration:none}
-.back:hover{background:var(--pill)}
-.back svg{width:16px;height:16px}
-.grid{display:grid;gap:16px;margin-bottom:16px}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
-.kpi2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.kpi{padding:16px 18px}.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.2;margin:4px 0 2px}.kpi small{font-size:12.5px;color:var(--ink2)}
-.g21{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}
-.g11{grid-template-columns:repeat(2,minmax(0,1fr))}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.cb.mid{display:flex;flex-direction:column;justify-content:center}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0;display:flex;flex-direction:column;box-shadow:var(--shadow);position:relative}
-.ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:8px 18px;border-bottom:1px solid var(--line2);min-height:60px;box-sizing:border-box}
-.ch h2{font-size:14.5px;font-weight:700;margin:0;display:flex;align-items:center;gap:8px}
-.ch h2 .ico{width:16px;height:16px;color:var(--label)}
-.cb{padding:16px 18px;flex:1;min-width:0}
-.cf{padding:11px 18px;border-top:1px solid var(--line2);text-align:center}
-.cf a,.lnk{color:var(--label);font-weight:700;font-size:12.5px;text-decoration:none}
-.cf a:hover,.lnk:hover{color:var(--ink)}
-.lbl{font-size:12px;color:var(--label);font-weight:700}
-.sub{font-size:12.5px;color:var(--ink2)}
-.up{color:var(--pos)}.down{color:var(--neg)}.muted{color:var(--ink2)}
-.pills{display:inline-flex;flex-wrap:wrap;gap:3px}
-.pills button{font-size:12.5px;font-weight:700;color:var(--label);background:none;border:1px solid transparent;border-radius:7px;padding:5px 10px;cursor:pointer;white-space:nowrap}
-.pills button:hover{color:var(--ink)}
-.pills button[aria-pressed=true]{color:var(--ink);border-color:var(--accline);background:var(--pill)}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
-.chip.on{color:var(--pos);border-color:color-mix(in srgb,var(--pos) 40%,transparent);background:color-mix(in srgb,var(--pos) 10%,transparent)}
-.chip.wait{color:var(--label);border-color:var(--line)}
-.chip i{width:6px;height:6px;border-radius:50%;background:currentColor}
-.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
-.who{display:inline-flex;align-items:center;gap:8px;min-width:0}
-select{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--cardsolid);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:100%}
-.empty{padding:18px;color:var(--ink2);font-size:13.5px;max-width:64ch}
-.coin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:9.5px;font-weight:800;color:#fff;flex:none;letter-spacing:-.02em}
-
-/* genel bakış */
-.ov{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.ov .dn{flex:none;position:relative;width:150px;height:150px}
-.ov .dn svg{width:150px;height:150px;display:block}
-.ov .dn .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.ov .dn .c b{font-size:19px;font-weight:800;letter-spacing:-.01em}
-.ov .dn .c span{font-size:11px;color:var(--label);font-weight:700}
-.ov .lg{flex:1;min-width:150px;max-width:440px;display:flex;flex-direction:column;gap:9px}
-.lgr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 9px;align-items:center}
-.lgr .k{font-weight:700;font-size:12.5px}
-.lgr .q{grid-column:2;font-size:12px;color:var(--ink2)}
-.lgr .v{grid-row:1/span 2;grid-column:3;font-weight:700;color:var(--label);font-size:13px;text-align:right}
-.big{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-
-/* aktif botlar */
-.bots{display:flex;flex-direction:column}
-.botr{display:grid;grid-template-columns:minmax(0,1fr) auto 76px 58px;gap:2px 10px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--line2);text-decoration:none;color:inherit}
-.botr:last-child{border-bottom:0}
-.botr:hover{background:var(--pill)}
-.botr .nm{font-weight:700;display:flex;align-items:center;gap:8px;min-width:0}
-.botr .nm span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.botr .vv{text-align:right;font-weight:800}
-.botr{min-height:46px;box-sizing:border-box}
-.botr .st{font-size:12px;font-weight:700;color:var(--pos);white-space:nowrap}
-.botr .meta{grid-column:1;display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ink2)}
-.botr .rr{text-align:right;font-size:12.5px;font-weight:700}
-
-/* piyasa listesi */
-.mk{display:flex;flex-direction:column}
-.mkr{display:grid;grid-template-columns:auto minmax(0,1fr) 92px auto;gap:2px 12px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--line2);text-decoration:none}
-.mkr:last-child{border-bottom:0}
-.mkr:hover{background:var(--pill)}
-.mkr .nm{font-weight:700}
-.mkr .nm small{display:block;font-size:11.5px;color:var(--ink2);font-weight:600}
-.mkr svg{width:92px;height:34px;display:block}
-.mkr .pr{text-align:right;font-weight:800}
-.mkr .pr small{display:block;font-size:12px;font-weight:700}
-
-/* tablo */
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;font-weight:700;color:var(--label);font-size:12px;padding:10px 16px;border-bottom:1px solid var(--line2);white-space:nowrap}
-td{padding:11px 16px;border-bottom:1px solid var(--line2);vertical-align:middle}
-tbody tr:last-child td{border-bottom:0}
-tr.child td{padding-top:8px;padding-bottom:8px;font-size:12.5px;color:var(--ink2)}
-tr.child td:first-child{padding-left:44px;position:relative}
-tr.child td:first-child::before{content:"";position:absolute;left:27px;top:0;bottom:50%;width:10px;border-left:1px solid var(--axis);border-bottom:1px solid var(--axis)}
-.num{text-align:right;white-space:nowrap}
-td.strong{font-weight:700}
-th.mob,td.mob{display:none}
-td.why{color:var(--ink2);font-size:13px;min-width:200px}
-.side{font-weight:800}
-.nowrap{white-space:nowrap}
-.more{display:block;width:100%;border:0;border-top:1px solid var(--line2);background:none;font-size:12.5px;font-weight:700;color:var(--label);padding:11px;cursor:pointer;border-radius:0 0 12px 12px}
-.more:hover{color:var(--ink);background:var(--pill)}
-
-/* sinyal radarı */
-.rad{display:grid;grid-template-columns:96px repeat(4,minmax(0,1fr)) 200px;gap:10px 22px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--line2);text-decoration:none}
-.rad:last-child{border-bottom:0}
-.rad.h{padding-top:10px;padding-bottom:10px}
-.rad.h div{font-size:12px;color:var(--label);font-weight:700}
-a.rad:hover{background:var(--pill)}
-.rad .cn{display:flex;align-items:center;gap:9px;font-weight:800}
-.gz .l{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--ink2);white-space:nowrap}
-.gz .l b{color:var(--ink);font-weight:700}
-.gz .l b.up{color:var(--pos)}
-.gz .t{position:relative;height:7px;border-radius:4px;background:var(--line2);margin-top:5px}
-.gz .t>i{position:absolute;top:0;height:7px;border-radius:4px;min-width:3px}
-.gz .t::after{content:"";position:absolute;left:75%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink);border-radius:1px}
-
-/* grafikler */
-.chart{position:relative;padding:12px 10px 4px}
-.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
-.tip{position:absolute;pointer-events:none;background:var(--cardsolid);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px;box-shadow:0 10px 28px rgba(0,0,0,.35);display:none;min-width:190px;z-index:3}
-.tip .t{color:var(--label);font-weight:700;margin-bottom:5px}
-.tip .r{display:flex;justify-content:space-between;gap:16px;line-height:1.7}
-.legend{display:flex;flex-wrap:wrap;gap:2px 4px;padding:4px 12px 12px}
-.legend button,.legend span.lg{display:inline-flex;align-items:center;gap:7px;border:0;background:none;font-size:12.5px;font-weight:600;color:var(--ink);padding:5px 8px;border-radius:7px;cursor:pointer}
-.legend span.lg{cursor:default}
-.legend button:hover{background:var(--pill)}
-.legend button[aria-pressed=false]{color:var(--ink2);text-decoration:line-through}
-.legend button[aria-pressed=false] .dot{opacity:.25}
-.lline{display:inline-block;width:16px;height:2px;border-radius:1px}
-.rets{display:flex;flex-wrap:wrap;gap:6px 30px;padding:12px 18px 0}
-.rets div{display:flex;flex-direction:column}
-.rets b{font-size:13.5px}
-
-/* bot sayfası */
-.strip{display:flex;flex-wrap:wrap;gap:8px 34px;padding:14px 18px;border-bottom:1px solid var(--line2)}
-.strip .lbl{font-size:11.5px}
-.strip.eq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:0}
-.strip.eq>div{padding:14px 18px;border-right:1px solid var(--line2);min-width:0}
-.strip.eq>div:last-child{border-right:0}
-.strip.eq b{display:block;font-size:17px;font-weight:800;margin:3px 0 1px;white-space:nowrap}
-.strip.eq small{display:block;font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.strip b{display:flex;align-items:center;gap:6px;font-size:13px}
-.tabs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line2)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;grid-auto-rows:1fr}
-.stats>div{padding:13px 18px;border-bottom:1px solid var(--line2);min-width:0}
-.stats>div:nth-child(odd){border-right:1px solid var(--line2)}
-.stats .lbl{font-size:12px}
-.stats b{display:block;font-size:14px;margin-top:2px}
-.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
-.kv>div{display:flex;flex-direction:column;border-bottom:1px solid var(--line2);padding-bottom:9px}
-.kv b{font-size:13.5px}
-.seq{display:flex;flex-direction:column;gap:12px;font-size:13.5px;line-height:1.6}
-.seq p{margin:0}
-.kw{font-weight:800;font-size:12px;letter-spacing:.01em;margin-right:4px}
-.kw.if{color:var(--acc2)}.kw.buy{color:var(--pos)}.kw.sell{color:var(--neg)}.kw.wait{color:var(--warn)}.kw.ask{color:var(--s-agresif)}
-.botsw{display:flex;flex-wrap:wrap;gap:3px}
-.botsw a{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:8px;border:1px solid transparent;font-weight:700;font-size:12.5px;color:var(--label);text-decoration:none}
-.botsw a:hover{color:var(--ink)}
-.botsw a.on{color:var(--ink);border-color:var(--accline);background:var(--pill)}
-
-/* bot kartları */
-.bc{display:flex;flex-direction:column;gap:2px;padding:16px 18px;text-decoration:none}
-.bc .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.bc .nm{font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap}
-.bc .nm span:last-child{overflow:hidden;text-overflow:ellipsis}
-.bc .row.sub{white-space:nowrap;font-size:12px}
-.bc .ds{font-size:12.5px;line-height:1.5;color:var(--ink2);margin:4px 0 8px;height:3em;overflow:hidden}
-.bc .flat{height:56px;margin:4px 0 8px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink2)}
-.bc .flat::before,.bc .flat::after{content:"";flex:1;border-top:1px dashed var(--axis)}
-.bc .viz{height:56px;margin:4px 0 8px;flex:none}
-.bc .viz svg{display:block;width:100%;height:100%}
-.bc .row.sub{margin-bottom:12px}
-.bc .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.bc .row .big{font-size:22px}
-.bc .go{margin-top:auto;display:block;text-align:center;padding:9px;border-radius:9px;border:1px solid var(--accline);color:var(--ink);font-weight:700;font-size:12.5px;background:var(--pill)}
-
-/* piyasa sayfası */
-.sigd{display:flex;flex-direction:column;gap:12px}
-.sigd .grp{font-size:12px;font-weight:800;color:var(--label);margin-top:4px}
-.sigd .thr{display:flex;justify-content:flex-end;font-size:11px;color:var(--ink2);margin-top:-6px;padding-right:calc(25% - 26px)}
-.st{font-weight:800;font-size:15px}
-.st.on{color:var(--pos)}
-
-.dec{padding:14px 18px;border-bottom:1px solid var(--line2)}
-.dec:last-child{border-bottom:0}
-.dec .h{font-weight:700;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.dec .w{margin-top:3px;max-width:80ch;color:var(--ink)}
-.dec .a{margin-top:3px;font-size:13px;color:var(--ink2);max-width:80ch}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 26px}
-.how h3{font-size:14px;font-weight:800;margin:0 0 4px;display:flex;align-items:center;gap:8px}
-.how p{margin:0;font-size:13.5px;color:var(--ink2)}
-.prose{max-width:76ch;color:var(--ink2);font-size:14px}
-.prose p{margin:0 0 10px}
-.prose b{color:var(--ink)}
-footer{max-width:1240px;margin:0 auto;padding:18px 20px 40px;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line)}
-footer p{margin:0;max-width:90ch}
-
-@media (min-width:761px){.rad:not(.h) .gz .l span{display:none}}
-@media (max-width:1140px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:1060px){
-  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .g3>.card:last-child:nth-child(odd){grid-column:1/-1}
-  .row1>.card:first-child{grid-column:1/-1}
-  .row1>.card:last-child:nth-child(odd){grid-column:auto}
-  .g21{grid-template-columns:minmax(0,1fr)}
-  .rad{grid-template-columns:96px repeat(4,minmax(0,1fr))}
-  .rad .stc{grid-column:2/-1}
-  .stats{grid-auto-rows:auto}
-  .rad.h .stc{display:none}
-}
-@media (max-width:1000px){
-  .nav .in{flex-wrap:wrap;height:auto;padding:10px 20px 0;gap:8px}
-  .logo{flex:1}
-  .links{order:3;flex-basis:100%;justify-content:flex-start;margin:0 -20px;padding:0 16px 8px}
-}
-@media (max-width:760px){
-  .nav .in{padding:10px 14px 0}
-  .links{margin:0 -14px;padding:0 10px 8px}
-  .g4{grid-template-columns:minmax(0,1fr)}
-  .live span{display:none}
-  .wrap{padding:18px 14px 48px}
-  .g3,.g11{grid-template-columns:minmax(0,1fr)}
-  .ch{padding:12px 14px}.cb{padding:14px}
-  .strip.eq{grid-template-columns:repeat(2,minmax(0,1fr))}.strip.eq>div{padding:11px 14px;border-bottom:1px solid var(--line2)}.strip.eq>div:nth-child(even){border-right:0}
-  #botPick{width:100%}
-  .kpi2{grid-template-columns:minmax(0,1fr);gap:10px}#kpis{gap:10px}.kpi{padding:12px 14px}.kpi b{font-size:24px}
-  .botr,.mkr{padding:11px 14px}
-  .rad{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:13px 14px}
-  .rad .cn,.rad .stc{grid-column:1/-1}
-  .rad.h{display:none}
-  .stats>div{padding:12px 14px}
-  .botsw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;max-width:100vw}
-  .botsw a{white-space:nowrap}
-  .ph>div:first-child{min-width:0}
-  table.stack thead{display:none}
-  table.stack tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px 14px;border-bottom:1px solid var(--line2)}
-  table.stack tbody tr:last-child{border-bottom:0}
-  table.stack td{padding:0;border:0;text-align:left;white-space:normal;min-width:0}
-  table.stack td::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--label);font-weight:700}
-  table.stack td.title{grid-column:1/-1}
-  table.stack td.title::before,table.stack td.wide::before{display:none}
-  table.stack td.wide{grid-column:1/-1}
-  table.stack td.gone{display:none}
-  table.stack td.desk{display:none}
-  table.stack td.mob{display:block}
-  .bc .ds{height:auto;margin-bottom:4px}
-  .bc .viz{height:44px}
-  .tabs>.pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
-  .tabs select{width:100%}
-  table.stack tr.child{padding-left:30px}
-  table.stack tr.child td:first-child{padding-left:0}
-  table.stack tr.child td:first-child::before{display:none}
-}
-@media (prefers-reduced-motion:no-preference){.botr,.mkr,a.rad,.links a,.pills button{transition:background .15s,color .15s,border-color .15s}}
-
-/* ---------- uygulama düzeni: masaüstünde sol kenar çubuğu, telefonda alt sekme çubuğu ---------- */
-@media (min-width:1001px){
-  body{padding-left:228px}
-  .nav{position:fixed;left:0;top:0;bottom:0;width:228px;border-bottom:0;border-right:1px solid var(--line)}
-  .nav .in{flex-direction:column;align-items:stretch;gap:26px;height:100%;max-width:none;padding:20px 14px 16px}
-  .nav .logo{padding:0 8px}
-  .links{flex-direction:column;justify-content:flex-start;gap:4px;overflow:visible}
-  .links a{padding:10px 12px;font-size:14px;gap:11px}
-  .links a svg{width:17px;height:17px}
-  .nav .right{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 4px 0 8px;border-top:1px solid var(--line2)}
-  .wrap{padding-top:30px}
-}
-@media (max-width:1000px){
-  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
-  .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--page)}   /* bulanıklık, sabit alt çubuğu nav içine hapseder */
-  .links{position:fixed;left:0;right:0;bottom:0;z-index:30;order:0;flex-basis:auto;margin:0;gap:0;justify-content:space-around;overflow:visible;
-    padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
-  .links a{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:6px 2px;font-size:10.5px;justify-content:center;border-color:transparent}
-  .links a svg{width:20px;height:20px}
-  .links a.on{background:none;border-color:transparent;color:var(--ink)}
-  .links a.on svg{color:var(--acc2)}
-  .nav .in{flex-wrap:nowrap;height:54px;justify-content:space-between}
-}
+@media(max-width:1040px) and (min-width:700px){.three{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Ana menü">
-  <div class="in">
-    <a class="logo" href="#" aria-label="Agentx ana sayfa">
-      <img src="logo-64.png" alt="" width="32" height="32">
-      <span>Agentx <small>sanal portföy</small></span>
-    </a>
-    <div class="links" id="links">
-      <a href="#" data-r="panel"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Panel</a>
-      <a href="#botlar" data-r="botlar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="5" width="10" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2v3M6 9h.01M10 9h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Botlar</a>
-      <a href="#piyasa" data-r="piyasa"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3v10M4 5h0M8 2v12M12 4v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="2.8" y="5.5" width="2.4" height="5" rx=".6" fill="currentColor"/><rect x="6.8" y="4" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="10.8" y="6" width="2.4" height="4" rx=".6" fill="currentColor"/></svg>Piyasa</a>
-      <a href="#islemler" data-r="islemler"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h10l-3-3M13 11H3l3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>İşlemler</a>
-      <a href="#nasil" data-r="nasil"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 6.2a1.8 1.8 0 1 1 2.3 1.7c-.4.2-.6.5-.6.9v.4M8 11.2h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Nasıl çalışır</a>
-    </div>
-    <div class="right">
-      <div class="live" id="fresh"><i></i><span>Yükleniyor</span></div>
-      <button class="ib" id="theme" type="button"></button>
-    </div>
-  </div>
-</nav>
-
-<main class="wrap">
-  <!-- PANEL -->
-  <section id="p-panel">
-    <div class="ph"><div><h1>Genel bakış</h1><p id="status">Veri yükleniyor.</p></div></div>
-    <div class="grid g21" id="kpis"></div>
-    <div class="grid g21">
-      <div class="card">
-        <div class="ch"><h2>Başlangıçtan bu yana getiri</h2><div class="pills" id="range" role="group" aria-label="Zaman aralığı"><button data-d="7" aria-pressed="false">7 gün</button><button data-d="30" aria-pressed="false">30 gün</button><button data-d="0" aria-pressed="true">Tümü</button></div></div>
-        <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
-        <div class="legend" id="legend"></div>
-        <p class="sub" id="chartNote" style="margin:0;padding:0 18px 14px" hidden></p>
-      </div>
-      <div class="card">
-        <div class="ch"><h2>Botlar</h2><span class="sub" id="botCount"></span></div>
-        <div class="bots" id="activeBots"></div>
-        <div class="cf"><a href="#botlar">Tüm botları gör</a></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BOTLAR -->
-  <section id="p-botlar" hidden>
-    <div class="ph"><div><h1>Botlar</h1><p>Her bot ayrı bir sanal hesapla çalışır. Ayrıntı için bot adına dokun. Al-tut portföyleri kıyas içindir.</p></div></div>
-    <div class="grid">
-      <div class="card">
-        <div class="ch"><h2>Karşılaştırma</h2><span class="sub">başlangıçtan bu yana</span></div>
-        <div class="scroll" id="compare"></div>
-      </div>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="ch"><h2>Coin bakiyeleri</h2><span class="sub">tüm botlar</span></div>
-        <div id="holdings"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BOT DETAY -->
-  <section id="p-bot" hidden>
-    <div class="ph">
-      <div><h1><a class="back" href="#botlar" aria-label="Botlara dön"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span id="bName"></span></h1><p id="bDesc"></p></div>
-      <select id="botPick" aria-label="Bot seç"></select>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="strip eq" id="bStrip"></div>
-        <div class="tabs"><div class="pills" id="bTabs" role="group" aria-label="Görünüm"><button data-t="perf" aria-pressed="true">Performans</button><button data-t="coin" aria-pressed="false">Mum grafiği</button><button data-t="pos" aria-pressed="false">Pozisyonlar</button><button data-t="hist" aria-pressed="false">İşlem geçmişi</button></div><div id="bTabTools" class="pills"></div></div>
-        <div id="bBody"></div>
-      </div>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="ch"><h2><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M3 8h7M3 12h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Kurallar</h2></div>
-        <div class="cb"><div class="seq" id="bRules"></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PİYASA -->
-  <section id="p-piyasa" hidden>
-    <div class="ph"><div><h1>Piyasa</h1><p>Botların izlediği on coinin mum grafikleri ve alım koşullarına ne kadar uzak oldukları.</p></div><div class="pills" id="coinPick" role="group" aria-label="Coin seç"></div></div>
-    <div class="grid g21">
-      <div class="card">
-        <div class="ch"><h2 id="cTitle"></h2><div class="pills" id="ivPick" role="group" aria-label="Mum aralığı"><button data-iv="1d" aria-pressed="true">Günlük</button><button data-iv="4h" aria-pressed="false">4 saatlik</button></div></div>
-        <div class="rets" id="cRets"></div>
-        <div class="chart" id="candle"><div class="tip" id="ctip"></div></div>
-        <div class="legend" id="clegend"></div>
-      </div>
-      <div class="card">
-        <div class="ch"><h2>Alım koşulları</h2><span id="cChip"></span></div>
-        <div class="cb sigd" id="cSig"></div>
-      </div>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="ch"><h2>Alıma en yakın coinler</h2><a class="lnk" href="#nasil">Göstergeler nasıl okunur</a></div>
-        <p class="sub" style="margin:0;padding:12px 18px 4px;max-width:100ch">Bir bot coini, iki çubuk da alım çizgisini geçip yeşile döndüğünde alır. Alıma en yakın coinler üstte.</p>
-        <div id="radar"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- İŞLEMLER -->
-  <section id="p-islemler" hidden>
-    <div class="ph"><div><h1>İşlemler</h1><p>Botların yaptığı her alım ve satım, kapanan pozisyonların sonucu ve yapay zekâ ajanının kararları.</p></div></div>
-    <div class="grid">
-      <div class="card">
-        <div class="tabs"><div class="pills" id="tTabs" role="group" aria-label="Liste"><button data-t="all" aria-pressed="true">Tüm işlemler</button><button data-t="closed" aria-pressed="false">Kapanan işlemler</button><button data-t="agent" aria-pressed="false">Ajan kararları</button></div><select id="pf" aria-label="Bot seç"></select></div>
-        <div id="tBody"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NASIL -->
-  <section id="p-nasil" hidden>
-    <div class="ph"><div><h1>Nasıl çalışır</h1><p>Bu panel bir deneyin kaydıdır. Tüm botlar sanal parayla çalışır; gerçek alım satım yapılmaz ve buradaki hiçbir şey yatırım tavsiyesi değildir.</p></div></div>
-    <div class="grid g11">
-      <div class="card">
-        <div class="ch"><h2>Kurallar</h2></div>
-        <div class="cb prose">
-          <p>Bot trend takip eder. Bir coini, fiyatı <b>100 günlük ortalamasının üstündeyken</b> ve <b>son 30 günde artıdayken</b> alır. İki koşuldan biri bozulduğunda satar ve nakde döner. Karar günde bir kez, kapanmış günlük mumlara bakılarak verilir; işlem botun çalıştığı andaki güncel fiyattan yapılır.</p>
-          <p>Pozisyon büyüklüğü coinin oynaklığına göre ayarlanır: sakin dönemde daha büyük, çalkantılı dönemde daha küçük alır. Her bot beş coini eşit ağırlıkla izler. Kaldıraç ve açığa satış yoktur.</p>
-          <p>Kısa vade botu aynı mantığı daha hızlı ölçülerle uygular: 30 günlük ortalama ve 7 günlük değişim, dört saatte bir kontrol. Boş al-satları azaltmak için fiyatın ortalamayı %3 geçmesini bekler.</p>
-          <p>Popüler coin botları DOGE, ADA, LINK, AVAX ve DOT'u üç vadede izler: kısa (4 saatlik), orta (ana kuralın aynısı) ve uzun (200 günlük ortalama, 90 günlük değişim).</p>
-        </div>
-      </div>
-      <div class="card">
-        <div class="ch"><h2>Göstergeler nasıl okunur</h2></div>
-        <div class="cb prose">
-          <p>Her coin için iki çubuk vardır. <b>Ortalama</b> çubuğu fiyatın ortalamaya göre nerede olduğunu, <b>momentum</b> çubuğu fiyatın son dönemde ne kadar değiştiğini gösterir.</p>
-          <p>Çubuğun üstündeki siyah çizgi <b>alım çizgisidir</b>, ortalama için fiyatın ortalamaya eşit olduğu (kısa vadede %3 üstü), momentum için fiyatın değişmediği yer. Çubuk çizginin solunda gri, sağında yeşil görünür.</p>
-          <p>İki çubuk da yeşile döndüğünde alım sinyali açılır. Biri geri griye döndüğünde bot satar.</p>
-        </div>
-      </div>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="ch"><h2>Botlar ne yapıyor</h2></div>
-        <div class="cb"><div class="how" id="how"></div></div>
-      </div>
-    </div>
-    <div class="grid g11">
-      <div class="card">
-        <div class="ch"><h2>Yapay zekâ harcaması</h2></div>
-        <div class="cb mid" id="ai"></div>
-      </div>
-    </div>
-  </section>
-</main>
-<footer><p>Coinler: BTC, ETH, SOL, BNB, XRP; popüler botlarda DOGE, ADA, LINK, AVAX, DOT. Yalnızca spot, kaldıraç yok. Her işlemde tek yön %0,15 komisyon ve fiyat kayması düşülür. Fiyatlar Binance'ten alınır, panel dört saatte bir güncellenir. Tüm portföyler sanal parayla çalışır; sonuçlar yatırım tavsiyesi değildir.</p></footer>
-
+<header></header>
+<main></main>
 <script>
-const $ = id => document.getElementById(id) || document.createElement('div');   // kaldırılan bölümler için boş hedef
-const el = (tag, attrs = {}, ...kids) => {
-  const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null && v !== false) k === 'class' ? e.className = v : k === 'style' ? e.style.cssText = v : e.setAttribute(k, v);
-  for (const k of kids) if (k !== null && k !== undefined && k !== '') e.append(k);
-  return e;
-};
-const nf = (v, d = 0) => v.toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
-const usd = (v, d = 0) => nf(v, d) + ' $';
-const sign = v => v > 0 ? '+' : v < 0 ? '−' : '';
-const pct = (v, d = 1) => (Math.abs(v) < 0.5 * 10 ** (-d - 2) ? '' : sign(v)) + '%' + nf(Math.abs(v) * 100, d);
-const price = v => v >= 100 ? nf(v, 0) : v >= 1 ? nf(v, 2) : nf(v, 4);
-const cls = v => v > 0.00005 ? 'up' : v < -0.00005 ? 'down' : '';
-const ts = s => Date.parse(s.length <= 10 ? s + 'T00:00:00Z' : s.replace(' ', 'T') + (s.length <= 16 ? ':00Z' : 'Z'));
-const TZ = 'Europe/Istanbul';
-const fmtT = (ms, withTime = true) => new Date(ms).toLocaleString('tr-TR', withTime
-  ? {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: TZ}
-  : {day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ});
-const when = s => fmtT(ts(s), s.length > 10);
-const color = id => `var(--s-${id})`;
-const dot = id => el('span', {class: 'dot', style: `background:${color(id)}`});
-const who = (id, label) => el('span', {class: 'who'}, dot(id), el('span', {}, label));
-const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ve ' + a[a.length - 1];
-const money = v => sign(v) + usd(Math.abs(v), Math.abs(v) < 100 ? 2 : 0);
-const qty = q => nf(q, q < 1 ? 4 : q < 100 ? 2 : 0);
-const NS = 'http://www.w3.org/2000/svg';
-const sv = (tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
-const svgText = (a, txt) => { const t = sv('text', a); t.textContent = txt; return t; };
-let D, rangeDays = 0, hidden = new Set(), shown = {trades: 30, closed: 20}, uid = 0;
-const ui = {pnl: 'kurallar', tab: 'perf', coin: 'BTC', iv: '1d', bcoin: null, ttab: 'all'};
+const logo='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 213 52"><path d="M0 44 22 5h12L12 44zm18 0 10-18 6 10-5 8zm23 0L30 24l6-11 18 31z"/><path d="M40 5h13l-7 12h-6l-3-6z"/><path transform="translate(64 40) scale(0.02099609375 -0.02099609375)" d="M49 0 558 1490H958L1480 0H1141L902 719Q859 858 814.5 1023.5Q770 1189 721 1385H788Q740 1188 698.5 1021.5Q657 855 616 719L386 0ZM367 346V585H1162V346Z"/><path transform="translate(93.80302734375 40) scale(0.02099609375 -0.02099609375)" d="M625 -442Q485 -442 381.0 -406.5Q277 -371 212.0 -309.0Q147 -247 122 -168L380 -96Q394 -127 423.5 -156.5Q453 -186 502.0 -205.0Q551 -224 623 -224Q738 -224 803.5 -171.5Q869 -119 869 -8V198H846Q826 153 788.0 111.0Q750 69 688.5 42.5Q627 16 536 16Q410 16 307.0 75.0Q204 134 142.5 255.0Q81 376 81 561Q81 750 143.5 877.0Q206 1004 309.5 1068.0Q413 1132 537 1132Q631 1132 695.0 1100.5Q759 1069 798.5 1021.5Q838 974 858 930H871V1118H1166V9Q1166 -142 1096.5 -242.0Q1027 -342 905.0 -392.0Q783 -442 625 -442ZM630 244Q707 244 760.5 282.0Q814 320 842.0 391.5Q870 463 870 563Q870 662 842.0 736.0Q814 810 760.5 851.0Q707 892 630 892Q551 892 497.5 849.5Q444 807 416.5 733.0Q389 659 389 563Q389 465 416.5 393.5Q444 322 498.0 283.0Q552 244 630 244Z"/><path transform="translate(118.67197265625 40) scale(0.02099609375 -0.02099609375)" d="M633 -22Q462 -22 338.0 48.0Q214 118 147.5 247.0Q81 376 81 553Q81 726 147.0 856.0Q213 986 334.0 1059.0Q455 1132 618 1132Q728 1132 823.0 1097.0Q918 1062 990.0 991.5Q1062 921 1102.5 815.0Q1143 709 1143 565V481H204V669H996L856 619Q856 706 829.5 770.5Q803 835 750.5 870.5Q698 906 621 906Q543 906 488.5 870.0Q434 834 406.0 772.5Q378 711 378 632V499Q378 402 410.5 336.0Q443 270 501.5 237.0Q560 204 638 204Q691 204 734.0 219.0Q777 234 807.5 263.5Q838 293 854 336L1126 285Q1099 193 1032.0 123.5Q965 54 864.5 16.0Q764 -22 633 -22Z"/><path transform="translate(141.98720703125 40) scale(0.02099609375 -0.02099609375)" d="M428 647V0H128V1118H411L416 839H398Q442 979 531.5 1055.5Q621 1132 763 1132Q879 1132 965.5 1081.5Q1052 1031 1099.5 936.5Q1147 842 1147 711V0H847V659Q847 763 793.5 822.0Q740 881 645 881Q582 881 532.5 853.5Q483 826 455.5 774.0Q428 722 428 647Z"/><path transform="translate(166.4572265625 40) scale(0.02099609375 -0.02099609375)" d="M683 1118V889H20V1118ZM174 1384H474V327Q474 274 497.5 248.5Q521 223 576 223Q593 223 624.0 227.5Q655 232 671 236L714 11Q664 -4 614.5 -10.0Q565 -16 520 -16Q352 -16 263.0 66.0Q174 148 174 301Z"/><path transform="translate(179.904296875 40) scale(0.02099609375 -0.02099609375)" d="M51 0 666 875V643L99 1490H453L616 1240Q662 1169 691.5 1112.5Q721 1056 745.5 1003.5Q770 951 800 895H719Q749 951 774.0 1003.0Q799 1055 829.0 1112.0Q859 1169 905 1240L1071 1490H1417L860 660V881L1461 0H1099L892 312Q851 375 825.5 419.0Q800 463 779.5 502.5Q759 542 732 591H780Q754 543 733.0 503.5Q712 464 686.0 419.5Q660 375 618 312L404 0Z"/></svg>',mark='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 52"><path d="M0 44 22 5h12L12 44zm18 0 10-18 6 10-5 8zm23 0L30 24l6-11 18 31z"/><path d="M40 5h13l-7 12h-6l-3-6z"/></svg>',mobile=()=>innerWidth<=1040
+const paths=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M12 3v4M7 7h10q3 0 3 3v7q0 3-3 3H7q-3 0-3-3v-7q0-3 3-3M9 12v3m6-3v3M1 12v3m22-3v3','M5 4v4m0 9v3M3 8h4v9H3z M12 2v3m0 8v7M10 5h4v8h-4z M19 6v5m0 7v4M17 11h4v7h-4z','M3 7h17l-4-4M21 17H4l4 4','M3 4q4-2 9 1 5-3 9-1v15q-5-2-9 1-5-3-9-1zM12 5v15','M4 12h16m-6-6 6 6-6 6','M9 5l7 7-7 7','M4 16l6-7 4 4 7-9m-7 0h7v7','M4 6l6 7 4-4 7 9m-7 0h7v-7','M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6','M3 12h5l3-8 4 16 3-8h4','M12 3v18M3 12h18','M3 5h18v15H3zM7 3v4m10-4v4M3 10h18']
+const icon=(i,s=19)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[i]+'"/></svg>'
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const map=(arr,fn)=>arr.map(fn).join(''),box=(t,c='',a='')=>'<section class="box '+c+'" '+a+'>'+t+'</section>',div=(c,t)=>'<div class="'+c+'">'+t+'</div>',row=t=>div('row',t),pair=(a,b,c='')=>div('pair '+c,a+b)
+const tag=(t,c='')=>'<span class="tag '+c+'">'+t+'</span>',dot=c=>'<i class=dot style="color:'+c+'"></i>',tile=(i,j=0)=>div('tile t'+j,icon(i)),link=(n,t)=>'<a class=link href="#'+n+'">'+t+icon(5,16)+'</a>'
+const sm=t=>'<small>'+t+'</small>',h=t=>'<h2>'+t+'</h2>',num=(t,c='')=>div('number '+c,t),metric=(a,b,c='',d='')=>div('metric',sm(a)+num(b,d)+(c?sm(c):''))
+const line=(a,b)=>'<div class="line"><div class="row">'+a+'</div><div class="right">'+b+'</div></div>'
+const tabs=(arr,cur,c='')=>div('tabs '+c,map(arr,([i,t])=>'<a class="'+(cur===i?'on':'')+'" href="#'+i+'">'+t+'</a>'))
+const bar=(w,c='#0aaa80')=>'<div class=bar><div style="width:'+Math.max(0,Math.min(100,w))+'%;background:'+c+'"></div></div>'
+const legend=arr=>div('legend',map(arr,([c,t])=>div('label',dot(c)+t)))
+const empty=t=>'<p class="empty">'+t+'</p>'
 
-const COIN_C = {BTC: '#f7931a', ETH: '#627eea', SOL: '#9945ff', BNB: '#e0a800', XRP: '#8fa3c4', DOGE: '#b59a30', ADA: '#2a6fdb', LINK: '#4a7bf0', AVAX: '#e84142', DOT: '#e6007a'};
-const COIN_N = {BTC: 'Bitcoin', ETH: 'Ethereum', SOL: 'Solana', BNB: 'BNB', XRP: 'XRP', DOGE: 'Dogecoin', ADA: 'Cardano', LINK: 'Chainlink', AVAX: 'Avalanche', DOT: 'Polkadot'};
-const POP = ['DOGE', 'ADA', 'LINK', 'AVAX', 'DOT'], isPop = id => ['pkisa', 'porta', 'puzun'].includes(id);
-const DASH = {pkisa: '2 5', porta: '9 5', dipk: '9 5'};   // popüler botlar aynı renk ailesinde; çizgi deseni ayırır
-const coinBadge = c => el('span', {class: 'coin', style: `background:${COIN_C[c] || '#3a4a7a'}`}, c.slice(0, 3));
+/* ---------- biçimler ---------- */
+const TZ='Europe/Istanbul'
+const nf=(v,d=0)=>v.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d})
+const usd=(v,d=0)=>nf(v,d)+' $'
+const sgn=v=>v>0?'+':v<0?'−':''
+const zero=(v,d)=>Math.abs(v)<0.5*10**(-d-2)
+const pct=(v,d=1)=>(zero(v,d)?'':sgn(v))+'%'+nf(Math.abs(v)*100,d)
+const cls=v=>v>5e-5?'pos':v<-5e-5?'neg':''
+const money=v=>(Math.abs(v)<0.005?'':sgn(v))+nf(Math.abs(v),Math.abs(v)<100?2:0)+' $'
+const price=v=>v>=100?nf(v,0):v>=1?nf(v,2):nf(v,4)
+const qty=v=>v>=100?nf(v,0):v>=1?nf(v,2):nf(v,4)
+const ts=s=>Date.parse(s.length<=10?s+'T00:00:00Z':s.replace(' ','T')+(s.length<=16?':00Z':'Z'))
+const fmtD=(ms,o={day:'numeric',month:'short'})=>new Date(ms).toLocaleString('tr-TR',{...o,timeZone:TZ})
+const fmtDT=ms=>fmtD(ms,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
+const when=s=>s.length>10?fmtDT(ts(s)):fmtD(ts(s),{day:'numeric',month:'short',year:'numeric'})
 
-const BOTS = {
-  kurallar: {iv: '1d', risk: 'Orta', freq: 'Günde bir', short: 'Trend takip eder; oynak dönemde pozisyonu küçültür.',
-    desc: 'Yükseliş trendindeki coini alır, trend bozulunca nakde döner. Oynak dönemlerde pozisyonları küçülterek düşüşleri sınırlar.'},
-  ajan: {iv: '1d', risk: 'Düşük-orta', freq: 'Günde bir', short: 'Ana kurallar, her alım öncesi yapay zekâ ajanı onayı.',
-    desc: 'Ana portföyle aynı kurallar. Farkı, her yeni alımın önce haberleri okuyan bir yapay zekâ ajanından geçmesi; ajan yalnızca riski azaltabilir.'},
-  agresif: {iv: '1d', risk: 'Yüksek', freq: 'Günde bir', short: 'Aynı sinyaller, pozisyonlar küçültülmez.',
-    desc: 'Ana portföyle aynı gün alır ve satar, ama pozisyonları küçültmez. Yükselişte daha çok kazanır, düşüşte daha çok kaybeder.'},
-  teyit: {iv: '1d', risk: 'Orta', freq: 'Günde bir', short: 'Yeni alım için sinyalin 3 gün açık kalmasını bekler.',
-    desc: 'Ana portföyle aynı kurallar, ama yeni alım için sinyalin üç gün üst üste açık kalmasını bekler; satışı beklemeden yapar. Gereksiz al-satları azaltıp azaltmadığını görmek için çalışan bir deney.'},
-  kisa: {iv: '4h', risk: 'Orta-yüksek', freq: 'Dört saatte bir', short: 'Aynı mantık, 4 saatlik mumlar ve kısa ölçüler.',
-    desc: 'Aynı kuralların hızlı sürümü: 30 günlük ortalama ve 7 günlük değişime bakar, dört saatte bir karar verir. Fiyat ortalamanın çevresinde gidip gelirken boş yere al-sat yapmamak için %3 tampon kullanır. 1.000 dolarla çalışır.'},
-  btcf: {iv: '1d', risk: 'Orta', freq: 'Günde bir', short: 'Ana kurallar; Bitcoin düşüş trendindeyken diğer coinleri tutmaz.',
-    desc: 'Ana portföyle aynı kurallar, ama Bitcoin 100 günlük ortalamasının altındayken ETH, SOL, BNB ve XRP almaz, eldekileri satar. Altcoinlerin Bitcoin düşerken daha sert düştüğü fikrini sınayan bir deney.'},
-  dip: {iv: '1d', risk: 'Yüksek', freq: 'Günde bir', short: 'Düşüşte alır, toparlanmada satar; trend takibinin tersi.',
-    desc: 'Trend takibinin tersi: coin sert düşüp aşırı satım bölgesine inince alır, toparlayıp aşırı alıma yaklaşınca satar. Zarar kesme ve bekleme süresi sınırı vardır. Düşen piyasada nakitte beklemek yerine dibi yakalayıp yakalayamadığını sınayan bir deney; geçmiş testte trend takibinden zayıf çıktı.'},
-  dipk: {iv: '1d', risk: 'Yüksek', freq: 'Günde bir', short: 'Dip botunun ikizi; piyasada aşırı korku varken almaz.',
-    desc: 'Dipten al-sat botunun ikizi. Tek farkı: piyasa genelinde aşırı korku varken (Korku ve Açgözlülük endeksi çok düşükken) yeni alım yapmaz. Geçmiş testte aşırı korku günlerindeki dip alımları çoğunlukla zarar etti; bu bot o bulguyu canlıda sınayan kontrol deneyi. Grafikte kesikli çizgiyle gösterilir.'},
-  pkisa: {iv: '4h', risk: 'Yüksek', freq: 'Dört saatte bir', short: 'DOGE, ADA, LINK, AVAX, DOT; 4 saatlik mumlar, hızlı ölçüler.',
-    desc: 'Popüler coinlerin kısa vade botu: DOGE, ADA, LINK, AVAX ve DOT. 30 günlük ortalama ve 7 günlük değişime bakar, dört saatte bir karar verir, %3 tampon kullanır.'},
-  porta: {iv: '1d', risk: 'Yüksek', freq: 'Günde bir', short: 'Aynı beş popüler coin; ana botun günlük kuralları.',
-    desc: 'Popüler coinlerin orta vade botu: ana portföyün kurallarını DOGE, ADA, LINK, AVAX ve DOT üzerinde uygular. Aynı kuralın farklı coinlerde nasıl çalıştığını gösterir.'},
-  puzun: {iv: '1d', risk: 'Yüksek', freq: 'Günde bir', short: 'Aynı beş popüler coin; yavaş ölçüler, seyrek işlem.',
-    desc: 'Popüler coinlerin uzun vade botu: 200 günlük ortalama ve 90 günlük değişime bakar, %5 tampon kullanır, az işlem yapar. Geçmiş testte son üç yılda zarar etti; canlıda nasıl davrandığını görmek için çalışan bir deney.'},
-  altut_btc: {iv: '1d', risk: 'Yüksek', freq: 'Hiç', short: 'İlk gün Bitcoin alınır, hiç dokunulmaz.', desc: 'Kıyas portföyü: ilk gün tamamı Bitcoin\'e yatırılır ve hiç dokunulmaz.'},
-  altut_5: {iv: '1d', risk: 'Yüksek', freq: 'Hiç', short: 'İlk gün beş coin eşit alınır, hiç dokunulmaz.', desc: 'Kıyas portföyü: ilk gün beş coine eşit dağıtılır ve hiç dokunulmaz.'}};
+/* ---------- sabit bilgiler ---------- */
+const BOTS={
+ kurallar:['Ana portföy',7,'Fiyat 100 günlük ortalamanın üstündeyse ve son 30 günde artmışsa alır. Koşullardan biri bozulduğunda satar.'],
+ ajan:['Kurallar + ajan',1,'Ana portföyün alım sinyalinden sonra ajan haberleri tarar. Ajan yalnızca riski azaltabilir.'],
+ agresif:['Agresif',10,'Ana portföyle aynı sinyalleri kullanır. Oynaklık arttığında pozisyonu küçültmez.'],
+ teyit:['3 gün teyitli',9,'Alım için üç gün üst üste sinyal bekler. Satışta beklemez.'],
+ kisa:['Kısa vade',2,'Her dört saatte bir 30 günlük ortalamaya ve 7 günlük değişime bakar. Alım eşiği ortalamanın %3 üzeridir.'],
+ btcf:['BTC filtreli',9,'Bitcoin 100 günlük ortalamanın altındaysa diğer varlıkları satar ve yeni alım yapmaz.'],
+ dip:['Dipten al-sat',8,'Sert düşüşte aşırı satım bölgesine giren varlıkları alır. Toparlanma, zarar sınırı veya süre dolunca çıkar. Zarar sınırı dört saatte bir kontrol edilir.'],
+ pkisa:['Popüler · kısa',10,'DOGE, ADA, LINK, AVAX ve DOT için kısa vade kurallarını uygular.'],
+ porta:['Popüler · orta',2,'Aynı beş popüler varlığa ana portföyün günlük kurallarını uygular.'],
+ puzun:['Popüler · uzun',7,'200 günlük ortalamayı ve 90 günlük değişimi izler. %5 tampon kullanır.'],
+ dipk:['Dip · korku filtreli',9,'Dipten al-sat stratejisini izler. Piyasada aşırı korku varken yeni alım yapmaz.']}
+const H4=['kisa','pkisa'],POPB=['pkisa','porta','puzun'],POP=['DOGE','ADA','LINK','AVAX','DOT'],MAJ=['BTC','ETH','SOL','BNB','XRP']
+const COINS={BTC:['Bitcoin','#F89428','₿'],ETH:['Ethereum','#5C70DB','♦'],SOL:['Solana','#242344','≋'],BNB:['BNB','#E5A61B','◇'],XRP:['XRP','#637D90','Ⅹ'],
+ LINK:['Chainlink','#315DEB','⬡'],AVAX:['Avalanche','#E74753','▲'],DOGE:['Dogecoin','#B59A30','Ð'],ADA:['Cardano','#2A5ADA','₳'],DOT:['Polkadot','#D6157A','●']}
+const cmeta=c=>COINS[c]||[c,'#526864',c[0]]
+function coin(c,full=false){const m=cmeta(c);return row('<span class=coin style="background:'+m[1]+'">'+m[2]+'</span><b>'+(full?m[0]+sm(c):c)+'</b>')}
+const bname=id=>BOTS[id]?.[0]||byId(id)?.label||id
+const TAMPON=0.03
 
-function rules(id) {
-  const kw = (k, c) => el('span', {class: 'kw ' + c}, k);
-  const p = (...k) => el('p', {}, ...k);
-  if (id.startsWith('altut')) return [p(kw('AL', 'buy'), id === 'altut_btc' ? 'ilk gün tamamını Bitcoin\'e yatır.' : 'ilk gün beş coine eşit dağıt.'), p(kw('BEKLE', 'wait'), 'hiç satma. Bu portföy yalnızca kıyas için tutulur.')];
-  if (id === 'dip' || id === 'dipk') return [
-    p(kw('EĞER', 'if'), 'bir coin sert düşüp aşırı satım bölgesine inerse (momentum göstergesi çok düşükse) ve elde değilse'),
-    id === 'dipk' ? p(kw('VE', 'if'), 'piyasada aşırı korku yoksa (Korku ve Açgözlülük endeksi çok düşük değilse)') : '',
-    p(kw('AL', 'buy'), 'portföyün küçük bir payı kadar (en fazla beş coine ayrı ayrı).'),
-    p(kw('SAT', 'sell'), 'fiyat toparlayıp aşırı alıma yaklaşınca (tepeden satış), ', kw('YA DA', 'if'), 'fiyat girişin belirgin altına inerse (zarar kes), ', kw('YA DA', 'if'), 'bekleme süresi dolarsa.'),
-    p(kw('KONTROL', 'if'), 'günde bir, kapanmış günlük mumlarla. Zarar kes ayrıca dört saatte bir kontrol edilir.')];
-  const k = id === 'kisa' || id === 'pkisa', u = id === 'puzun', avg = k ? '30 günlük' : u ? '200 günlük' : '100 günlük', mom = k ? '7 günlük' : u ? '90 günlük' : '30 günlük', tmp = k ? 3 : u ? 5 : 0;
-  const out = [p(kw('EĞER', 'if'), `bir coinin fiyatı ${avg} ortalamasının ${tmp ? 'en az %' + tmp + ' ' : ''}üstündeyse `, kw('VE', 'if'), `${mom} değişimi artıdaysa`)];
-  if (id === 'teyit') out.push(p(kw('BEKLE', 'wait'), 'bu durum üç gün üst üste sürsün.'));
-  if (id === 'btcf') out.push(p(kw('VE', 'if'), 'coin Bitcoin değilse: Bitcoin de 100 günlük ortalamasının üstünde olsun.'));
-  if (id === 'ajan') out.push(p(kw('SOR', 'ask'), 'yapay zekâ ajanına: haberleri okuyup alımı onaylar, yarıya indirir ya da reddeder.'));
-  out.push(p(kw('AL', 'buy'), id === 'agresif' ? 'payına düşen tutarın tamamıyla.' : 'pozisyon büyüklüğünü coinin oynaklığına göre ayarlayarak.'));
-  out.push(p(kw('SAT', 'sell'), id === 'btcf' ? 'koşullardan biri bozulduğunda, beklemeden. Bitcoin ortalamanın altına inerse diğer coinler de satılır.' : tmp ? `fiyat ortalamanın %${tmp} altına inerse ya da ${mom} değişim −%${tmp} altına düşerse. Arada elindekini tutar.` : 'iki koşuldan biri bozulduğunda, beklemeden.'));
-  out.push(p(kw('KONTROL', 'if'), k ? 'dört saatte bir, kapanmış 4 saatlik mumlarla.' : 'günde bir, kapanmış günlük mumlarla.'));
-  return out;
-}
+/* ---------- veri ---------- */
+let D,ui={iv:'1d',sigAll:false,shown:40}
+const strat=()=>D.portfolios.filter(p=>!p.benchmark&&BOTS[p.id])
+const byId=id=>D.portfolios.find(p=>p.id===id)
+const busy=p=>p.positions.length>0
+const invested=p=>p.invested??(p.value-p.cash)
+const startOf=p=>p.series.length?ts(p.series[0][0]):Date.now()
+const pts=p=>p.series.map(([t,v])=>[ts(t),v*100])
+function aggSeries(ps){
+ const S=ps.map(p=>({ini:p.initial,q:p.series.map(([t,v])=>[ts(t),v])})),T=[...new Set(S.flatMap(s=>s.q.map(x=>x[0])))].sort((a,b)=>a-b),ini=S.reduce((a,s)=>a+s.ini,0)
+ return T.map(t=>{let v=0;for(const s of S){let r=0;for(const x of s.q){if(x[0]<=t)r=x[1];else break}v+=s.ini*(1+r)}return [t,(v/ini-1)*100]})}
+function since(series,t0){ // bir getiri serisini t0'dan itibaren yeniden ölçer (yüzde puan)
+ const base=((series.filter(x=>x[0]<=t0).pop()||series[0])[1])/100
+ return series.filter(x=>x[0]>=t0).map(([t,v])=>[t,((1+v/100)/(1+base)-1)*100])}
+function holdingsAgg(){
+ const by={}
+ strat().forEach(p=>p.positions.forEach(x=>{const o=by[x.coin]||(by[x.coin]={coin:x.coin,value:0,qty:0,pnl:0,bots:new Set()});o.value+=x.value;o.qty+=x.qty||0;o.pnl+=x.pnl||0;o.bots.add(p.id)}))
+ const L=Object.values(by).sort((a,b)=>b.value-a.value),tot=L.reduce((a,o)=>a+o.value,0)
+ L.forEach(o=>{const cost=o.value-o.pnl;o.ret=cost?o.pnl/cost:0;o.share=tot?o.value/tot:0})
+ return {L,tot}}
 
-function table(heads, rows, opt = {}) {
-  const t = el('table', {class: 'stack'});
-  t.append(el('thead', {}, el('tr', {}, ...heads.map(h => el('th', {class: [h.num ? 'num' : '', h.cls || ''].join(' ').trim() || undefined}, h.t)))));
-  const b = el('tbody');
-  rows.forEach(r => {
-    const meta = r.child ? {cls: 'child'} : {};
-    const cells = r.cells || r;
-    b.append(el('tr', {class: meta.cls}, ...cells.map((c, i) => {
-      const o = c !== null && typeof c === 'object' && !(c instanceof Node) ? c : {v: c};
-      const blank = o.v === '' || o.v === null || o.v === undefined;
-      return el('td', {class: [heads[i].num ? 'num' : '', heads[i].cls || '', o.cls || '', blank ? 'gone' : ''].join(' ').trim() || undefined, 'data-l': heads[i].t}, o.v ?? '');
-    })));
-  });
-  t.append(b);
-  return t;
-}
-const empty = msg => el('div', {class: 'empty'}, msg);
-const strat = () => D.portfolios.filter(p => !p.benchmark);
-const byId = id => D.portfolios.find(p => p.id === id);
-const invested = p => p.invested ?? (p.value - p.cash);
-const startOf = p => p.series.length ? ts(p.series[0][0]) : Date.now();
-function retAgo(p, days) {
-  const pts = p.series.map(([t, v]) => [ts(t), v]);
-  if (!pts.length) return 0;
-  const now = pts[pts.length - 1];
-  if (!days) return now[1];
-  const cut = now[0] - days * 864e5, then = pts.filter(q => q[0] <= cut).pop() || pts[0];
-  return (1 + now[1]) / (1 + then[1]) - 1;
-}
-// Bitcoin'in, verilen bot başladığından beri getirisi (botlar farklı günlerde başladı)
-function btcSince(t0, q) {
-  const b = byId('altut_btc'); if (!b) return 0;
-  const pts = b.series.map(([t, v]) => [ts(t), v]), base = (pts.filter(x => x[0] <= t0).pop() || pts[0])[1];
-  return (1 + (q === undefined ? b.ret : q)) / (1 + base) - 1;
-}
-const usdAgo = (p, days) => {
-  const pts = p.series; if (!pts.length) return 0;
-  const r = days ? retAgo(p, days) : null;
-  return days ? p.value - p.value / (1 + r) : p.value - p.initial;
-};
-const chip = (on, a, b) => el('span', {class: 'chip ' + (on ? 'on' : 'wait')}, el('i'), on ? a : b);
-const busy = p => p.positions.length > 0;
+/* ---------- grafikler ---------- */
+const CH={};let chartN=0
+function lineChart(series,opt={}){const id='ch'+(++chartN);CH[id]={series:series.filter(s=>s.pts.length),opt};return '<div class="chartbox" id="'+id+'">'+lineSvg(id)+'</div>'}
+function lineSvg(id){
+ const c=CH[id];if(c.candle){c.geo={w:mobile()?320:730};return candleSvg(c.candle[0],c.candle[1],c.extra||0)}
+ const S=c.series,w=mobile()?320:730,H=(mobile()?180:235)+(c.extra||0),L=w-46
+ if(!S.length)return empty('Grafik bir sonraki güncellemede burada görünecek.')
+ const all=S.flatMap(s=>s.pts),t0=Math.min(...all.map(p=>p[0])),t1=Math.max(...all.map(p=>p[0])),vs=all.map(p=>p[1])
+ let lo=Math.min(0,...vs),hi=Math.max(0,...vs);const step=[.5,1,2,5,10,20,50].find(q=>(hi-lo)/q<=4.5)||100
+ const sp=Math.max(hi-lo,step);lo-=sp*.06
+ const top=hi+sp*.1,x=t=>3+(t-t0)/Math.max(t1-t0,36e5)*(L-8),y=v=>16+H*(top-v)/(top-lo)
+ const ax=v=>Math.abs(v)<1e-9?'%0':(v<0?'−':'+')+'%'+nf(Math.abs(v),step<1?1:0)
+ let out='<svg class=chart viewBox="0 0 '+w+' '+(H+52)+'" font-size="11" fill="#657974" role="img" aria-label="'+esc(c.opt.label||'Getiri grafiği')+'"><defs><linearGradient id="g'+id+'" x2="0" y2="1"><stop stop-color="#F49C37" stop-opacity=".15"/><stop offset="1" stop-color="#F49C37" stop-opacity="0"/></linearGradient></defs>'
+ for(let t=Math.ceil(lo/step-1e-9)*step;t<=hi+1e-9;t+=step)out+='<path d="M3 '+y(t).toFixed(1)+'h'+(L-5)+'" stroke="#dee7e3" stroke-dasharray="4 4"/><text x="'+w+'" y="'+(y(t)+4).toFixed(1)+'" text-anchor="end">'+ax(t)+'</text>'
+ out+=map([0,1,2,3],i=>{const t=t0+(t1-t0)*i/3;return '<text x="'+x(t).toFixed(1)+'" y="'+(H+46)+'" text-anchor="'+['start','middle','middle','end'][i]+'">'+fmtD(t)+'</text>'})
+ for(const s of S){const d='M'+map(s.pts,p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)+' '),e=s.pts[s.pts.length-1]
+  out+=(s.fill?'<path d="'+d+'L'+x(e[0]).toFixed(1)+' '+(H+18)+'H'+x(s.pts[0][0]).toFixed(1)+'Z" fill="url(#g'+id+')"/>':'')+'<path d="'+d+'" fill="none" stroke="'+s.color+'" stroke-width="'+(s.width||2)+'" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+x(e[0]).toFixed(1)+'" cy="'+y(e[1]).toFixed(1)+'" r="4" fill="'+s.color+'" stroke="white"/>'}
+ c.geo={w,H,L,t0,t1,x}
+ return out+'<path class="cross" d="M0 12V'+(H+18)+'" stroke="#9fb1ab" visibility="hidden"/></svg><div class="tip"></div>'}
+function bindCharts(){
+ for(const id in CH){const host=document.getElementById(id);if(!host){delete CH[id];continue}
+  const svg=host.querySelector('svg'),tip=host.querySelector('.tip'),c=CH[id];if(!svg||!tip||!c.geo||host.dataset.bound)continue;host.dataset.bound=1
+  const move=ev=>{const g=CH[id].geo,cross=host.querySelector('.cross'),r=host.querySelector('svg').getBoundingClientRect(),px=((ev.touches?ev.touches[0].clientX:ev.clientX)-r.left)/r.width*g.w
+   const t=Math.min(g.t1,Math.max(g.t0,g.t0+(px-3)/(g.L-8)*Math.max(g.t1-g.t0,36e5)))
+   cross.setAttribute('transform','translate('+g.x(t).toFixed(1)+' 0)');cross.setAttribute('visibility','visible')
+   const rows=c.series.map(s=>({s,p:s.pts.filter(p=>p[0]<=t).pop()})).filter(o=>o.p).sort((a,b)=>b.p[1]-a.p[1])
+   tip.innerHTML='<small>'+fmtDT(t)+'</small>'+map(rows,o=>'<div>'+dot(o.s.color)+'<span>'+esc(o.s.name)+'</span><b>'+pct(o.p[1]/100,2)+'</b></div>')
+   tip.style.display='block';const left=g.x(t)/g.w*r.width;tip.style.left=(left+14+tip.offsetWidth>host.clientWidth?Math.max(left-tip.offsetWidth-14,0):left+14)+'px'}
+  const leave=()=>{tip.style.display='none';host.querySelector('.cross')?.setAttribute('visibility','hidden')}
+  host.addEventListener('mousemove',move);host.addEventListener('touchstart',move,{passive:true});host.addEventListener('touchmove',move,{passive:true});host.addEventListener('mouseleave',leave);host.addEventListener('touchend',leave)}}
+// Yan yana iki kutuda grafik, komşu kutunun boyuna uzar; iki kutu aynı hizada biter.
+function fitCharts(){
+ if(mobile())return
+ document.querySelectorAll('[data-fit]').forEach(b=>{const sib=document.getElementById(b.dataset.fit),host=b.querySelector('.chartbox'),g=b.parentElement;if(!sib||!host||!CH[host.id]?.geo)return
+  g.style.alignItems='start';const diff=sib.offsetHeight-b.offsetHeight,svg=host.querySelector('svg');g.style.alignItems=''
+  if(Math.abs(diff)>2&&svg){const c=CH[host.id],k=c.geo.w/svg.getBoundingClientRect().width;c.extra=Math.max(-60,Math.min(420,(c.extra||0)+diff*k));host.innerHTML=lineSvg(host.id)}})}
+function candleChart(coinId,iv){const id='ch'+(++chartN);CH[id]={candle:[coinId,iv],series:[]};return '<div class="chartbox" id="'+id+'">'+lineSvg(id)+'</div>'}
+function candleSvg(coinId,iv,extra=0){
+ const raw=D.candles?.[coinId]?.[iv];if(!raw||raw.length<5)return empty('Mum grafiği bir sonraki güncellemede burada görünecek.')
+ const w=mobile()?320:730,H=(mobile()?190:250)+extra,L=w-46,N=Math.min(raw.length,mobile()?60:110),off=raw.length-N,C=raw.slice(off)
+ const defs=iv==='1d'?[[30,'#049979'],[100,'#7964d5']]:[[180,'#049979']]
+ const smas=defs.map(([n,col])=>({col,v:C.map((_,i)=>{const j=off+i;if(j+1<n)return null;let a=0;for(let k=j-n+1;k<=j;k++)a+=raw[k][4];return a/n})}))
+ let lo=Math.min(...C.map(c=>c[3]),...smas.flatMap(s=>s.v.filter(v=>v!==null))),hi=Math.max(...C.map(c=>c[2]),...smas.flatMap(s=>s.v.filter(v=>v!==null)))
+ const pad=(hi-lo)*.06;lo-=pad;hi+=pad
+ const st=(L-8)/N,x=i=>3+st*(i+.5),y=v=>16+H*(hi-v)/(hi-lo),bw=Math.max(1.2,st*.62)
+ const kf=v=>v>=10000?nf(v/1000,0)+'K':v>=1000?nf(v/1000,1)+'K':price(v)
+ let out='<svg class=chart viewBox="0 0 '+w+' '+(H+52)+'" font-size="11" fill="#657974" role="img" aria-label="'+coinId+' '+(iv==='1d'?'günlük':'4 saatlik')+' mum grafiği">'
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;out+='<path d="M3 '+y(v).toFixed(1)+'h'+(L-5)+'" stroke="#dee7e3" stroke-dasharray="4 4"/><text x="'+w+'" y="'+(y(v)+4).toFixed(1)+'" text-anchor="end">'+kf(v)+'</text>'}
+ out+=map([0,1,2,3],i=>{const k=Math.round((N-1)*i/3);return '<text x="'+x(k).toFixed(1)+'" y="'+(H+46)+'" text-anchor="'+['start','middle','middle','end'][i]+'">'+fmtD(C[k][0]*1000,iv==='1d'?{day:'numeric',month:'short'}:{day:'numeric',month:'short',hour:'2-digit'})+'</text>'})
+ out+=map(C,(c,i)=>{const up=c[4]>=c[1],col=up?'#009972':'#de5868'
+  return '<g><title>'+fmtD(c[0]*1000,iv==='1d'?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · açılış '+price(c[1])+' · kapanış '+price(c[4])+'</title><path d="M'+x(i).toFixed(1)+' '+y(c[2]).toFixed(1)+'V'+y(c[3]).toFixed(1)+'" stroke="'+col+'"/><rect x="'+(x(i)-bw/2).toFixed(1)+'" width="'+bw.toFixed(1)+'" y="'+Math.min(y(c[1]),y(c[4])).toFixed(1)+'" height="'+Math.max(1,Math.abs(y(c[1])-y(c[4]))).toFixed(1)+'" fill="'+col+'"/></g>'})
+ for(const s of smas){let d='',last=null;s.v.forEach((v,i)=>{if(v===null)return;d+=(d?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);last=[i,v]})
+  if(d)out+='<path d="'+d+'" fill="none" stroke="'+s.col+'" stroke-width="1.8" stroke-linejoin="round"/><circle cx="'+x(last[0]).toFixed(1)+'" cy="'+y(last[1]).toFixed(1)+'" r="4" fill="'+s.col+'" stroke="white"/>'}
+ return out+'</svg>'}
+const ring=(t,b,bg)=>'<div class=ring style="background:conic-gradient('+bg+')"><div>'+h(t)+sm(b)+'</div></div>'
 
-/* ---------- küçük grafik parçaları ---------- */
-function donut(segs, size = 150, w = 13) {
-  const r = (size - w) / 2, C = 2 * Math.PI * r, tot = segs.reduce((a, s) => a + s.v, 0) || 1;
-  const s = sv('svg', {viewBox: `0 0 ${size} ${size}`, role: 'img', 'aria-label': segs.map(x => `${x.label} ${nf(x.v / tot * 100)}%`).join(', ')});
-  s.append(sv('circle', {cx: size / 2, cy: size / 2, r, fill: 'none', stroke: 'var(--line2)', 'stroke-width': w}));
-  let off = 0; const gap = segs.filter(x => x.v > 0).length > 1 ? 3 : 0;
-  segs.forEach(x => {
-    if (x.v <= 0) return;
-    const len = x.v / tot * C;
-    s.append(sv('circle', {cx: size / 2, cy: size / 2, r, fill: 'none', stroke: x.color, 'stroke-width': w,
-      'stroke-dasharray': `${Math.max(len - gap, 1)} ${C}`, 'stroke-dashoffset': -off, transform: `rotate(-90 ${size / 2} ${size / 2})`, 'stroke-linecap': 'butt'}));
-    off += len;
-  });
-  return s;
-}
-function spark(vals, up, W = 92, H = 34, area = true, col) {
-  const lo = Math.min(...vals), hi = Math.max(...vals), r = hi - lo || 1, id = 'sg' + (++uid);
-  const x = i => i / (vals.length - 1) * W, y = v => 3 + (hi - v) / r * (H - 6);
-  const c = col || (up ? 'var(--pos)' : 'var(--neg)');
-  const s = sv('svg', {viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': 'Fiyat seyri'});
-  const d = vals.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
-  if (area) {
-    const g = sv('linearGradient', {id, x1: 0, y1: 0, x2: 0, y2: 1});
-    g.append(sv('stop', {offset: 0, 'stop-color': c, 'stop-opacity': .28}), sv('stop', {offset: 1, 'stop-color': c, 'stop-opacity': 0}));
-    const defs = sv('defs'); defs.append(g); s.append(defs);
-    s.append(sv('path', {d: d + `L${W} ${H}L0 ${H}Z`, fill: `url(#${id})`}));
-  }
-  s.append(sv('path', {d, fill: 'none', stroke: c, 'stroke-width': 1.8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke'}));
-  return s;
-}
-function gauge(label, v, text, line = 0) {     // line: alım çizgisinin yeri (tampon)
-  const pos = Math.max(0, Math.min(1, (v - line + 0.30) / 0.40)) * 100, on = v > line;
-  return el('div', {class: 'gz'}, el('div', {class: 'l'}, el('span', {}, label), el('b', {class: on ? 'up' : ''}, text)),
-    el('div', {class: 't', role: 'img', 'aria-label': `${label}: ${text}`},
-      el('i', {style: on ? `left:75%;width:${pos - 75}%;background:var(--pos)` : `left:${pos}%;width:${75 - pos}%;background:var(--axis)`})));
-}
-const dist = g => g > 0 ? `%${nf(g * 100)} üstünde` : `%${nf(-g * 100)} altında`;
-const TAMPON = 0.03;
-const need = (d, label, tmp) => d.trend && d.mom ? `${label}: alım koşulu sağlandı` : `${label}: ` + [d.trend ? '' : tmp ? 'fiyat ortalamayı %3 geçmeli' : 'fiyat ortalamayı geçmeli', d.mom ? '' : 'momentum artıya dönmeli'].filter(Boolean).join(' ve ');
-
-/* ---------- PANEL ---------- */
-function renderStatus() {
-  const held = [...new Set(strat().flatMap(p => p.positions.map(x => x.coin)))];
-  const S = D.signals || [];
-  const sig = S.filter(s => s.daily.trend && s.daily.mom).map(s => s.coin), sk = S.filter(s => s.short.trend && s.short.mom).map(s => s.coin);
-  const k = byId('kurallar'), b = byId('altut_btc'), st = $('status');
-  st.replaceChildren(held.length ? `Botlar şu an ${held.length} coinde pozisyonda: ${list(held)}. ` : 'Botlar şu an nakitte bekliyor. ',
-    !held.length ? (sig.length ? `${list(sig)} için günlük alım sinyali açık. ` : sk.length ? `${list(sk)} için kısa vade sinyali açık. ` : 'Hiçbir coinde alım sinyali yok. ') : '');
-  if (k && b) st.append('Ana portföy başlangıçtan beri ', el('b', {class: cls(k.ret)}, pct(k.ret)), ', yalnızca Bitcoin tutmak ', el('b', {class: cls(b.ret)}, pct(b.ret)), '.');
-  const age = (Date.now() - Date.parse(D.updated)) / 36e5, f = $('fresh');
-  f.classList.toggle('stale', age > 9);
-  f.lastElementChild.textContent = (age > 9 ? 'Gecikmiş · ' : 'Canlı · ') + fmtT(Date.parse(D.updated));
-  f.title = 'Son güncelleme ' + fmtT(Date.parse(D.updated));
-}
-
-function overviewCard(p, host) {
-  const segs = p.positions.map(x => ({v: x.value, color: COIN_C[x.coin] || 'var(--acc)', label: x.coin}));
-  segs.push({v: Math.max(p.cash, 0), color: 'var(--acc)', label: 'Nakit'});
-  const dn = el('div', {class: 'dn'}, donut(segs), el('div', {class: 'c'}, el('b', {class: 'n'}, usd(p.value)), el('span', {}, 'toplam bakiye')));
-  const rows = p.positions.map(x => el('div', {class: 'lgr'}, el('span', {class: 'dot', style: `background:${COIN_C[x.coin]}`}), el('span', {class: 'k'}, x.coin),
-    el('span', {class: 'v n'}, usd(x.value)), el('span', {class: 'q n'}, x.qty !== undefined ? qty(x.qty) + ' adet' : '%' + nf(x.weight * 100))));
-  rows.push(el('div', {class: 'lgr'}, el('span', {class: 'dot', style: 'background:var(--acc)'}), el('span', {class: 'k'}, 'Nakit (USDT)'),
-    el('span', {class: 'v n'}, usd(p.cash)), el('span', {class: 'q n'}, '%' + nf(Math.max(0, p.cash / p.value) * 100) + ' pay')));
-  const diff = p.ret - btcSince(startOf(p));
-  rows.push(el('div', {class: 'sub', style: 'margin-top:2px'}, el('b', {class: cls(p.ret)}, pct(p.ret)), ' başlangıçtan beri · Bitcoin\'e göre ', el('b', {class: cls(diff)}, sign(diff) + nf(Math.abs(diff) * 100, 1) + ' puan')));
-  host.replaceChildren(dn, el('div', {class: 'lg'}, ...rows));
-}
-
-function pnlBars(p) {
-  const W = 300, H = 150, m = {t: 24, b: 34};
-  const items = [['24 saat', 1], ['7 gün', 7], ['30 gün', 30], ['Tümü', 0]].map(([l, d]) => ({l, v: usdAgo(p, d)}));
-  const hi = Math.max(1, ...items.map(i => i.v)), lo = Math.min(0, ...items.map(i => i.v)), span = hi - lo || 1;
-  const y = v => m.t + (hi - v) / span * (H - m.t - m.b), step = W / items.length, bw = Math.min(30, step * .42);
-  const s = sv('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Dönemlere göre kâr ve zarar', style: 'display:block;width:100%;height:auto'});
-  const id = 'pg' + (++uid), g = sv('linearGradient', {id, x1: 0, y1: 0, x2: 0, y2: 1});
-  g.append(sv('stop', {offset: 0, 'stop-color': 'var(--acc2)'}), sv('stop', {offset: 1, 'stop-color': 'var(--acc)', 'stop-opacity': .35}));
-  const defs = sv('defs'); defs.append(g); s.append(defs);
-  s.append(sv('line', {x1: 0, x2: W, y1: y(0), y2: y(0), stroke: 'var(--axis)', 'stroke-width': 1}));
-  items.forEach((it, i) => {
-    const cx = i * step + step / 2, top = Math.min(y(it.v), y(0)), h = Math.max(3, Math.abs(y(it.v) - y(0)));
-    const r = sv('rect', {x: cx - bw / 2, y: it.v >= 0 ? y(0) - h : y(0), width: bw, height: h, rx: 4, fill: it.v >= 0 ? `url(#${id})` : 'var(--neg)', opacity: Math.abs(it.v) < .005 ? .45 : 1});
-    const tt = sv('title'); tt.textContent = `${it.l}: ${money(it.v)}`; r.append(tt); s.append(r);
-    s.append(svgText({x: cx, y: it.v >= 0 ? y(0) - h - 7 : y(0) - 7, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: it.v > .005 ? 'var(--pos)' : it.v < -.005 ? 'var(--neg)' : 'var(--ink2)'}, money(it.v)));
-    s.append(svgText({x: cx, y: H - 8, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: 'var(--label)'}, it.l));
-  });
-  return s;
-}
-function renderPnl() {
-  const opts = strat().filter(p => ['kurallar', 'agresif', 'kisa'].includes(p.id));
-  $('pnlPick').replaceChildren(...opts.map(p => {
-    const b = el('button', {'aria-pressed': String(p.id === ui.pnl), type: 'button'}, {kurallar: 'Ana', agresif: 'Agresif', kisa: 'Kısa vade'}[p.id]);
-    b.onclick = () => { ui.pnl = p.id; renderPnl(); }; return b;
-  }));
-  const p = byId(ui.pnl);
-  const flat = p.series.every(q => Math.abs(q[1]) < 1e-9);
-  $('pnl').replaceChildren(pnlBars(p), el('div', {class: 'sub', style: 'text-align:center;margin-top:2px'}, flat ? `${p.label} henüz işlem yapmadı; bakiye başlangıçtaki gibi.` : `${p.label} bakiyesindeki değişim, dolar olarak`));
-}
-
-// İlk açılışta yalnızca hareket eden botlar çizilir; nakitte bekleyenler %0'da üst üste biner.
-let hiddenInit = false;
-function initHidden() {
-  if (hiddenInit) return; hiddenInit = true;
-  D.portfolios.forEach(p => { if (p.id !== 'kurallar' && p.series.every(q => Math.abs(q[1]) < 1e-9)) hidden.add(p.id); });
-}
-function renderKpis() {
-  const S = strat(), b = byId('altut_btc'), tot = S.reduce((a, p) => a + p.value, 0), ini = S.reduce((a, p) => a + p.initial, 0), r = tot / ini - 1;
-  const tile = (l, v, c, sub) => el('div', {class: 'card kpi'}, el('span', {class: 'lbl'}, l), el('b', {class: 'n ' + c}, v), el('small', {}, sub));
-  $('kpis').replaceChildren(el('div', {class: 'kpi2'},
-    tile(`${S.length} botun toplamı`, pct(r), cls(r), `${usd(tot)} · başlangıç ${usd(ini)}`),
-    tile('Bitcoin alıp tutmak', b ? pct(b.ret) : '–', b ? cls(b.ret) : '', b ? `${fmtT(startOf(b), false)} tarihinden beri` : '')),
-    tile('Pozisyondaki bot', `${S.filter(busy).length} / ${S.length}`, '', S.some(busy) ? S.filter(busy).map(p => p.label.replace(/ \(.*/, '')).join(', ') : 'hepsi nakitte bekliyor'));
-}
-function renderActiveBots() {
-  const S = strat();
-  $('botCount').textContent = `${S.length} bot · ${S.filter(busy).length} pozisyonda`;
-  $('activeBots').replaceChildren(...S.map(p => el('a', {class: 'botr', href: '#bot/' + p.id},
-    el('div', {class: 'nm'}, dot(p.id), el('span', {}, p.label.replace(/ \((günlük|4 saatlik)\)$/, ''))), el('span', {class: 'st'}, busy(p) ? `${p.positions.length} coinde` : ''), el('div', {class: 'vv n'}, usd(p.value)),
-    el('div', {class: 'rr n ' + cls(p.ret)}, pct(p.ret)))));
-}
-
-function renderMarket() {
-  const S = D.signals || [];
-  $('market').replaceChildren(...(S.length ? S.map(s => el('a', {class: 'mkr', href: '#piyasa/' + s.coin},
-    coinBadge(s.coin), el('div', {class: 'nm'}, s.coin, el('small', {}, COIN_N[s.coin] || '')),
-    s.spark && s.spark.length > 2 ? spark(s.spark, s.chg7 >= 0) : el('span'),
-    el('div', {class: 'pr n'}, price(s.price) + ' $', el('small', {class: cls(s.chg24)}, '24s ' + pct(s.chg24))))) : [empty('Fiyatlar bir sonraki güncellemede gelecek.')]));
-}
-
-function renderRadar() {
-  const S = D.signals || [];
-  if (!S.length) return $('radar').replaceChildren(empty('Sinyal durumu bir sonraki güncellemede burada görünecek.'));
-  const head = el('div', {class: 'rad h'}, el('div', {}, 'Coin'), el('div', {}, 'Günlük · ortalama'), el('div', {}, 'Günlük · momentum'), el('div', {}, '4 saatlik · ortalama'), el('div', {}, '4 saatlik · momentum'), el('div', {class: 'stc'}, 'Durum'));
-  const near = s => Math.max(Math.min(s.daily.gap, s.daily.ret), Math.min(s.short.gap - TAMPON, s.short.ret));
-  const L = [...S].sort((a, b) => near(b) - near(a)), top = ui.radAll ? L : L.slice(0, 3);
-  const more = el('button', {class: 'more', type: 'button'}, ui.radAll ? 'Yalnızca en yakın 3 coini göster' : `${L.length} coinin tümünü göster`);
-  more.onclick = () => { ui.radAll = !ui.radAll; renderRadar(); };
-  $('radar').replaceChildren(head, ...top.map(s => {
-    const d = s.daily.trend && s.daily.mom, k = s.short.trend && s.short.mom;
-    return el('a', {class: 'rad', href: '#piyasa/' + s.coin},
-      el('div', {class: 'cn'}, coinBadge(s.coin), s.coin),
-      gauge('Ortalama', s.daily.gap, dist(s.daily.gap)), gauge('Momentum', s.daily.ret, pct(s.daily.ret)),
-      gauge('Ortalama', s.short.gap, dist(s.short.gap), TAMPON), gauge('Momentum', s.short.ret, pct(s.short.ret)),
-      el('div', {class: 'stc'}, d ? chip(true, 'Günlük sinyal açık') : k ? chip(true, 'Kısa vade sinyali açık') : chip(false, '', 'Bekleniyor'),
-        el('div', {class: 'sub', style: 'margin-top:4px;font-size:11.5px'}, d || k ? '' : (!s.short.trend && s.short.mom ? 'Kısa vade: fiyat ortalamayı %3 geçmeli' : 'İki koşul da eksik'))));
-  }), L.length > 3 ? more : '');
-}
-
-function renderHoldings() {
-  const by = {};
-  strat().forEach(p => p.positions.forEach(x => { (by[x.coin] ||= []).push({p, x}); }));
-  const coins = Object.keys(by), bots = new Set(Object.values(by).flat().map(o => o.p.id));
-  const total = Object.values(by).flat().reduce((a, o) => a + o.x.value, 0);
-  if (!coins.length) return $('holdings').replaceChildren(el('div', {class: 'cb ov'},
-    el('div', {class: 'dn'}, donut([{v: 1, color: 'var(--line)', label: 'boş'}]), el('div', {class: 'c'}, el('b', {}, '0 coin'), el('span', {}, 'tüm botlar nakitte'))),
-    el('div', {class: 'lg sub', style: 'max-width:46ch'}, 'Hiçbir botta coin yok. Bir bot alım yaptığında coin, hangi botta olduğu, adedi ve değeriyle burada listelenir.')));
-  const segs = coins.map(c => ({v: by[c].reduce((a, o) => a + o.x.value, 0), color: COIN_C[c], label: c}));
-  const rows = [];
-  coins.sort((a, b) => segs.find(s => s.label === b).v - segs.find(s => s.label === a).v).forEach(c => {
-    const v = by[c].reduce((a, o) => a + o.x.value, 0), q = by[c].reduce((a, o) => a + (o.x.qty || 0), 0);
-    rows.push([{v: el('span', {class: 'who'}, coinBadge(c), el('b', {}, COIN_N[c] + ' (' + c + ')')), cls: 'title'}, qty(q), usd(v), '%' + nf(v / total * 100)]);
-    by[c].forEach(({p, x}) => rows.push({child: true, cells: [{v: who(p.id, p.label), cls: 'title'}, x.qty !== undefined ? qty(x.qty) : '', usd(x.value), {v: `${money(x.pnl)} (${pct(x.pnl_pct)})`, cls: cls(x.pnl)}]}));
-  });
-  $('holdings').replaceChildren(el('div', {class: 'cb ov', style: 'align-items:flex-start'},
-    el('div', {class: 'dn'}, donut(segs), el('div', {class: 'c'}, el('b', {}, `${coins.length} coin`), el('span', {}, `${bots.size} botta`))),
-    el('div', {class: 'lg scroll', style: 'flex:3 1 380px'}, table([{t: 'Coin / bot'}, {t: 'Adet', num: 1}, {t: 'Değer', num: 1}, {t: 'Pay · kâr', num: 1}], rows))));
-}
-
-function renderAI() {
-  const a = D.ai_spend || {usd: 0, calls: 0};
-  const W = 200, H = 112, r = 80, cx = 100, cy = 100, frac = Math.min(1, a.usd / 5);
-  const arc = f => { const t = Math.PI * (1 - f); return `${cx + r * Math.cos(t)} ${cy - r * Math.sin(t)}`; };
-  const s = sv('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Toplam ${usd(a.usd, 2)}`, style: 'display:block;width:200px;max-width:100%;margin:0 auto'});
-  s.append(sv('path', {d: `M${arc(0)}A${r} ${r} 0 0 1 ${arc(1)}`, fill: 'none', stroke: 'var(--line2)', 'stroke-width': 12, 'stroke-linecap': 'round'}));
-  if (frac > 0) s.append(sv('path', {d: `M${arc(0)}A${r} ${r} 0 0 1 ${arc(Math.max(frac, .015))}`, fill: 'none', stroke: 'var(--acc2)', 'stroke-width': 12, 'stroke-linecap': 'round'}));
-  s.append(svgText({x: cx, y: cy - 18, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: 'var(--ink)'}, usd(a.usd, 2)));
-  s.append(svgText({x: cx, y: cy + 2, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: 'var(--label)'}, 'toplam API ücreti'));
-  $('ai').replaceChildren(s, el('div', {class: 'kv', style: 'margin-top:14px'},
-    el('div', {}, el('span', {class: 'lbl'}, 'Çağrı sayısı'), el('b', {class: 'n'}, nf(a.calls || 0))),
-    el('div', {}, el('span', {class: 'lbl'}, 'Çağrı başına'), el('b', {class: 'n'}, a.per_call ? usd(a.per_call, 3) : '–'))),
-    el('p', {class: 'sub', style: 'margin:12px 0 0'}, 'Yay 5 dolarlık ölçeğe göre dolar. Ajan yalnızca kurallar yeni bir alım önerdiğinde çalışır; fiyat çekme ve kurallar ücretsizdir.'));
-}
-
-function tradeRows(rows, withBot = true) {
-  return table([{t: 'İşlem'}, {t: 'Zaman'}, ...(withBot ? [{t: 'Bot'}] : []), {t: 'Tutar', num: 1}, {t: 'Fiyat', num: 1}, {t: 'Neden', cls: 'why wide'}],
-    rows.map(t => [{v: el('span', {class: 'who nowrap'}, coinBadge(t.coin), el('span', {class: 'side ' + (t.side === 'AL' ? 'up' : 'down')}, t.side === 'AL' ? 'Alım' : 'Satım'), el('b', {}, t.coin)), cls: 'title'},
-      {v: when(t.t), cls: 'nowrap'}, ...(withBot ? [{v: who(t.pid, t.portfolio), cls: 'nowrap'}] : []),
-      usd(t.amount, t.amount < 100 ? 2 : 0), price(t.price), t.why || '']));
-}
-function renderRecent() {
-  const rows = D.trades.filter(t => !t.pid.startsWith('altut')).slice(0, 6);
-  $('recent').replaceChildren(rows.length ? tradeRows(rows) : empty('Henüz işlem yok. Bir bot alım ya da satım yaptığında zamanı, tutarı, fiyatı ve nedeniyle burada görünür.'));
-}
-
-/* ---------- getiri grafiği ---------- */
-function lineChart(o = {}) {
-  const host = $(o.host || 'chart'), tip = $(o.tip || 'tip'), legendEl = $(o.legend || 'legend'), only = o.ids, hid = only ? new Set() : hidden;
-  host.querySelector('svg')?.remove();
-  const cw = Math.max(300, host.clientWidth - 20), W = cw, m = {l: 52, r: 14, t: 10, b: 28};
-  let H = Math.round(Math.min(340, Math.max(250, cw * 0.42)));
-  const side = !only && innerWidth > 1060 && $('activeBots').closest('.card');
-  if (side) {            // yan yana düzen: grafik, bot listesinin doğal yüksekliğini doldurur
-    const natural = [...side.children].reduce((a, c) => a + c.offsetHeight, 0), head = host.closest('.card').querySelector('.ch').offsetHeight;
-    H = Math.round(Math.max(250, Math.min(620, o._H || natural - head - 76)));
-  }
-  const all = D.portfolios.filter(p => !only || only.includes(p.id)).map(p => ({id: p.id, label: p.label, pts: p.series.map(([t, v]) => [ts(t), v * 100])}));
-  if (only && only[0] !== 'altut_btc') {                 // bot sayfası: Bitcoin çizgisi botun başlangıcından ölçülür
-    const t0 = startOf(byId(only[0]));
-    all.forEach(a => { if (a.id === 'altut_btc') a.pts = a.pts.filter(q => q[0] >= t0).map(([t, v]) => [t, btcSince(t0, v / 100) * 100]); });
-  }
-  const tmax = Math.max(...all.flatMap(s => s.pts.map(p => p[0]))), tmin0 = Math.min(...all.flatMap(s => s.pts.map(p => p[0])));
-  const rd = only ? 0 : rangeDays, tmin = rd ? Math.max(tmin0, tmax - rd * 864e5) : tmin0;
-  const ser = all.filter(s => !hid.has(s.id)).map(s => {
-    const inside = s.pts.filter(p => p[0] >= tmin), before = s.pts.filter(p => p[0] < tmin).pop();
-    return {...s, pts: before ? [[tmin, before[1]], ...inside] : inside};
-  }).filter(s => s.pts.length);
-  let lo = Math.min(0, ...ser.flatMap(s => s.pts.map(p => p[1]))), hi = Math.max(0, ...ser.flatMap(s => s.pts.map(p => p[1])));
-  if (hi - lo < 1) { hi += 0.5; lo -= 0.5; }
-  const pad = (hi - lo) * 0.07; lo -= pad; hi += pad;
-  const span = Math.max(tmax - tmin, 36e5);
-  const x = t => m.l + (t - tmin) / span * (W - m.l - m.r), y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
-  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Botların başlangıçtan bu yana getirisi'});
-  const step = [0.2, 0.5, 1, 2, 5, 10, 20, 50, 100].find(q => (hi - lo) / q <= 6) || 200, dec = step < 1 ? 1 : 0;
-  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) {
-    const zero = Math.abs(v) < step / 2;
-    svg.append(sv('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: zero ? 'var(--axis)' : 'var(--grid)', 'stroke-width': 1}));
-    svg.append(svgText({x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11.5, fill: 'var(--ink2)'}, zero ? '%0' : pct(v / 100, dec)));
-  }
-  const short = span < 4 * 864e5, nx = cw < 480 ? (short ? 1 : 3) : cw < 760 ? 3 : 5;
-  for (let i = 0; i <= nx; i++) {
-    const t = tmin + span * i / nx;
-    svg.append(svgText({x: x(t), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === nx ? 'end' : 'middle', 'font-size': 11.5, fill: 'var(--ink2)'},
-      new Date(t).toLocaleString('tr-TR', short ? {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: TZ} : {day: 'numeric', month: 'short', timeZone: TZ})));
-  }
-  ser.forEach(q => svg.append(q.pts.length === 1
-    ? sv('circle', {cx: x(q.pts[0][0]), cy: y(q.pts[0][1]), r: 4, fill: color(q.id)})
-    : sv('path', {d: q.pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join(''), fill: 'none', stroke: color(q.id), 'stroke-width': 2, 'stroke-dasharray': DASH[q.id] || 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round'})));
-  const cross = sv('line', {y1: m.t, y2: H - m.b, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden'});
-  const marks = ser.map(q => sv('circle', {r: 4.5, fill: color(q.id), stroke: 'var(--cardsolid)', 'stroke-width': 2, visibility: 'hidden'}));
-  svg.append(cross, ...marks);
-  const move = ev => {
-    const r = svg.getBoundingClientRect(), px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) / r.width * W;
-    const t = Math.min(tmax, Math.max(tmin, tmin + (px - m.l) / (W - m.l - m.r) * span));
-    cross.setAttribute('x1', x(t)); cross.setAttribute('x2', x(t)); cross.setAttribute('visibility', 'visible');
-    tip.replaceChildren(el('div', {class: 't'}, fmtT(t)));
-    const at = ser.map((q, i) => ({q, i, p: q.pts.filter(p => p[0] <= t).pop()}));
-    at.filter(o => o.p).sort((a, b) => b.p[1] - a.p[1]).forEach(({q, p}) => tip.append(el('div', {class: 'r'}, who(q.id, q.label), el('b', {class: 'n'}, pct(p[1] / 100, 2)))));
-    at.forEach(({i, p}) => { marks[i].setAttribute('visibility', p ? 'visible' : 'hidden'); if (p) { marks[i].setAttribute('cx', x(t)); marks[i].setAttribute('cy', y(p[1])); } });
-    tip.style.display = 'block';
-    const left = 10 + (x(t) / W) * r.width, room = host.clientWidth;
-    tip.style.left = (left + 14 + tip.offsetWidth > room ? Math.max(left - tip.offsetWidth - 14, 4) : left + 14) + 'px';
-    tip.style.top = '16px';
-  };
-  const leave = () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); marks.forEach(c => c.setAttribute('visibility', 'hidden')); };
-  svg.addEventListener('mousemove', move); svg.addEventListener('touchstart', move, {passive: true});
-  svg.addEventListener('touchmove', move, {passive: true}); svg.addEventListener('mouseleave', leave); svg.addEventListener('touchend', leave);
-  host.prepend(svg);
-  if (only) { legendEl.replaceChildren(...all.map(q => el('span', {class: 'lg'}, dot(q.id), q.label))); return; }
-  const flat = all.filter(q => !hidden.has(q.id) && q.pts.every(p => Math.abs(p[1]) < 1e-9)), note = $('chartNote');
-  note.hidden = true;
-  note.textContent = flat.length < 2 ? '' : `${list(flat.map(q => q.label))} nakitte olduğu için çizgileri %0'da üst üste biniyor.`;
-  const shownL = ui.legAll ? all : all.filter(q => !hidden.has(q.id)), rest = all.length - shownL.length;
-  const moreL = el('button', {type: 'button'}, `+ ${rest} bot daha`); moreL.onclick = () => { ui.legAll = true; lineChart(); };
-  legendEl.replaceChildren(...shownL.map(q => {
-    const b = el('button', {'aria-pressed': String(!hidden.has(q.id)), type: 'button'}, dot(q.id), q.label);
-    b.onclick = () => { if (hidden.has(q.id)) hidden.delete(q.id); else if (hidden.size < all.length - 1) hidden.add(q.id); lineChart(); };
-    return b;
-  }), rest ? moreL : '');
-  if (side && !o._adj) {        // açıklama satır sayısına göre son ayar: iki kartın altı tam aynı hizada
-    const sum = c => [...c.children].reduce((a, x) => a + x.offsetHeight, 0), diff = sum(side) - sum(host.closest('.card'));
-    if (Math.abs(diff) > 1) lineChart({...o, _H: H + diff, _adj: 1});
-  }
-}
-
-/* ---------- mum grafiği ---------- */
-function candleChart(host, tipEl, legendEl, coin, iv, pid) {
-  host.querySelector('svg')?.remove(); host.querySelector('.empty')?.remove();
-  const raw = D.candles?.[coin]?.[iv];
-  if (!raw || raw.length < 5) { legendEl.replaceChildren(); host.append(empty('Mum grafiği bir sonraki güncellemede burada görünecek.')); return; }
-  const cw = Math.max(300, host.clientWidth - 20), W = cw, H = Math.round(Math.min(380, Math.max(260, cw * 0.48))), m = {l: 6, r: 62, t: 12, b: 26};
-  const N = Math.min(raw.length, cw < 520 ? 60 : 110), off = raw.length - N, C = raw.slice(off);
-  const smaDef = iv === '1d' ? [{n: 100, label: '100 günlük ortalama', c: 'var(--s-kurallar)'}, {n: 30, label: '30 günlük ortalama', c: 'var(--s-kisa)'}]
-    : [{n: 180, label: '30 günlük ortalama', c: 'var(--s-kisa)'}];
-  const smas = smaDef.map(s => ({...s, v: C.map((_, i) => { const j = off + i; if (j + 1 < s.n) return null; let a = 0; for (let k = j - s.n + 1; k <= j; k++) a += raw[k][4]; return a / s.n; })}))
-    .filter(s => s.v.some(v => v !== null));
-  let lo = Math.min(...C.map(c => c[3]), ...smas.flatMap(s => s.v.filter(v => v !== null))), hi = Math.max(...C.map(c => c[2]), ...smas.flatMap(s => s.v.filter(v => v !== null)));
-  const pad = (hi - lo) * .06; lo -= pad; hi += pad;
-  const step = (W - m.l - m.r) / N, bw = Math.max(1.5, step * .62);
-  const x = i => m.l + step * i + step / 2, y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
-  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${coin} ${iv === '1d' ? 'günlük' : '4 saatlik'} mum grafiği`});
-  const ticks = 5;
-  for (let i = 0; i <= ticks; i++) {
-    const v = lo + (hi - lo) * i / ticks;
-    svg.append(sv('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: 'var(--grid)', 'stroke-width': 1}));
-    svg.append(svgText({x: W - m.r + 8, y: y(v) + 4, 'font-size': 11, fill: 'var(--ink2)'}, price(v)));
-  }
-  const nx = cw < 520 ? 3 : 5;
-  for (let i = 0; i <= nx; i++) {
-    const k = Math.round((N - 1) * i / nx), t = C[k][0] * 1000;
-    svg.append(svgText({x: x(k), y: H - 7, 'text-anchor': i === 0 ? 'start' : i === nx ? 'end' : 'middle', 'font-size': 11, fill: 'var(--ink2)'},
-      new Date(t).toLocaleString('tr-TR', iv === '1d' ? {day: 'numeric', month: 'short', timeZone: TZ} : {day: 'numeric', month: 'short', hour: '2-digit', timeZone: TZ})));
-  }
-  C.forEach((c, i) => {
-    const up = c[4] >= c[1], col = up ? 'var(--pos)' : 'var(--neg)';
-    svg.append(sv('line', {x1: x(i), x2: x(i), y1: y(c[2]), y2: y(c[3]), stroke: col, 'stroke-width': 1}));
-    svg.append(sv('rect', {x: x(i) - bw / 2, y: Math.min(y(c[1]), y(c[4])), width: bw, height: Math.max(1, Math.abs(y(c[1]) - y(c[4]))), fill: col, rx: Math.min(1.5, bw / 4)}));
-  });
-  smas.forEach(s => {
-    let d = ''; s.v.forEach((v, i) => { if (v === null) return; d += (d ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); });
-    svg.append(sv('path', {d, fill: 'none', stroke: s.c, 'stroke-width': 2, 'stroke-linejoin': 'round'}));
-  });
-  const last = C[N - 1][4], ly = y(last), lc = C[N - 1][4] >= C[N - 1][1] ? 'var(--pos)' : 'var(--neg)';
-  svg.append(sv('line', {x1: m.l, x2: W - m.r, y1: ly, y2: ly, stroke: lc, 'stroke-width': 1, 'stroke-dasharray': '3 4', opacity: .8}));
-  svg.append(sv('rect', {x: W - m.r + 2, y: ly - 10, width: m.r - 4, height: 20, rx: 4, fill: lc}));
-  svg.append(svgText({x: W - m.r / 2, y: ly + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#06101f'}, price(last)));
-  // işlem işaretleri
-  const tr = D.trades.filter(t => t.coin === coin && (pid ? t.pid === pid : !t.pid.startsWith('altut')));
-  const t0 = C[0][0] * 1000, per = iv === '1d' ? 864e5 : 144e5;
-  let nMarks = 0;
-  tr.forEach(t => {
-    const tt = ts(t.t); if (tt < t0) return;
-    const i = Math.min(N - 1, Math.floor((tt - t0) / per)); if (i < 0) return;
-    const buy = t.side === 'AL', yy = buy ? y(C[i][3]) + 10 : y(C[i][2]) - 10, s = 6;
-    const tri = sv('path', {d: buy ? `M${x(i)} ${yy - s}L${x(i) + s} ${yy + s / 1.3}L${x(i) - s} ${yy + s / 1.3}Z` : `M${x(i)} ${yy + s}L${x(i) + s} ${yy - s / 1.3}L${x(i) - s} ${yy - s / 1.3}Z`,
-      fill: buy ? 'var(--pos)' : 'var(--neg)', stroke: 'var(--cardsolid)', 'stroke-width': 1.5});
-    const ti = sv('title'); ti.textContent = `${buy ? 'Alım' : 'Satım'} · ${t.portfolio} · ${usd(t.amount)} @ ${price(t.price)}`; tri.append(ti);
-    svg.append(tri); nMarks++;
-  });
-  const cross = sv('line', {y1: m.t, y2: H - m.b, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden'});
-  svg.append(cross);
-  const move = ev => {
-    const r = svg.getBoundingClientRect(), px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) / r.width * W;
-    const i = Math.max(0, Math.min(N - 1, Math.floor((px - m.l) / step))), c = C[i];
-    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
-    const ch = c[4] / c[1] - 1;
-    tipEl.replaceChildren(el('div', {class: 't'}, fmtT(c[0] * 1000, iv !== '1d') + (iv === '1d' ? '' : '')),
-      ...[['Açılış', c[1]], ['En yüksek', c[2]], ['En düşük', c[3]], ['Kapanış', c[4]]].map(([k, v]) => el('div', {class: 'r'}, el('span', {class: 'muted'}, k), el('b', {class: 'n'}, price(v)))),
-      el('div', {class: 'r'}, el('span', {class: 'muted'}, 'Değişim'), el('b', {class: 'n ' + cls(ch)}, pct(ch, 2))),
-      ...smas.filter(s => s.v[i] !== null).map(s => el('div', {class: 'r'}, el('span', {class: 'who'}, el('span', {class: 'lline', style: `background:${s.c}`}), s.label), el('b', {class: 'n'}, price(s.v[i])))));
-    tipEl.style.display = 'block';
-    const left = 10 + (x(i) / W) * r.width, room = host.clientWidth;
-    tipEl.style.left = (left + 14 + tipEl.offsetWidth > room ? Math.max(left - tipEl.offsetWidth - 14, 4) : left + 14) + 'px';
-    tipEl.style.top = '16px';
-  };
-  const leave = () => { tipEl.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); };
-  svg.addEventListener('mousemove', move); svg.addEventListener('touchstart', move, {passive: true});
-  svg.addEventListener('touchmove', move, {passive: true}); svg.addEventListener('mouseleave', leave); svg.addEventListener('touchend', leave);
-  host.prepend(svg);
-  legendEl.replaceChildren(...smas.map(s => el('span', {class: 'lg'}, el('span', {class: 'lline', style: `background:${s.c}`}), s.label)),
-    el('span', {class: 'lg'}, el('span', {class: 'dot', style: 'background:var(--pos);border-radius:2px'}), 'Yükselen mum'),
-    el('span', {class: 'lg'}, el('span', {class: 'dot', style: 'background:var(--neg);border-radius:2px'}), 'Düşen mum'),
-    nMarks ? el('span', {class: 'lg'}, '▲ alım  ▼ satım') : '');
-}
-
-/* ---------- BOTLAR ---------- */
-function renderBots() {
-  $('botCards').replaceChildren(...D.portfolios.map(p => {
-    const vals = p.series.map(s => s[1]);
-    return el('a', {class: 'card bc', href: '#bot/' + p.id},
-      el('div', {class: 'top'}, el('div', {class: 'nm', title: p.label}, dot(p.id), el('span', {}, p.label.replace(/ \((günlük|4 saatlik)\)$/, ''))), p.benchmark ? el('span', {class: 'chip'}, 'kıyas') : chip(busy(p), `${p.positions.length} coinde`, 'nakitte')),
-      el('div', {class: 'ds'}, BOTS[p.id]?.short || ''),
-      el('div', {class: 'viz'}, vals.length > 2 && vals.some(v => Math.abs(v) > 1e-9) ? spark(vals, p.ret >= 0, 300, 56, true, color(p.id)) : el('div', {class: 'flat', style: 'height:100%;margin:0'}, 'henüz hareket yok')),
-      el('div', {class: 'row'}, el('span', {class: 'big n'}, usd(p.value)), el('b', {class: 'n ' + cls(p.ret)}, pct(p.ret))),
-      el('div', {class: 'row sub'}, el('span', {}, 'Başlangıç ' + usd(p.initial)), el('span', {}, 'Maks. düşüş ' + pct(Math.min(p.maxdd, 0)))),
-      el('span', {class: 'go'}, 'Botu aç'));
-  }));
-  $('compare').replaceChildren(table([{t: 'Bot'}, {t: 'Bakiye', num: 1}, {t: 'Getiri', num: 1}, {t: 'En büyük düşüş', num: 1}, {t: 'Coinde', num: 1}, {t: 'İşlem', num: 1}],
-    D.portfolios.map(p => {
-      const share = Math.max(0, Math.min(100, invested(p) / p.value * 100));
-      return [{v: el('a', {href: '#bot/' + p.id, style: 'text-decoration:none'}, who(p.id, p.label)), cls: 'title strong'}, usd(p.value), {v: pct(p.ret), cls: cls(p.ret) || 'muted'},
-        {v: pct(Math.min(p.maxdd, 0)), cls: 'muted'}, share < .5 ? 'nakitte' : '%' + nf(share), String(p.stats?.trades ?? 0)];
-    })));
-}
-
-function renderBot(pid) {
-  const p = byId(pid); if (!p) return;
-  const meta = BOTS[pid] || {}, b = byId('altut_btc'), st = p.stats || {};
-  document.title = p.label + ' · Agentx';
-  $('bName').replaceChildren(who(pid, p.label));
-  $('bDesc').textContent = meta.desc || '';
-  $('botSwitch').replaceChildren(...D.portfolios.map(q => el('a', {class: q.id === pid ? 'on' : '', href: '#bot/' + q.id}, dot(q.id), q.label)));
-  const start = startOf(p);
-  const pick = $('botPick');
-  pick.replaceChildren(...D.portfolios.map(q => el('option', {value: q.id}, q.label))); pick.value = pid;
-  pick.onchange = () => { location.hash = 'bot/' + pick.value; };
-  const st2 = p.stats || {}, diff = p.ret - btcSince(start);
-  const cell = (k, v, c, sub) => el('div', {}, el('div', {class: 'lbl'}, k), el('b', {class: 'n ' + (c || '')}, v), sub ? el('small', {}, sub) : '');
-  $('bStrip').replaceChildren(
-    cell('Bakiye', usd(p.value), '', 'başlangıç ' + usd(p.initial)),
-    cell('Getiri', pct(p.ret), cls(p.ret), fmtT(start, false) + ' tarihinden beri'),
-    cell('Bitcoin\'e göre', sign(diff) + nf(Math.abs(diff) * 100, 1) + ' puan', cls(diff), 'aynı dönemde'),
-    cell('En büyük düşüş', pct(Math.min(p.maxdd, 0)), p.maxdd < 0 ? 'down' : '', 'tepeden dibe'),
-    cell('İşlem', nf(st2.trades || 0), '', st2.closed ? `${st2.closed} kapandı, ${st2.wins} kârlı` : 'kapanan yok'),
-    cell('Durum', busy(p) ? `${p.positions.length} coinde` : 'Nakitte', '', busy(p) ? usd(invested(p)) + ' coinde' : 'alım bekliyor'));
-  $('bRules').replaceChildren(...rules(pid));
-  renderBotTab(p);
-}
-function renderBotTab(p) {
-  const pid = p.id, body = $('bBody'), tools = $('bTabTools');
-  $('bTabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t === ui.tab)));
-  tools.replaceChildren();
-  if (ui.tab === 'perf') {
-    const r = (l, d) => { const v = retAgo(p, d); return el('div', {}, el('span', {class: 'lbl'}, l), el('b', {class: 'n ' + cls(v)}, pct(v, 2))); };
-    body.replaceChildren(el('div', {class: 'rets'}, r('24 saatlik getiri', 1), r('7 günlük getiri', 7), r('30 günlük getiri', 30), r('Başlangıçtan beri', 0)),
-      el('div', {class: 'chart', id: 'bChart'}, el('div', {class: 'tip', id: 'bTip'})), el('div', {class: 'legend', id: 'bLegend'}));
-    lineChart({host: 'bChart', tip: 'bTip', legend: 'bLegend', ids: pid === 'altut_btc' ? [pid] : [pid, 'altut_btc']});
-  } else if (ui.tab === 'coin') {
-    const coins = isPop(pid) ? POP : ['BTC', 'ETH', 'SOL', 'BNB', 'XRP'];
-    if (!ui.bcoin || !coins.includes(ui.bcoin)) ui.bcoin = p.positions[0]?.coin || coins[0];
-    const iv = BOTS[pid]?.iv || '1d';
-    coins.forEach(c => { const bt = el('button', {'aria-pressed': String(c === ui.bcoin), type: 'button'}, c); bt.onclick = () => { ui.bcoin = c; renderBotTab(p); }; tools.append(bt); });
-    body.replaceChildren(el('div', {class: 'chart', id: 'bCandle'}, el('div', {class: 'tip', id: 'bcTip'})), el('div', {class: 'legend', id: 'bcLegend'}));
-    candleChart($('bCandle'), $('bcTip'), $('bcLegend'), ui.bcoin, iv, pid);
-  } else if (ui.tab === 'pos') {
-    body.replaceChildren(el('div', {class: 'scroll'}, p.positions.length ? table(
-      [{t: 'Coin'}, {t: 'Adet', num: 1}, {t: 'Değer', num: 1}, {t: 'Pay', num: 1}, {t: 'Ortalama maliyet', num: 1}, {t: 'Güncel fiyat', num: 1}, {t: 'Kâr / zarar', num: 1}],
-      p.positions.map(x => [{v: el('span', {class: 'who'}, coinBadge(x.coin), el('b', {}, x.coin)), cls: 'title'}, x.qty !== undefined ? qty(x.qty) : '', usd(x.value),
-        '%' + nf(x.weight * 100), x.avg_price ? price(x.avg_price) : '', price(x.price), {v: `${money(x.pnl)} (${pct(x.pnl_pct)})`, cls: cls(x.pnl)}]))
-      : empty('Bu bot şu an tamamen nakitte. Bir coin aldığında adedi, maliyeti ve anlık kâr ya da zararıyla burada görünür.')));
-  } else {
-    const tr = D.trades.filter(t => t.pid === pid);
-    body.replaceChildren(el('div', {class: 'scroll'}, tr.length ? tradeRows(tr.slice(0, 80), false) : empty('Bu bot henüz işlem yapmadı.')));
-  }
-}
-
-/* ---------- PİYASA ---------- */
-function renderMarketPage() {
-  const S = D.signals || [], coins = S.length ? S.map(s => s.coin) : Object.keys(D.candles || {});
-  if (!coins.includes(ui.coin)) ui.coin = coins[0] || 'BTC';
-  $('coinPick').replaceChildren(...coins.map(c => { const b = el('button', {'aria-pressed': String(c === ui.coin), type: 'button'}, c); b.onclick = () => { location.hash = 'piyasa/' + c; }; return b; }));
-  $('ivPick').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.iv === ui.iv)));
-  const s = S.find(q => q.coin === ui.coin);
-  $('cTitle').replaceChildren(el('span', {class: 'who'}, coinBadge(ui.coin), `${COIN_N[ui.coin] || ui.coin} / USDT`));
-  $('cRets').replaceChildren(...(s ? [
-    el('div', {}, el('span', {class: 'lbl'}, 'Fiyat'), el('b', {class: 'n'}, price(s.price) + ' $')),
-    el('div', {}, el('span', {class: 'lbl'}, '24 saat'), el('b', {class: 'n ' + cls(s.chg24)}, pct(s.chg24, 2))),
-    el('div', {}, el('span', {class: 'lbl'}, '7 gün'), el('b', {class: 'n ' + cls(s.chg7)}, pct(s.chg7, 2))),
-    el('div', {}, el('span', {class: 'lbl'}, '30 gün'), el('b', {class: 'n ' + cls(s.daily.ret)}, pct(s.daily.ret, 2)))] : []));
-  candleChart($('candle'), $('ctip'), $('clegend'), ui.coin, ui.iv);
-  if (!s) return $('cSig').replaceChildren(empty('Sinyal verisi yok.'));
-  const d = s.daily.trend && s.daily.mom, k = s.short.trend && s.short.mom, pop = POP.includes(ui.coin);
-  $('cChip').replaceChildren(d ? chip(true, 'Günlük sinyal açık') : k ? chip(true, 'Kısa vade sinyali açık') : chip(false, '', 'Bekleniyor'));
-  $('cSig').replaceChildren(
-    el('div', {class: 'st' + (d || k ? ' on' : '')}, d ? (pop ? 'Orta vade botu alıma hazır' : 'Günlük botlar alıma hazır') : k ? 'Kısa vade botu alıma hazır' : 'Alım için koşullar henüz oluşmadı'),
-    el('div', {class: 'grp'}, pop ? 'Günlük kurallar · popüler orta vade' : 'Günlük kurallar · ana, ajanlı, agresif, teyitli, BTC filtreli, dipten al'),
-    gauge('100 günlük ortalamaya göre', s.daily.gap, dist(s.daily.gap)), gauge('30 günlük değişim', s.daily.ret, pct(s.daily.ret)),
-    el('div', {class: 'thr'}, 'alım çizgisi'), el('div', {class: 'sub'}, need(s.daily, 'Günlük')),
-    el('div', {class: 'grp'}, pop ? '4 saatlik kurallar · popüler kısa vade' : '4 saatlik kurallar · kısa vade'),
-    gauge('30 günlük ortalamaya göre', s.short.gap, dist(s.short.gap), TAMPON), gauge('7 günlük değişim', s.short.ret, pct(s.short.ret)),
-    el('div', {class: 'thr'}, 'alım çizgisi'), el('div', {class: 'sub'}, need(s.short, '4 saatlik', true)),
-    el('p', {class: 'sub', style: 'margin:6px 0 0'}, 'Grafikteki mavi ve yeşil çizgiler bu ortalamalardır. Kısa vadede fiyatın yeşil çizgiyi %3 geçmesi beklenir.' + (pop ? ' Uzun vade botu 200 günlük ortalamaya bakar; burada gösterilmez.' : '')));
-}
-
-/* ---------- İŞLEMLER ---------- */
-function moreBtn(key, total, render) {
-  if (total <= shown[key]) return '';
-  const b = el('button', {class: 'more', type: 'button'}, `Daha fazla göster (${total - shown[key]} kayıt daha)`);
-  b.onclick = () => { shown[key] += 50; render(); };
-  return b;
-}
-function closedChart(all) {
-  const L = all.slice(0, 40).reverse(), W = Math.max(300, ($('tBody').clientWidth || 600) - 36), H = 130, m = {t: 10, b: 22};
-  const hi = Math.max(0.01, ...L.map(c => c.pnl_pct)), lo = Math.min(-0.01, ...L.map(c => c.pnl_pct));
-  const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b), step = W / L.length, bw = Math.min(24, step - 2);
-  const s = sv('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Kapanan işlemlerin sonuçları', style: 'display:block;width:100%;height:auto'});
-  L.forEach((c, i) => {
-    const h = Math.max(2, Math.abs(y(c.pnl_pct) - y(0)));
-    const r = sv('rect', {x: i * step + (step - bw) / 2, y: c.pnl_pct >= 0 ? y(0) - h : y(0), width: bw, height: h, rx: 3, fill: c.pnl >= 0 ? 'var(--pos)' : 'var(--neg)'});
-    const t = sv('title'); t.textContent = `${c.coin} · ${c.portfolio} · ${pct(c.pnl_pct)} (${money(c.pnl)})`; r.append(t); s.append(r);
-  });
-  s.append(sv('line', {x1: 0, x2: W, y1: y(0), y2: y(0), stroke: 'var(--axis)', 'stroke-width': 1}));
-  s.append(svgText({x: 0, y: H - 5, 'font-size': 11.5, fill: 'var(--ink2)'}, `Her çubuk bir işlem, eskiden yeniye. En iyi ${pct(hi)}, en kötü ${pct(lo)}.`));
-  return el('div', {style: 'padding:14px 18px 4px;border-bottom:1px solid var(--line2)'}, s);
-}
-function renderTradesPage() {
-  $('tTabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === ui.ttab)));
-  const f = $('pf').value, body = $('tBody');
-  $('pf').hidden = ui.ttab === 'agent';
-  if (ui.ttab === 'all') {
-    const all = D.trades.filter(t => f === 'all' ? !t.pid.startsWith('altut') : t.pid === f), rows = all.slice(0, shown.trades);
-    body.replaceChildren(...(rows.length ? [el('div', {class: 'scroll'}, tradeRows(rows)), moreBtn('trades', all.length, renderTradesPage)]
-      : [empty('Henüz işlem yok. Bir bot alım ya da satım yaptığında zamanı, tutarı, fiyatı ve nedeniyle burada listelenir.')]));
-  } else if (ui.ttab === 'closed') {
-    const all = D.closed.filter(c => f === 'all' ? !c.pid.startsWith('altut') : c.pid === f), rows = all.slice(0, shown.closed);
-    if (!rows.length) return body.replaceChildren(empty('Henüz kapanan işlem yok. Bir pozisyon satıldığında kaç gün sürdüğü ve ne kazandırdığı burada görünür.'));
-    const wins = all.filter(c => c.pnl > 0).length, total = all.reduce((a, c) => a + c.pnl, 0);
-    body.replaceChildren(el('p', {class: 'sub', style: 'margin:0;padding:12px 18px 0'}, `${all.length} işlem kapandı, ${wins} tanesi kârla. Toplam sonuç ${money(total)}. Trend takibinde işlemlerin çoğunun küçük zararla, azının büyük kârla kapanması olağandır.`),
-      closedChart(all), el('div', {class: 'scroll'}, table([{t: 'Pozisyon'}, {t: 'Açılış'}, {t: 'Kapanış'}, {t: 'Süre', num: 1}, {t: 'Yatırılan', num: 1}, {t: 'Sonuç', num: 1}],
-        rows.map(c => { const h = (ts(c.closed) - ts(c.opened)) / 36e5;
-          return [{v: el('span', {class: 'who'}, coinBadge(c.coin), el('b', {}, c.coin), who(c.pid, c.portfolio)), cls: 'title'}, when(c.opened), when(c.closed),
-            h < 48 ? nf(h) + ' saat' : nf(h / 24) + ' gün', usd(c.invested, c.invested < 100 ? 2 : 0), {v: `${money(c.pnl)} (${pct(c.pnl_pct)})`, cls: cls(c.pnl)}]; }))),
-      moreBtn('closed', all.length, renderTradesPage));
-  } else {
-    const names = {onay: 'onaylandı', yarim: 'yarıya indirildi', ret: 'reddedildi'};
-    body.replaceChildren(...(D.decisions.length ? D.decisions.slice(0, 40).map(d => el('div', {class: 'dec'},
-      el('div', {class: 'h'}, coinBadge(d.coin), `${d.coin} alımı ${names[d.decision] || d.decision}`, el('span', {class: 'chip ' + (d.decision === 'onay' ? 'on' : 'wait')}, fmtT(ts(d.t), false))),
-      el('div', {class: 'w'}, d.why || (d.error ? 'Ajana ulaşılamadı; kurallar olduğu gibi uygulandı.' : '')),
-      d.against ? el('div', {class: 'a'}, 'Karşı görüşler: ' + d.against) : ''))
-      : [empty('Henüz ajan kararı yok. Ajan yalnızca kurallar yeni bir alım önerdiğinde devreye girer; kararı gerekçesi ve karşı görüşleriyle burada yayımlanır.')]));
-  }
-}
-
-function renderHow() {
-  $('how').replaceChildren(...D.portfolios.filter(p => p.id !== 'altut_5').map(p => el('div', {},
-    el('h3', {}, dot(p.id), p.id === 'altut_btc' ? 'Al-tut (kıyas)' : p.label),
-    el('p', {}, p.id === 'altut_btc' ? 'İlk gün alınıp hiç dokunulmayan kıyas portföyleri: yalnız Bitcoin ve beş coin eşit. Stratejinin işe yarayıp yaramadığı bunlara bakarak anlaşılır.' : BOTS[p.id]?.desc || ''),
-    el('a', {class: 'lnk', href: '#bot/' + p.id, style: 'display:inline-block;margin-top:6px'}, 'Kurallarını gör'))));
-}
+/* ---------- sayfalar ---------- */
+const range=p=>fmtD(Math.min(...p.map(x=>x[0])))+' – '+fmtD(Math.max(...p.map(x=>x[0])))
+function panel(){
+ const S=strat(),b=byId('altut_btc'),f=byId('altut_5'),tot=S.reduce((a,p)=>a+p.value,0),ini=S.reduce((a,p)=>a+p.initial,0),r=tot/ini-1,nb=S.filter(busy).length
+ const agg=aggSeries(S),ser=[{name:'Bitcoin',color:'#E99936',width:2.2,fill:true,pts:b?pts(b):[]},{name:'5 varlık',color:'#9583D9',width:2,pts:f?pts(f):[]},{name:S.length+' bot',color:'#009873',width:3,pts:agg}]
+ const {L}=holdingsAgg(),trades=D.trades.filter(t=>BOTS[t.pid]).length,open=S.reduce((a,p)=>a+invested(p),0)
+ return div('split',div('hero',row(icon(10)+'<b>Toplam sanal bakiye</b>')+div('big',usd(tot))+row(tag((r<0?'↘ ':r>0?'↗ ':'')+pct(r))+sm('Başlangıç '+usd(ini))))
+   +box(pair(h('Bot durumu'),link('botlar','Botlar'))+num(nb+' / '+S.length)+sm(nb?nb+' bot pozisyonda, '+(S.length-nb)+' bot nakitte':'Tüm botlar nakitte bekliyor')+bar(nb/S.length*100)))
+  +div('split',box(pair(h('Getiri karşılaştırması'),sm(range(agg)))+legend([['#009873',S.length+' bot'],['#E99936','Bitcoin'],['#9583D9','5 varlık']])+lineChart(ser,{label:'Botların, Bitcoin\'in ve beş varlığın getirisi'}),'','data-fit="pOpen"')
+   +box(pair(h('Açık pozisyonlar'),link('varliklar','Dağılım'))+(L.length?map(L.slice(0,5),o=>line(coin(o.coin,true),'<b>'+usd(o.value)+'</b>'+div(cls(o.ret),pct(o.ret))))+(L.length>5?sm('ve '+(L.length-5)+' varlık daha'):''):empty('Açık pozisyon yok. Bir bot alım yaptığında varlık burada görünür.')),'','id="pOpen"'))
+  +box(div('four',metric('Bitcoin al-tut',b?pct(b.ret):'–','',b?cls(b.ret):'')+metric('5 varlık al-tut',f?pct(f.ret):'–','',f?cls(f.ret):'')+metric('Açık pozisyonlar',usd(open))+metric('Toplam işlem',nf(trades))))}
+const botnav=n=>tabs([['botlar','Karşılaştırma'],['varliklar','Varlıklar']],n),marketnav=n=>tabs([['piyasa','Fiyat grafiği'],['sinyaller','Sinyal takibi']],n),guidenav=n=>tabs([['rehber','Temel bilgiler'],['stratejiler','Stratejiler ve maliyet']],n)
+const status=p=>busy(p)?tag(p.positions.length+' varlık'):tag('Nakitte','gray')
+function botsPage(){
+ const S=strat(),m=mobile()
+ return box(pair(h('Stratejiler'),tag(S.length+' bot','gray'))+div(m?'':'table',(m?'':div('tr th',map(['Bot','Bakiye','Getiri','En büyük düşüş','İşlem','Durum',''],t=>'<span>'+t+'</span>')))+map(S,(p,i)=>{
+  const dd=Math.min(p.maxdd,0),name=row(tile(BOTS[p.id][1],i%4)+'<b>'+BOTS[p.id][0]+sm(H4.includes(p.id)?'4 saatlik':'Günlük')+'</b>')
+  return '<a href="#bot/'+p.id+'" class="'+(m?'pair line':'tr')+'">'+name+(m?row(div('right',usd(p.value)+sm((busy(p)?p.positions.length+' varlık':'Nakitte')+' · '+pct(p.ret)))+icon(6,15)):'<b>'+usd(p.value)+'</b>'+div(cls(p.ret),pct(p.ret))+'<span>'+pct(dd)+'</span><span>'+nf(p.stats?.trades||0)+'</span><span>'+status(p)+'</span>'+icon(6,15))+'</a>'})))}
+function assets(){
+ const {L,tot}=holdingsAgg();if(!L.length)return box(h('Varlıklar')+empty('Hiçbir botta açık pozisyon yok. Bir bot alım yaptığında varlık, miktarı ve kâr ya da zararıyla burada listelenir.'))
+ let acc=0;const bg=map(L,(o,i)=>{const a=acc*100;acc+=o.share;const e=acc*100;return (i?',':'')+cmeta(o.coin)[1]+' '+a.toFixed(2)+'% '+(e-(L.length>1?.5:0)).toFixed(2)+'%'+(L.length>1?',white '+(e-.5).toFixed(2)+'% '+e.toFixed(2)+'%':'')})
+ const bots=[...new Set(L.flatMap(o=>[...o.bots]))]
+ return div('split',box(pair(h('Varlıklar'),tag(bots.length===1?bname(bots[0]):bots.length+' bot'))+map(L,o=>'<div class="line hold">'+coin(o.coin,true)+div('desk',sm('Miktar')+qty(o.qty)+' '+o.coin)+div('desk',sm('Pay')+'%'+nf(o.share*100))+div('desk',sm('Kâr / zarar')+money(o.pnl))+div('right','<b>'+usd(o.value)+'</b>'+div(cls(o.ret),pct(o.ret)))+'</div>'))
+  +box(h('Varlık ağırlıkları')+ring(usd(tot),L.length+' varlık',bg)+div('legend wrapl',map(L,o=>div('label',dot(cmeta(o.coin)[1])+o.coin)))+'<p>Yalnızca açık pozisyonlar dahildir. Nakit ve al-tut portföyleri hariçtir.</p>'))}
+function txRows(L,compact){
+ const m=mobile()||compact
+ return div(m?'':'table',(m?'':div('tr tx th',map(['Varlık','İşlem','Zaman','Tutar','Birim fiyat','Karar nedeni'],t=>'<span>'+t+'</span>')))+map(L,t=>{
+  const sell=t.side!=='AL',action=tag(sell?'↗ Satım':'↙ Alım',sell?'red':''),why=esc(t.why||'–')
+  return m?'<details><summary>'+pair(row(coin(t.coin)+action),div('right',usd(t.amount,t.amount<100?2:0)+sm(when(t.t))))+'</summary><p>'+why+' · '+price(t.price)+' $</p>'+sm(bname(t.pid))+'</details>'
+   :div('tr tx',coin(t.coin)+'<span>'+action+'</span><span>'+when(t.t)+'</span><b>'+usd(t.amount,t.amount<100?2:0)+'</b><span>'+price(t.price)+' $</span><span>'+why+sm(bname(t.pid))+'</span>')}))}
+function botDetail(id){
+ const p=byId(id);if(!p||!BOTS[id])return box(empty('Bu bot bulunamadı.')+link('botlar','Botlara dön'))
+ const b=byId('altut_btc'),t0=startOf(p),own=pts(p),btc=b?since(pts(b),t0):[],tr=D.trades.filter(t=>t.pid===id),st=p.stats||{},four=H4.includes(id)
+ return box(row(tile(BOTS[id][1])+h(BOTS[id][0])+status(p))+'<p>'+BOTS[id][2]+'</p>')
+  +box(div('four',metric('Bakiye',usd(p.value))+metric('Getiri',pct(p.ret),'',cls(p.ret))+metric('En büyük düşüş',pct(Math.min(p.maxdd,0)),'',p.maxdd<-5e-5?'neg':'')+metric('İşlem sayısı',nf(st.trades||0),st.closed?st.closed+' kapandı, '+st.wins+' kârlı':'')))
+  +div('split',box(pair(h('Getiri karşılaştırması'),sm(own.length?range(own):''))+legend([['#009873',BOTS[id][0]],['#E99936','Bitcoin']])+lineChart([{name:'Bitcoin',color:'#E99936',width:2.2,fill:true,pts:btc},{name:BOTS[id][0],color:'#009873',width:3,pts:own}],{label:BOTS[id][0]+' ve Bitcoin getirisi'}),'','data-fit="bInfo"')
+   +box(h('Strateji bilgileri')+line('Kontrol sıklığı','<b>'+(four?'4 saatte bir':'Günde bir')+'</b>')+line('Başlangıç','<b>'+fmtD(t0,{day:'numeric',month:'short',year:'numeric'})+' · '+usd(p.initial)+'</b>')+line('İzlenen varlıklar','<b>'+(POPB.includes(id)?POP:MAJ).join(', ')+'</b>')+line('Piyasa','<b>Spot · kaldıraç yok</b>')+line('İşlem maliyeti','<b>%0,15</b>')+line('Kurallar',link('stratejiler','Rehberi aç')),'','id="bInfo"'))
+  +(p.positions.length?box(pair(h('Açık pozisyonlar'),tag(p.positions.length+' varlık'))+map(p.positions,x=>'<div class="line hold">'+coin(x.coin,true)+div('desk',sm('Miktar')+qty(x.qty||0)+' '+x.coin)+div('desk',sm('Ortalama maliyet')+(x.avg_price?price(x.avg_price)+' $':'–'))+div('desk',sm('Kâr / zarar')+money(x.pnl||0))+div('right','<b>'+usd(x.value)+'</b>'+div(cls(x.pnl_pct||0),pct(x.pnl_pct||0)))+'</div>')):'')
+  +(tr.length?box(pair(h('Son işlemler'),link('islemler','Tümü'))+txRows(tr.slice(0,8))):'')}
+const dist=g=>g>0?'%'+nf(g*100)+' üstünde':'%'+nf(-g*100)+' altında'
+const sigOn=s=>(s.daily.trend&&s.daily.mom)||(s.short.trend&&s.short.mom)
+function market(c){
+ const S=D.signals||[],coins=S.length?S.map(s=>s.coin):Object.keys(D.candles||{});if(!coins.includes(c))c=coins[0]||'BTC'
+ const s=S.find(q=>q.coin===c),pop=POP.includes(c)
+ const cond=(t,d,avg,mom,need,band)=>'<div class="cond"><h3>'+t+'</h3>'+line(sm(avg),'<b>'+dist(d.gap)+'</b>')+line(sm(mom),'<b class="'+cls(d.ret)+'">'+pct(d.ret)+'</b>')+'<p>'+(d.trend&&d.mom?'İki koşul da sağlandı; bot alıma hazır.':need)+'</p></div>'
+ return tabs(coins.map(x=>['piyasa/'+x,x]),'piyasa/'+c,'wrapt')
+  +div('split',box(pair(coin(c,true),tag(c+' / USDT','gray'))+num(s?price(s.price)+' $':'–')+pair(legend(ui.iv==='1d'?[['#049979','30 günlük ort.'],['#7964d5','100 günlük ort.']]:[['#049979','30 günlük ort.']]),'<div class="tabs"><a data-iv="1d" class="'+(ui.iv==='1d'?'on':'')+'" href="#piyasa/'+c+'">Günlük</a><a data-iv="4h" class="'+(ui.iv==='4h'?'on':'')+'" href="#piyasa/'+c+'">4 saatlik</a></div>','mobileStack')
+    +candleChart(c,ui.iv)+(s?div('three X',map([['24 saat',s.chg24],['7 gün',s.chg7],['30 gün',s.daily.ret]],([t,v])=>pair(sm(t),'<b class="'+cls(v)+'">'+pct(v,2)+'</b>'))):''),'','data-fit="mCond"')
+   +box(pair(h('Alım koşulları'),s&&sigOn(s)?tag('Sinyal açık'):tag('Bekliyor','gray'))+(s?cond(pop?'Günlük strateji · popüler orta':'Günlük strateji',s.daily,'100 günlük ortalama','30 günlük değişim','Fiyat ortalamayı aşmalı ve momentum pozitif olmalı.')
+    +cond(pop?'4 saatlik strateji · popüler kısa':'4 saatlik strateji',s.short,'30 günlük ortalama','7 günlük değişim','Fiyat, ortalamayı %3 aşmalı ve momentum pozitif olmalı.'):empty('Sinyal verisi yok.'))+link('rehber','Göstergeleri öğren'),'','id="mCond"'))}
+function signals(){
+ const S=D.signals||[];if(!S.length)return box(empty('Sinyal durumu bir sonraki güncellemede burada görünecek.'))
+ const near=s=>Math.max(Math.min(s.daily.gap,s.daily.ret),Math.min(s.short.gap-TAMPON,s.short.ret)),L=[...S].sort((a,b)=>near(b)-near(a)),top=ui.sigAll?L:L.slice(0,3)
+ const open=L.filter(sigOn).length,pos=L.slice(0,3).filter(s=>s.short.mom).length
+ const blk=(t,d)=>{const k=(d.trend?1:0)+(d.mom?1:0);return '<div class="cond">'+h(t)+line(sm('Ortalamaya göre'),(d.gap<0?'−':'+')+'%'+nf(Math.abs(d.gap)*100))+line(sm('Momentum'),'<b class="'+cls(d.ret)+'">'+pct(d.ret)+'</b>')+bar(k*50)+sm(k+' / 2 koşul sağlandı')+'</div>'}
+ return box(pair(h('Alıma en yakın varlıklar'),'<a class="tag gray" data-sig href="#sinyaller">'+(ui.sigAll?'İlk 3':'Tümü · '+L.length)+'</a>')+'<p>'+(open?open+' varlıkta alım sinyali açık.':pos?'Kısa vadede en yakın üç varlığın '+(pos===3?'üçünün de':pos+' tanesinin')+' momentumu pozitif. Fiyatlar hâlâ alım eşiğinin altında.':'Hiçbir varlıkta alım koşulu oluşmadı. Fiyatlar alım eşiğinin altında.')+'</p>')
+  +div('three',map(top,s=>box(pair('<a href="#piyasa/'+s.coin+'">'+coin(s.coin,true)+'</a>',sigOn(s)?tag('Sinyal açık'):tag('Bekliyor','gray'))+blk('4 saatlik',s.short)+blk('Günlük',s.daily))))}
+function transactions(f){
+ const all=D.trades.filter(t=>BOTS[t.pid]),L=all.filter(t=>!f||(f==='al'?t.side==='AL':t.side!=='AL')),cl=D.closed.filter(c=>BOTS[c.pid]),wins=cl.filter(c=>c.pnl>0).length,net=cl.reduce((a,c)=>a+c.pnl,0),cost=all.reduce((a,t)=>a+(t.cost||0),0)
+ return box(div('four',metric('Toplam işlem',nf(all.length))+metric('Kapanan işlem',nf(cl.length),cl.length?wins+' kârlı':'')+metric('Kapananların sonucu',cl.length?money(net):'–','',cl.length?cls(net):'')+metric('Komisyon ve kayma',usd(cost,2))))
+  +box(pair(h('İşlem geçmişi'),tabs([['islemler','Tümü'],['islemler/al','Alım'],['islemler/sat','Satım']],'islemler'+(f?'/'+f:'')))+(L.length?txRows(L.slice(0,ui.shown))+(L.length>ui.shown?'<a class="more" data-more href="#islemler'+(f?'/'+f:'')+'">'+(L.length-ui.shown)+' işlem daha göster</a>':''):empty('Henüz işlem yok. Bir bot alım ya da satım yaptığında zamanı, tutarı ve nedeniyle burada listelenir.')))}
+function learn(){return div('hero',tag('Sanal portföy')+num('Botlar nasıl karar verir?')+'<p>AgentX stratejileri sanal bakiyeyle karşılaştırır. Gerçek emir göndermez. Sonuçlar yatırım tavsiyesi değildir.</p>')
+ +div('three',map(['Fiyatı izle','Momentumu kontrol et','Kararı kaydet'],(t,i)=>box(pair(tile([2,10,3][i],i),sm('0'+(i+1)))+'<br>'+h(t)+'<p>'+['Ana portföy, kapanış fiyatını son 100 günün ortalamasıyla karşılaştırır.','Son 30 günlük değişim pozitifse ikinci koşul sağlanır.','İki koşul da sağlanırsa bot alır. Biri bozulduğunda nakde döner.'][i]+'</p>')))
+ +div('grid',box(h('Göstergeleri okuma')+line('Ortalama',tag('Eşik altında','gray'))+line('Momentum',tag('Pozitif'))+'<p>Bu örnekte iki koşuldan yalnızca biri sağlandı. Bot yeni pozisyon açmak için ikisini de bekler.</p>')
+  +box(h('Simülasyon ayarları')+line('Fiyat kaynağı','<b>Binance</b>')+line('Panel güncellemesi','<b>4 saatte bir</b>')+line('Tek yönlü maliyet','<b>%0,15</b>')+line('Piyasa','<b>Spot · kaldıraç yok</b>')))}
+function library(){
+ const a=D.ai_spend||{usd:0,calls:0},b=byId('altut_btc'),f=byId('altut_5'),S=strat(),dec=D.decisions||[]
+ return div('split',box(h('Bot kuralları')+map(S,(p,i)=>'<details '+(i==0?'open':'')+'><summary>'+BOTS[p.id][0]+'</summary><p>'+BOTS[p.id][2]+'</p><br>'+link('bot/'+p.id,'Botu incele')+'</details>'))
+  +div('stack',box(row(tile(1)+h('Yapay zekâ harcaması'))+num(usd(a.usd,2))+bar(a.usd/5*100)+sm('5 $ gösterge ölçeği · %'+nf(Math.min(100,a.usd/5*100)))+line('Çağrı sayısı','<b>'+nf(a.calls||0)+'</b>')+line('Çağrı başına','<b>'+(a.per_call?usd(a.per_call,3):'–')+'</b>')+'<p>Ajan yalnızca yeni bir alım önerisi olduğunda haberleri inceler.</p>')
+   +box(h('Al-tut kıyası')+'<p>İlk gün Bitcoin veya eşit ağırlıklı beş varlık alınır. Sonraki günlerde işlem yapılmaz.</p>'+line('Bitcoin','<b class="'+(b?cls(b.ret):'')+'">'+(b?pct(b.ret):'–')+'</b>')+line('5 varlık','<b class="'+(f?cls(f.ret):'')+'">'+(f?pct(f.ret):'–')+'</b>'))
+   +(dec.length?box(h('Son ajan kararları')+map(dec.slice(0,6),d=>line(coin(d.coin)+sm(when(d.t)),tag({onay:'Onay',yarim:'Yarıya indirdi',ret:'Ret'}[d.decision]||esc(d.decision),d.decision==='onay'?'':d.decision==='ret'?'red':'gray'))+(d.why?'<p class="why">'+esc(d.why)+'</p>':''))):'')))}
 
 /* ---------- yönlendirme ---------- */
-const PAGES = ['panel', 'botlar', 'bot', 'piyasa', 'islemler', 'nasil'];
-function route() {
-  if (!D) return;
-  let h = location.hash.slice(1);
-  if (h === 'ana') h = 'bot/kurallar'; if (h === 'agresif') h = 'bot/agresif';
-  const [pg, arg] = h.split('/'), page = PAGES.includes(pg) ? pg : 'panel';
-  PAGES.forEach(x => $('p-' + x).hidden = x !== page);
-  $('links').querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.r === (page === 'bot' ? 'botlar' : page)));
-  if (page === 'panel') { document.title = 'Agentx · sanal portföy paneli'; lineChart(); }
-  else if (page === 'botlar') { document.title = 'Botlar · Agentx'; renderBots(); }
-  else if (page === 'bot') renderBot(byId(arg) ? arg : 'kurallar');
-  else if (page === 'piyasa') { document.title = 'Piyasa · Agentx'; if (arg) ui.coin = arg.toUpperCase(); renderMarketPage(); }
-  else if (page === 'islemler') { document.title = 'İşlemler · Agentx'; renderTradesPage(); }
-  else { document.title = 'Nasıl çalışır · Agentx'; renderHow(); }
-}
-let lastPage = '';
-addEventListener('hashchange', () => { const pg = location.hash.slice(1).split('/')[0]; if (pg !== lastPage) scrollTo(0, 0); lastPage = pg; route(); });
-
-function render() {
-  $('pf').replaceChildren(el('option', {value: 'all'}, 'Tüm botlar'), ...D.portfolios.map(p => el('option', {value: p.id}, p.label)));
-  initHidden(); renderStatus(); renderKpis(); renderActiveBots(); renderRadar(); renderHoldings(); renderAI(); renderRecent();
-}
-// Yazı tipi yüklenince ölçüler değişir; grafik yüksekliği yeniden hesaplanır.
-document.fonts?.ready.then(() => { if (D && !$('p-panel').hidden) lineChart(); });
-$('range').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  rangeDays = +b.dataset.d;
-  $('range').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  lineChart();
-});
-$('bTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.tab = b.dataset.t; const pid = location.hash.split('/')[1]; renderBotTab(byId(pid) || byId('kurallar')); });
-$('ivPick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.iv = b.dataset.iv; renderMarketPage(); });
-$('tTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.ttab = b.dataset.t; renderTradesPage(); });
-$('pf').addEventListener('change', () => { shown.trades = 30; shown.closed = 20; renderTradesPage(); });
-
-const SUN = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-const MOON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-const isDark = () => document.documentElement.dataset.theme !== 'light';
-const paintTheme = () => { $('theme').innerHTML = isDark() ? SUN : MOON; $('theme').setAttribute('aria-label', isDark() ? 'Açık temaya geç' : 'Koyu temaya geç'); $('theme').title = $('theme').getAttribute('aria-label'); };
-$('theme').addEventListener('click', () => {
-  const t = isDark() ? 'light' : 'dark';
-  document.documentElement.dataset.theme = t;
-  try { localStorage.setItem('tema', t); } catch (e) {}
-  paintTheme();
-});
-paintTheme();
-let rz, lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(rz); rz = setTimeout(() => D && route(), 150); });
-const src = new URLSearchParams(location.search).get('veri') || 'data.json';
-fetch((/^[\w.-]+\.json$/.test(src) ? src : 'data.json') + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { D = d; render(); lastPage = location.hash.slice(1).split('/')[0]; route(); })
-  .catch(err => {
-    console.error(err);
-    $('status').textContent = 'Veri yüklenemedi. Sayfayı birkaç dakika sonra yenileyin; panel dört saatte bir güncellenir.';
-    $('fresh').classList.add('stale'); $('fresh').lastElementChild.textContent = 'Bağlantı yok';
-  });
+const NAV=[['','Panel',0],['botlar','Botlar',1],['piyasa','Piyasa',2],['islemler','İşlemler',3],['rehber','Rehber',4]]
+const GROUP={'':'',botlar:'botlar',varliklar:'botlar',bot:'botlar',piyasa:'piyasa',sinyaller:'piyasa',islemler:'islemler',rehber:'rehber',stratejiler:'rehber',nasil:'rehber'}
+let lastPage=null
+function render(){
+ if(!D)return
+ let [pg='',arg]=location.hash.slice(1).split('/');if(pg==='nasil')pg='rehber';if(!(pg in GROUP))pg=''
+ const age=(Date.now()-Date.parse(D.updated))/36e5,upd=fmtDT(Date.parse(D.updated))
+ document.querySelector('header').innerHTML=div('wrap','<a class=brand href="#" aria-label="AgentX ana sayfa">'+logo+'</a><nav aria-label="Ana menü">'+map(NAV,([hh,t,i])=>'<a class="'+(GROUP[pg]===hh?'on':'')+'" href="#'+hh+'"'+(GROUP[pg]===hh?' aria-current="page"':'')+'>'+icon(i)+t+'</a>')+'</nav>'
+  +div('sidefoot',(age>9?tag(dot('#C23D50')+'Veri gecikti','red'):tag(dot('#00a675')+'Sanal portföy'))+sm('Güncelleme · '+upd)))
+ const p=pg==='bot'?byId(arg):null
+ const title={'':'Genel bakış',botlar:'Botlar',varliklar:'Varlık dağılımı',bot:'Bot detayı',piyasa:'Piyasa',sinyaller:'Sinyal takibi',islemler:'İşlemler',rehber:'Nasıl çalışır?',stratejiler:'Strateji rehberi'}[pg]
+ const nT=D.trades.filter(t=>BOTS[t.pid]),nB=new Set(nT.map(t=>t.pid)).size
+ const action={'':row(icon(12,16)+sm(fmtD(Date.parse(D.updated),{day:'numeric',month:'short',year:'numeric'})+' · '+fmtD(Date.parse(D.updated),{hour:'2-digit',minute:'2-digit'}))),botlar:botnav('botlar'),varliklar:botnav('varliklar'),bot:link('botlar','Botlar'),piyasa:marketnav('piyasa'),sinyaller:marketnav('sinyaller'),islemler:sm(nf(nT.length)+' işlem · '+nB+' bot'),rehber:guidenav('rehber'),stratejiler:guidenav('stratejiler')}[pg]
+ chartN=0
+ const content={'':panel,botlar:botsPage,varliklar:assets,bot:()=>botDetail(arg),piyasa:()=>market(arg),sinyaller:signals,islemler:()=>transactions(arg==='al'||arg==='sat'?arg:''),rehber:learn,stratejiler:library}[pg]()
+ document.title=(pg===''?'':(p&&BOTS[arg]?BOTS[arg][0]:title)+' · ')+'AgentX · Sanal portföy'
+ document.querySelector('main').innerHTML=pair('<h1>'+title+'</h1>',action,'title '+(['botlar','varliklar','piyasa','sinyaller','rehber','stratejiler'].includes(pg)?'mobileStack':''))+div('stack',content)
+  +'<footer>Sanal portföy · Son güncelleme '+upd+' · Fiyatlar Binance\'ten alınır. Gerçek emir gönderilmez; sonuçlar yatırım tavsiyesi değildir.</footer>'
+ bindCharts();fitCharts();bindCharts()
+ if(pg!==lastPage)scrollTo(0,0);lastPage=pg}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a');if(!a)return
+ if(a.dataset.iv){e.preventDefault();ui.iv=a.dataset.iv;render()}
+ else if('sig' in a.dataset){e.preventDefault();ui.sigAll=!ui.sigAll;render()}
+ else if('more' in a.dataset){e.preventDefault();ui.shown+=60;render()}})
+onhashchange=render
+let rz,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(render,150)})
+document.fonts?.ready.then(()=>D&&render())
+const SRC=new URLSearchParams(location.search).get('veri')
+async function load(){
+ try{const r=await fetch((SRC&&/^[\w.-]+\.json$/.test(SRC)?SRC:'data.json')+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();render()}
+ catch(e){if(!D)document.querySelector('main').innerHTML=pair('<h1>Genel bakış</h1>','','title')+box(empty('Veri yüklenemedi. Sayfayı birkaç dakika sonra yenile.'))}}
+load();setInterval(load,10*60*1000)
 </script>
 </body>
 </html>
