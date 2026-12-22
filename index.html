@@ -58,6 +58,13 @@ header .wrap>.sidefoot{display:flex;align-items:center;gap:10px}
 .bodygrid{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:start}.bodygrid .learnbox{margin:0;position:sticky;top:20px}.bodyone .paras{columns:2;column-gap:40px}.bodyone .para{break-inside:avoid}.para{max-width:none;font-size:15.5px;color:#22382F}.learnbox{max-width:none}.learnbox small{color:var(--acc);font-weight:700}.learnbox p{font-size:17px;line-height:1.45;font-weight:700}
 @media(max-width:1040px){.rhero{padding:22px}.rhero .rtitle{font-size:32px;margin-top:28px}.rhero p{font-size:16px}.bodygrid{grid-template-columns:100%;gap:18px}.bodygrid .learnbox{position:static}.bodyone .paras{columns:1}}
 @media(max-width:700px){.tgrid{grid-template-columns:100%}.rcard.tc b{font-size:26px!important}}
+.vband{display:block;background:#0B2924;color:#D5EAE2;border-radius:20px;padding:26px 30px 28px}.vband .tk{color:#75F5BF}.vband b{display:block;color:#75F5BF;font-size:36px;line-height:1.08;letter-spacing:-.03em;margin:30px 0 12px;max-width:22ch}.vband p{font-size:16px;line-height:1.5;max-width:70ch;color:#D5EAE2}
+.vband ol{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:v}.vband li{counter-increment:v;border-top:1px solid #2c5a4e;padding-top:12px;font-size:14.5px;font-weight:700;color:white;line-height:1.35}.vband li::before{content:counter(v);display:block;color:#75F5BF;font-size:12px;margin-bottom:4px}
+.vband .more{display:inline-block;margin-top:20px;color:#75F5BF;font-weight:700;font-size:14px}.vband:hover .more{text-decoration:underline;text-underline-offset:4px}
+.thesis{padding:22px 0;border-bottom:1px solid #e7ece9}.thesis:last-child{border-bottom:0;padding-bottom:4px}.thesis h3{font-size:19px;line-height:1.25;display:flex;gap:12px;align-items:flex-start}.thesis h3 span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0B2924;color:white;font-size:13px;flex-shrink:0}
+.thesis .para{margin:10px 0 14px;max-width:80ch}.tcols{gap:22px;margin-bottom:10px}.tcols>div{background:#F3F6F5;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.tcols p{font-size:14px}.tcols .link{font-size:13px}.tcols .link svg{display:none}
+.scen{gap:18px;margin-top:14px}.scen .view small{font-weight:700;color:#067657}.scen .view p+small{display:block;margin-top:12px;font-weight:400;color:#61756F}
+@media(max-width:1040px){.vband{padding:20px}.vband b{font-size:27px;margin-top:22px}.vband ol{grid-template-columns:100%}}
 .burger{display:none}
 @media(max-width:1280px){.rgrid{columns:2}.rgrid.teaser{columns:3}}
 @media(max-width:1040px){
@@ -312,13 +319,30 @@ function tcard(it,flat){const [k,bg,ink]=tone(it),n=it.title.length,fs=flat?22:n
  return '<a class="rcard tc" href="#radar/'+encodeURIComponent(it.id)+'" style="background:'+bg+';color:'+ink+';padding-bottom:'+(24+pad)+'px"><span class="tk">'+esc(KIND[it.kind]||'')+'<i>'+fmtD(ts(it.date))+'</i></span><b style="font-size:'+fs+'px;color:'+(k==='koyu'?'#75F5BF':ink)+'">'+esc(it.title)+'</b><p style="color:'+(k==='koyu'?'#D5EAE2':ink)+'">'+esc(it.sub||it.summary||'')+'</p></a>'}
 const ritems=()=>(R?.items||[]).filter(x=>x&&x.id&&x.title)
 const rcard=it=>tcard(it)
+// Vizyon: radarın haberlerden çıkardığı büyük resim. Varsayımdır, karar değildir.
+const VST={yeni:['Yeni','gray'],guclendi:['Güçlendi',''],zayifladi:['Zayıfladı','red'],degismedi:['Değişmedi','gray']}
+const VRES={dogrulandi:['Doğrulandı',''],yanlislandi:['Yanlışlandı','red'],belirsiz:['Belirsiz','gray']}
+const vtag=st=>{const v=VST[st]||VST.degismedi;return tag(v[0],v[1])}
+function visionBlock(){const V=R?.vision;if(!V||!V.summary)return ''
+ return '<a class="vband" href="#radar/vizyon"><span class="tk">Vizyon<i>'+(V.updated?fmtD(ts(V.updated.slice(0,10)),{day:'numeric',month:'long'})+' güncellendi':'')+'</i></span><b>'+esc(V.title||'Büyük resim')+'</b><p>'+esc(V.summary)+'</p>'
+  +((V.theses||[]).length?'<ol>'+map(V.theses.slice(0,3),x=>'<li>'+esc(x.title)+'</li>')+'</ol>':'')+'<span class="more">Vizyonun tamamı →</span></a>'}
+function visionPage(){const V=R.vision,A=ritems(),T=(V.theses||[]).slice(0,6),C=(V.closed||[]).slice(0,12),ok=C.filter(c=>c.result==='dogrulandi').length,no=C.filter(c=>c.result==='yanlislandi').length
+ return '<div class="rdetail" style="--acc:#067657">'+div('rback',link('radar','Tüm radar içerikleri'))
+  +'<div class="rhero" style="background:#0B2924;color:#75F5BF"><span class="tk">Vizyon<i>'+(V.updated?fmtD(ts(V.updated.slice(0,10)),{day:'numeric',month:'long',year:'numeric'}):'')+'</i></span><h2 class="rtitle" style="color:#75F5BF">'+esc(V.title||'Büyük resim')+'</h2><p style="color:#D5EAE2">'+esc(V.summary)+'</p></div>'
+  +(T.length?box(h('Güncel tezler')+'<p class="note" style="margin-top:4px">Her tez bir varsayımdır: dayandığı kanıt, karşı kanıt ve onu neyin değiştireceği birlikte yazılır.</p>'+map(T,(x,i)=>'<div class="thesis"><div class="pair"><h3><span>'+(i+1)+'</span>'+esc(x.title)+'</h3>'+vtag(x.status)+'</div><p class="para">'+esc(x.text||'')+'</p><div class="three tcols">'
+     +div('',sm('Dayandığı kanıt')+'<p>'+esc(x.for||'')+'</p>'+map((x.evidence||[]).map(id=>A.find(a=>a.id===id)).filter(Boolean).slice(0,3),a=>'<a class="link" href="#radar/'+encodeURIComponent(a.id)+'">'+esc(a.title)+'</a>'))
+     +div('',sm('Karşı kanıt')+'<p>'+esc(x.against||'')+'</p>')+div('',sm('Ne olursa değişir')+'<p>'+esc(x.change||'')+'</p>')+'</div>'+(x.since?sm(fmtD(ts(x.since))+' tarihinden beri izleniyor'):'')+'</div>')):'')
+  +((V.scenarios||[]).length?box(h('Senaryolar')+'<p class="note" style="margin-top:4px">Tahmin değil, olasılıkları düşünme alıştırması. Her senaryonun yanında onu haber verecek işaretler var.</p>'+div('three scen',map(V.scenarios.slice(0,3),x=>div('view',sm(esc(x.name))+'<p>'+esc(x.text)+'</p>'+sm('İşaretleri')+'<p>'+esc(x.signs||'')+'</p>')))):'')
+  +box(pair(h('Karne'),tag(C.length?ok+' doğrulandı · '+no+' yanlışlandı':'Henüz kapanan tez yok','gray'))+(C.length?map(C,c=>line('<b>'+esc(c.title)+'</b>'+sm(fmtD(ts(c.since))+' – '+fmtD(ts(c.closed))),tag((VRES[c.result]||VRES.belirsiz)[0],(VRES[c.result]||VRES.belirsiz)[1]))+(c.text?'<p class="why">'+esc(c.text)+'</p>':'')):'<p class="note">Bir tez açıkça doğrulandığında ya da yanlışlandığında buraya yazılır. Vizyonun işe yarayıp yaramadığını bu liste gösterir.</p>'))
+  +((V.log||[]).length?box(h('Vizyon nasıl değişti?')+map(V.log.slice(0,15),l=>line(sm(fmtD(ts(l.date)))+'<span>'+esc(l.text)+'</span>',''))):'')
+  +'<p class="note">Vizyon, yapay zekânın haberlerden çıkardığı yorumdur; hata içerebilir. Botların kararını etkilemez ve yatırım tavsiyesi değildir.</p></div>'}
 function radarTeaser(){const A=ritems().slice(0,3);if(!A.length)return '';return box(pair(h('Sektör radarı'),link('radar','Tümünü gör'))+'<div class="tgrid">'+map(A,it=>tcard(it,1))+'</div>')}
 function radar(id){
  if(!R)return box(h('Sektör radarı')+empty('İlk sayı hazırlanıyor. Radar her gün güncellenir.'))
- const A=ritems();if(id){const it=A.find(x=>x.id===decodeURIComponent(id));if(it)return radarDetail(it,A)}
+ const A=ritems();if(id==='vizyon'&&R.vision?.summary)return visionPage();if(id){const it=A.find(x=>x.id===decodeURIComponent(id));if(it)return radarDetail(it,A)}
  const f=ui.rf||'',L=f?A.filter(x=>x.kind===f):A
  return div('pair rhead','<p class="lead">Kripto gündemini ve sektörleri öğrenmek için günlük derleme. Botların kararını etkilemez.</p>'+div('tabs',map([['','Tümü'],['gundem','Gündem'],['sektor','Sektörler'],['kavram','Kavramlar']],([k,t])=>'<a href="#radar" data-rf="'+k+'" class="'+(f===k?'on':'')+'">'+t+'</a>')))
-  +(L.length?'<div class="rgrid">'+map(L.slice(0,60),rcard)+'</div>':box(empty('Bu türde henüz içerik yok.')))
+  +(f?'':visionBlock())+(L.length?'<div class="rgrid">'+map(L.slice(0,60),rcard)+'</div>':box(empty('Bu türde henüz içerik yok.')))
   +((R.watch||[]).length?box(pair(h('İzleme listesi'),tag(R.watch.length+' proje','gray'))+div('wgrid',map(R.watch.slice(0,8),w=>div('',line('<b>'+esc(w.symbol)+'</b>'+sm(esc(w.name)+' · '+esc(w.sector||'')),w.in_bots?tag('Botlarda'):tag('Yalnızca izleniyor','gray'))+(w.note?'<p class="why">'+esc(w.note)+'</p>':''))))
     +'<p class="note">Bir projenin botlara girmesi için en az bir yıllık fiyat geçmişi, yeterli işlem hacmi ve geçmiş test gerekir. Bu liste karar değildir.</p>'):'')
   +'<p class="note">Bu sayfa öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Yatırım tavsiyesi değildir.</p>'}

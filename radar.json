@@ -250,5 +250,76 @@
    "in_bots": true,
    "note": "Popüler coin botları zaten izliyor."
   }
- ]
+ ],
+ "vision": {
+  "updated": "2026-12-22T01:55:00Z",
+  "title": "Fiyatı haberler değil, alıcı eksikliği belirliyor",
+  "summary": "Piyasa aşırı korku döneminde. Kötü haberler, alıcının az olduğu bir piyasaya düştüğü için sert etki yapıyor. Aynı anda zincir üstündeki gerçek kullanım büyümeye devam ediyor; fiyat ile kullanım ayrışmış durumda.",
+  "theses": [
+   {
+    "id": "alici-eksikligi",
+    "title": "Düşüşü haberin kendisi değil, alıcı eksikliği büyütüyor",
+    "status": "yeni",
+    "since": "2026-12-22",
+    "text": "Kuantum çağrısı Bitcoin'e özel değildi ve ortada bir saldırı yoktu; buna rağmen fiyat bir günde yüzde 10'dan fazla düştü. Fonlardan aylardır para çıkarken ve kaldıraç yüksekken gelen her kötü haber, normalde yaratacağından daha büyük hareket yaratıyor.",
+    "for": "Kasım'da fonlardan 6,2 milyar dolar net çıkış oldu; 3 Aralık'ta bir saatte yaklaşık 1 milyar dolarlık pozisyon zorla kapandı.",
+    "against": "Fonlar önceki yıllarda topladıkları paranın büyük kısmını hâlâ tutuyor; toplu bir kaçış yok.",
+    "change": "Fon akışları birkaç hafta üst üste net girişe dönerse bu tez zayıflar.",
+    "evidence": [
+     "2026-12-22-etf-cikislari",
+     "2026-12-22-kuantum-panigi"
+    ]
+   },
+   {
+    "id": "kuantum-uzun-vade",
+    "title": "Kuantum riski gündemde kalacak, ama acil değil",
+    "status": "yeni",
+    "since": "2026-12-22",
+    "text": "Bugün Bitcoin'in şifrelemesini kırabilecek bir makine yok. Ancak konu artık geliştiricilerin ve büyük yatırımcıların gündeminde; önümüzdeki dönemde asıl haber, tehdidin kendisinden çok geçiş planları olacak.",
+    "for": "Sektörün büyük isimleri panik yerine hazırlık çağrısı yapıyor; uzmanlar 2027 için acil durum görmüyor.",
+    "against": "Bitcoin arzının yaklaşık yüzde 30'unda açık anahtar zincirde görünür durumda; geçiş yıllar sürebilir.",
+    "change": "Kuantum donanımında beklenmedik bir sıçrama ya da geçiş planının ertelenmesi bu tezi değiştirir.",
+    "evidence": [
+     "2026-12-22-kuantum-panigi"
+    ]
+   },
+   {
+    "id": "kullanim-fiyat-ayrismasi",
+    "title": "Kullanım büyürken coin fiyatları büyümüyor",
+    "status": "yeni",
+    "since": "2026-12-22",
+    "text": "Tokenlaştırılmış gerçek varlıklar düşen piyasada bile büyüdü. Ama bu büyümenin kazancı çoğunlukla varlığı çıkaran kurumlarda kalıyor; sektörün büyümesi ile sektör coinlerinin fiyatı aynı şey değil.",
+    "for": "Tokenlaştırılmış varlıklar 2026'da kaynağa göre yüzde 42 ile 66 arasında büyüdü; Bitcoin aynı dönemde geriledi.",
+    "against": "Tek bir sektöre dayanıyor; başka alanlarda kullanım da geriliyor olabilir.",
+    "change": "Sektör gelirlerinin token sahiplerine yansıdığını gösteren veri gelirse bu tez zayıflar.",
+    "evidence": [
+     "2026-12-22-rwa"
+    ]
+   }
+  ],
+  "scenarios": [
+   {
+    "name": "Korku sürer",
+    "text": "Fon çıkışları devam eder, her kötü haber yeni bir satış dalgası yaratır.",
+    "signs": "Haftalık fon akışı negatif kalır; korku endeksi 25'in altında seyreder."
+   },
+   {
+    "name": "Yatay toparlanma",
+    "text": "Satış baskısı azalır ama güçlü alıcı gelmez; fiyat dar bir aralıkta kalır.",
+    "signs": "Fon akışları sıfıra yaklaşır; zorla kapanan pozisyon hacmi düşer."
+   },
+   {
+    "name": "Güven döner",
+    "text": "Kurumsal para geri gelir, kuantum geçişi için somut bir plan açıklanır.",
+    "signs": "Birkaç hafta üst üste net fon girişi; korku endeksi 50'ye yaklaşır."
+   }
+  ],
+  "closed": [],
+  "log": [
+   {
+    "date": "2026-12-22",
+    "text": "Vizyon ilk kez yazıldı: üç tez, üç senaryo."
+   }
+  ]
+ }
 }
