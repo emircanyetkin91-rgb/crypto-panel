@@ -68,6 +68,7 @@ header .wrap>.sidefoot{display:flex;align-items:center;gap:10px}
 .strip4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:14px 0 8px}.strip4 .number{font-size:26px}.call{border-top:1px solid #e7ece9;padding:16px 0 14px}.call .dir{font-size:15px}.call>small{display:block;margin-top:6px}.call .why{margin:6px 0 0;max-width:90ch}.vband p{font-weight:400}.vband.wait .bar{background:#1F5246;margin:18px 0 0;max-width:520px}.link.back svg{display:none}.box>.pair{flex-wrap:wrap;row-gap:8px}
 .vband .vstat{float:right;margin-top:20px;font-size:13px;color:#D5EAE2}
 @media(max-width:700px){.strip4{grid-template-columns:1fr 1fr}.vband .vstat{float:none;display:block;margin-top:8px}}
+.rules{margin:10px 0 18px;padding-left:20px;display:grid;gap:6px;font-size:14.5px;max-width:92ch}.srcg{gap:22px;align-items:start}.srcg>div{display:flex;flex-direction:column;align-items:flex-start;gap:0}.src{padding:11px 0;border-bottom:1px solid #e7ece9;width:100%}.src:last-child{border-bottom:0}.src b{display:block;font-size:14px}.src .why{margin:4px 0 0}
 .burger{display:none}
 @media(max-width:1280px){.rgrid{columns:2}.rgrid.teaser{columns:3}}
 @media(max-width:1040px){
@@ -360,6 +361,14 @@ function visionPage(){const V=R.vision,A=ritems(),T=(V.theses||[]).slice(0,6),C=
   +box(pair(h('Tez karnesi'),tag(C.length?ok+' doğrulandı · '+no+' yanlışlandı':'Henüz kapanan tez yok','gray'))+(C.length?map(C,c=>line('<b>'+esc(c.title)+'</b>'+sm(fmtD(ts(c.since))+' – '+fmtD(ts(c.closed))),tag((VRES[c.result]||VRES.belirsiz)[0],(VRES[c.result]||VRES.belirsiz)[1]))+(c.text?'<p class="why">'+esc(c.text)+'</p>':'')):'<p class="note">Bir tez açıkça doğrulandığında ya da yanlışlandığında buraya yazılır. Vizyonun işe yarayıp yaramadığını bu liste gösterir.</p>'))
   +((V.log||[]).length?box(h('Vizyon nasıl değişti?')+map(V.log.slice(0,15),l=>line(sm(fmtD(ts(l.date)))+'<span>'+esc(l.text)+'</span>',''))):'')
   +'<p class="note">Vizyon, yapay zekânın haberlerden çıkardığı yorumdur; hata içerebilir. Botların kararını etkilemez ve yatırım tavsiyesi değildir.</p></div>'}
+// Kaynak karnesi: sistemin hangi kaynağa ne kadar güvendiği ve neden.
+const TIER={birincil:['Birincil veri',''],haber:['Güvenilir haber','gray'],dikkat:['Dikkatli kullan','red']}
+function sourceBox(){const B=R?.sourcebook;if(!B)return ''
+ const L=(B.list||[]).slice(0,40),g=k=>L.filter(x=>x.tier===k)
+ return box(pair(h('Kaynaklar nasıl seçiliyor?'),tag(L.length+' kaynak','gray'))
+  +((B.rules||[]).length?'<ol class="rules">'+map(B.rules.slice(0,6),x=>'<li>'+esc(x)+'</li>')+'</ol>':'')
+  +div('three srcg',map(['birincil','haber','dikkat'],k=>div('',tag(TIER[k][0],TIER[k][1])+map(g(k),x=>'<div class="src"><b>'+esc(x.name)+'</b>'+sm(esc(x.use||''))+(x.note?'<p class="why">'+esc(x.note)+'</p>':'')+'</div>')+(g(k).length?'':sm('Henüz yok')))))
+  +'<p class="note">Sistem her hafta kaynaklarını yeniden değerlendirir: rakamı başka kaynakla çelişen ya da yanıltıcı çıkan kaynak bir alt sınıfa iner.</p>','srcbook')}
 function radarTeaser(){const A=ritems().slice(0,3);if(!A.length)return '';return box(pair(h('Sektör radarı'),link('radar','Tümünü gör'))+'<div class="tgrid">'+map(A,it=>tcard(it,1))+'</div>')}
 function radar(id){
  if(!R)return box(h('Sektör radarı')+empty('İlk sayı hazırlanıyor. Radar her gün güncellenir.'))
@@ -369,7 +378,7 @@ function radar(id){
   +(f?'':visionBlock())+(L.length?'<div class="rgrid">'+map(L.slice(0,60),rcard)+'</div>':box(empty('Bu türde henüz içerik yok.')))
   +((R.watch||[]).length?box(pair(h('İzleme listesi'),tag(R.watch.length+' proje','gray'))+div('wgrid',map(R.watch.slice(0,8),w=>div('',line('<b>'+esc(w.symbol)+'</b>'+sm(esc(w.name)+' · '+esc(w.sector||'')),w.in_bots?tag('Botlarda'):tag('Yalnızca izleniyor','gray'))+(w.note?'<p class="why">'+esc(w.note)+'</p>':''))))
     +'<p class="note">Bir projenin botlara girmesi için en az bir yıllık fiyat geçmişi, yeterli işlem hacmi ve geçmiş test gerekir. Bu liste karar değildir.</p>'):'')
-  +'<p class="note">Bu sayfa öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Yatırım tavsiyesi değildir.</p>'}
+  +(f?'':sourceBox())+'<p class="note">Bu sayfa öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Yatırım tavsiyesi değildir.</p>'}
 // Fiyat grafiği: günlük kapanışlar, zaman çizelgesindeki olaylar numarayla işaretlenir.
 function evChart(coinId,days,marks){const K=(D.candles?.[coinId]?.['1d']||[]).slice(-(days||60));if(K.length<5)return ''
  const id='ch'+(++chartN);CH[id]={ev:{marks:marks||[]},series:[{name:coinId,color:'#0A9A75',pts:K.map(k=>[k[0]*1000,k[4]])}],opt:{fmt:v=>price(v)+' $',day:1}};return '<div class="chartbox" id="'+id+'">'+lineSvg(id)+'</div>'}
@@ -402,7 +411,7 @@ function radarDetail(it,A){const i=A.indexOf(it),prev=A[i+1],next=A[i-1],T=(it.t
   +((it.views||[]).length?box(h('Kim ne diyor?')+div('grid views',map(it.views.slice(0,4),v=>div('view',sm(esc(v.who))+'<p>'+esc(v.text)+'</p>')))):'')
   +((it.metrics||[]).length?box(h('Hangi göstergelere bakılır?')+map(it.metrics.slice(0,5),m=>line('<b>'+esc(m.name)+'</b>','')+'<p class="why">'+esc(m.text)+'</p>')):'')
   +((it.coins||[]).length?box(h('Bu alandaki örnek projeler')+map(it.coins.slice(0,6),c=>line('<b>'+esc(c.symbol)+'</b>'+sm(esc(c.name)),spark(c.symbol))+(c.note?'<p class="why">'+esc(c.note)+'</p>':''))+'<p class="note">Örnekler konuyu anlatmak içindir, öneri değildir.</p>'):'')
-  +(srcs(it.sources)?box(srcs(it.sources),'srcbox'):'')
+  +(srcs(it.sources)?box(srcs(it.sources)+(it.check?'<p class="note">Doğrulama: '+esc(it.check)+'</p>':''),'srcbox'):'')
   +(prev||next?div('grid rnav',(next?'<a class="rcard mini" href="#radar/'+encodeURIComponent(next.id)+'">'+sm('Daha yeni')+'<b>'+esc(next.title)+'</b></a>':'<span></span>')+(prev?'<a class="rcard mini right" href="#radar/'+encodeURIComponent(prev.id)+'">'+sm('Daha eski')+'<b>'+esc(prev.title)+'</b></a>':'')):'')
   +'<p class="note">Bu içerik öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Yatırım tavsiyesi değildir.</p></div>'}
 function transactions(f){

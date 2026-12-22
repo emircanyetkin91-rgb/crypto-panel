@@ -261,5 +261,116 @@
   "lessons": [],
   "closed": [],
   "log": []
+ },
+ "sourcebook": {
+  "updated": "2026-12-22",
+  "rules": [
+   "Rakam için önce verinin asıl kaynağına gidilir: fon akışları, zincir üstü veri, resmî açıklama.",
+   "Bir rakam ancak birbirinden bağımsız iki kaynakta görülürse kesin diye yazılır; tek kaynaksa kaynağın adıyla birlikte verilir.",
+   "Sponsorlu içerik, basın bülteni, fiyat tahmini yazıları ve bir coini öven yazılar kaynak olarak kullanılmaz.",
+   "Haberin yayın tarihi kontrol edilir; eski haber yeni gibi sunulmaz.",
+   "Kaynaklar çelişirse ikisi de yazılır, biri seçilip diğeri gizlenmez."
+  ],
+  "list": [
+   {
+    "name": "Farside Investors",
+    "domain": "farside.co.uk",
+    "tier": "birincil",
+    "use": "Günlük Bitcoin ve Ethereum fon akışları"
+   },
+   {
+    "name": "DefiLlama",
+    "domain": "defillama.com",
+    "tier": "birincil",
+    "use": "Kilitli değer, stablecoin arzı, protokol gelirleri"
+   },
+   {
+    "name": "CoinGecko",
+    "domain": "coingecko.com",
+    "tier": "birincil",
+    "use": "Fiyat, piyasa değeri, sektör kategorileri"
+   },
+   {
+    "name": "Alternative.me",
+    "domain": "alternative.me",
+    "tier": "birincil",
+    "use": "Korku ve açgözlülük endeksi"
+   },
+   {
+    "name": "CoinGlass",
+    "domain": "coinglass.com",
+    "tier": "birincil",
+    "use": "Zorla kapanan pozisyonlar, fonlama oranları"
+   },
+   {
+    "name": "RWA.xyz",
+    "domain": "rwa.xyz",
+    "tier": "birincil",
+    "use": "Tokenlaştırılmış varlık verisi"
+   },
+   {
+    "name": "Resmî kurum siteleri",
+    "domain": "sec.gov",
+    "tier": "birincil",
+    "use": "Düzenleme kararları ve duyurular"
+   },
+   {
+    "name": "Reuters",
+    "domain": "reuters.com",
+    "tier": "haber",
+    "use": "Düzenleme, makro ve kurumsal haberler"
+   },
+   {
+    "name": "CoinDesk",
+    "domain": "coindesk.com",
+    "tier": "haber",
+    "use": "Günlük kripto gündemi"
+   },
+   {
+    "name": "The Block",
+    "domain": "theblock.co",
+    "tier": "haber",
+    "use": "Veri destekli sektör haberleri"
+   },
+   {
+    "name": "Blockworks",
+    "domain": "blockworks.co",
+    "tier": "haber",
+    "use": "Kurumsal ve piyasa yapısı haberleri"
+   },
+   {
+    "name": "DL News",
+    "domain": "dlnews.com",
+    "tier": "haber",
+    "use": "Araştırmacı kripto haberciliği"
+   },
+   {
+    "name": "Decrypt",
+    "domain": "decrypt.co",
+    "tier": "haber",
+    "use": "Açıklayıcı haberler"
+   },
+   {
+    "name": "Cointelegraph",
+    "domain": "cointelegraph.com",
+    "tier": "dikkat",
+    "use": "Gündem takibi",
+    "note": "Sponsorlu ve fiyat tahmini içerikleri çok; yalnızca haber bölümü, rakamlar ikinci kaynakla doğrulanır."
+   },
+   {
+    "name": "Crypto Briefing, crypto.news, BeInCrypto, Cryptopolitan",
+    "domain": "",
+    "tier": "dikkat",
+    "use": "İkincil derleme",
+    "note": "İlk sayıda kullanıldı. Başka kaynağın verisini aktarırlar; asıl kaynağa ulaşılabiliyorsa o tercih edilir."
+   },
+   {
+    "name": "Şirket blogları ve borsa içerikleri",
+    "domain": "",
+    "tier": "dikkat",
+    "use": "Yalnızca şirketin kendi ürünü hakkında",
+    "note": "Pazarlama amacı taşır; piyasa yorumu için kullanılmaz."
+   }
+  ]
  }
 }
