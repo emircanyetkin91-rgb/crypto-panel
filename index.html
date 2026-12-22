@@ -374,7 +374,9 @@ const tone=it=>{const k=TONE[it.cover?.tone]?it.cover.tone:Object.keys(TONE)[Mat
 // Kart: görsel yerine renkli zemin üzerinde büyük başlık.
 function tcard(it,flat){const [k,bg,ink]=tone(it),n=it.title.length,fs=flat?22:n<26?38:n<42?31:26,pad=flat?0:[0,26,54][Math.floor(rng(it.id+'p')()*3)]
  return '<a class="rcard tc" href="#radar/'+encodeURIComponent(it.id)+'" style="background:'+bg+';color:'+ink+';padding-bottom:'+(24+pad)+'px"><span class="tk">'+esc(KIND[it.kind]||'')+'<i>'+fmtD(ts(it.date))+'</i></span><b style="font-size:'+fs+'px;color:'+(k==='koyu'?'#75F5BF':ink)+'">'+esc(it.title)+'</b><p style="color:'+(k==='koyu'?'#D5EAE2':ink)+'">'+esc(it.sub||it.summary||'')+'</p></a>'}
+let AR=null
 const ritems=()=>(R?.items||[]).filter(x=>x&&x.id&&x.title)
+const aitems=()=>{const have=new Set(ritems().map(x=>x.id));return (AR?.items||[]).filter(x=>x&&x.id&&x.title&&!have.has(x.id))}
 const rcard=it=>tcard(it)
 // Vizyon: radarın haberlerden çıkardığı büyük resim. Varsayımdır, karar değildir.
 const VST={yeni:['Yeni','gray'],guclendi:['Güçlendi',''],zayifladi:['Zayıfladı','red'],degismedi:['Değişmedi','gray']}
@@ -387,7 +389,7 @@ function scoreCall(c){const K=D.candles?.[c.coin]?.['1d']||[],d0=ts(c.date)/1000
  if(i<0||i>=K.length-1)return {st:'bekliyor'}
  const j=i+(c.days||14);if(j<=K.length-2){const r=(K[j][4]/K[i][4]-1)*s;return {st:'kapandi',ret:r,win:r>0}}
  return {st:'acik',ret:(K[K.length-1][4]/K[i][4]-1)*s,left:j-(K.length-1)}}
-function callStats(){const C=(R?.vision?.calls||[]).filter(c=>c&&c.coin&&DIR[c.dir]).map(c=>({c,r:scoreCall(c)})),done=C.filter(x=>x.r.st==='kapandi'),win=done.filter(x=>x.r.win).length
+function callStats(){const C=(R?.vision?.calls||[]).concat(AR?.calls||[]).filter(c=>c&&c.coin&&DIR[c.dir]).map(c=>({c,r:scoreCall(c)})),done=C.filter(x=>x.r.st==='kapandi'),win=done.filter(x=>x.r.win).length
  return {C,done,win,open:C.length-done.length,avg:done.length?done.reduce((a,x)=>a+x.r.ret,0)/done.length:0}}
 function callsBox(){const S=callStats(),n=S.done.length,ready=n>=NEED
  const res=x=>x.r.st==='kapandi'?tag((x.r.win?'Tuttu ':'Tutmadı ')+pct(x.r.ret),x.r.win?'':'red'):x.r.st==='acik'?tag('Açık '+pct(x.r.ret)+' · '+x.r.left+' gün kaldı','gray'):tag('Başlangıç fiyatı bekleniyor','gray')
@@ -424,9 +426,9 @@ function sourceBox(){const B=R?.sourcebook;if(!B)return ''
 function radarTeaser(){const A=ritems().slice(0,3);if(!A.length)return '';return box(pair(h('Sektör radarı'),link('radar','Tümünü gör'))+'<div class="tgrid">'+map(A,it=>tcard(it,1))+'</div>')}
 function radar(id){
  if(!R)return box(h('Sektör radarı')+empty('İlk sayı hazırlanıyor. Radar her gün güncellenir.'))
- const A=ritems();if(id==='vizyon'&&R.vision?.summary)return visionPage();if(id){const it=A.find(x=>x.id===decodeURIComponent(id));if(it)return radarDetail(it,A)}
- const f=ui.rf||'',L=f?A.filter(x=>x.kind===f):A
- return div('pair rhead','<p class="lead">Kripto gündemini ve sektörleri öğrenmek için günlük derleme. Botların kararını etkilemez.</p>'+div('tabs',map([['','Tümü'],['gundem','Gündem'],['sektor','Sektörler'],['kavram','Kavramlar']],([k,t])=>'<a href="#radar" data-rf="'+k+'" class="'+(f===k?'on':'')+'">'+t+'</a>')))
+ const A=ritems();if(id==='vizyon'&&R.vision?.summary)return visionPage();if(id){const all=A.concat(aitems()),it=all.find(x=>x.id===decodeURIComponent(id));if(it)return radarDetail(it,all)}
+ const ARC=aitems(),f=(ui.rf==='arsiv'&&!ARC.length)?'':(ui.rf||''),L=f==='arsiv'?ARC:f?A.filter(x=>x.kind===f):A
+ return div('pair rhead','<p class="lead">Kripto gündemini ve sektörleri öğrenmek için günlük derleme. Botların kararını etkilemez.</p>'+div('tabs',map([['','Tümü'],['gundem','Gündem'],['sektor','Sektörler'],['kavram','Kavramlar']].concat(ARC.length?[['arsiv','Arşiv ('+ARC.length+')']]:[]),([k,t])=>'<a href="#radar" data-rf="'+k+'" class="'+(f===k?'on':'')+'">'+t+'</a>')))
   +(f?'':visionBlock())+(L.length?'<div class="rgrid">'+map(L.slice(0,150),rcard)+'</div>':box(empty('Bu türde henüz içerik yok.')))
   +((R.watch||[]).length?box(pair(h('İzleme listesi'),tag(R.watch.length+' proje','gray'))+div('wgrid',map(R.watch.slice(0,8),w=>{const I=cinfo(w.symbol),hasPage=!!D.candles?.[w.symbol];return div('witem',pair(row(cdot(w.symbol)+'<b>'+(hasPage?'<a href="#piyasa/'+esc(w.symbol)+'">'+esc(w.symbol)+'</a>':esc(w.symbol))+sm(esc(w.name)+' · '+esc(w.sector||''))+'</b>'),w.in_bots?tag('Botlarda'):tag('Yalnızca izleniyor','gray'))+'<div class="wstats">'+(I&&I.price?'<span><small>Fiyat</small><b>'+price(I.price)+' $</b></span><span><small>Piyasa değeri</small><b>'+big(I.cap)+' $</b></span>'+(hasPage?'':'<span><small>30 gün</small><b class="'+cls(I.ch30||0)+'">'+(I.ch30!=null?pct(I.ch30):'–')+'</b></span>'):'')+spark(w.symbol)+'</div>'+(w.note?'<p class="why">'+esc(w.note)+'</p>':''))}))
     +'<p class="note">Bir projenin botlara girmesi için en az bir yıllık fiyat geçmişi, yeterli işlem hacmi ve geçmiş test gerekir. Bu liste karar değildir.</p>'):'')
@@ -519,6 +521,7 @@ let rz,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw
 document.fonts?.ready.then(()=>D&&render())
 const SRC=new URLSearchParams(location.search).get('veri')
 async function load(){
+ fetch('radar_arsiv.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){AR=j;if(D&&location.hash.slice(1).split('/')[0]==='radar')render()}}).catch(()=>{})
  fetch('coins.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.coins&&typeof j.coins==='object'){CI=j;if(D)render()}}).catch(()=>{})
  fetch('radar.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){R=j;if(D&&(location.hash.slice(1).split('/')[0]==='radar'||location.hash.length<2))render()}}).catch(()=>{})
  try{const r=await fetch((SRC&&/^[\w.-]+\.json$/.test(SRC)?SRC:'data.json')+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();render()}
