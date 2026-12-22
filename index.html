@@ -38,6 +38,7 @@ header .wrap>.sidefoot{display:flex;align-items:center;gap:10px}
 a.tag{cursor:pointer}
 summary>.pair{display:inline-flex;width:calc(100% - 22px);vertical-align:middle}
 .tr.tx>span:last-child small{margin-top:1px}
+.tr.tx small b,.why b{font-weight:700}
 @media(min-width:1041px){
  body{padding-left:248px}
  header{position:fixed;left:0;top:0;bottom:0;width:248px;height:auto;border-bottom:0;border-right:1px solid #dfe6e3;align-items:stretch}
@@ -225,8 +226,9 @@ function txRows(L,compact){
  const m=mobile()||compact
  return div(m?'':'table',(m?'':div('tr tx th',map(['Varlık','İşlem','Zaman','Tutar','Birim fiyat','Karar nedeni'],t=>'<span>'+t+'</span>')))+map(L,t=>{
   const sell=t.side!=='AL',action=tag(sell?'↗ Satım':'↙ Alım',sell?'red':''),why=esc(t.why||'–')
-  return m?'<details><summary>'+pair(row(coin(t.coin)+action),div('right',usd(t.amount,t.amount<100?2:0)+sm(when(t.t))))+'</summary><p>'+why+' · '+price(t.price)+' $</p>'+sm(bname(t.pid))+'</details>'
-   :div('tr tx',coin(t.coin)+'<span>'+action+'</span><span>'+when(t.t)+'</span><b>'+usd(t.amount,t.amount<100?2:0)+'</b><span>'+price(t.price)+' $</span><span>'+why+sm(bname(t.pid))+'</span>')}))}
+  const c=sell&&D.closed.find(c=>c.pid===t.pid&&c.coin===t.coin&&c.closed===t.t),res=c?'<b class="'+cls(c.pnl)+'">'+(c.pnl<0?'Zarar ':'Kâr ')+money(c.pnl)+' ('+pct(c.pnl_pct)+')</b>':''
+  return m?'<details><summary>'+pair(row(coin(t.coin)+action),div('right',usd(t.amount,t.amount<100?2:0)+sm(when(t.t))))+'</summary><p>'+why+' · '+price(t.price)+' $</p>'+(res?'<p class="why">'+res+'</p>':'')+sm(bname(t.pid))+'</details>'
+   :div('tr tx',coin(t.coin)+'<span>'+action+'</span><span>'+when(t.t)+'</span><b>'+usd(t.amount,t.amount<100?2:0)+'</b><span>'+price(t.price)+' $</span><span>'+why+sm(bname(t.pid)+(res?' · '+res:''))+'</span>')}))}
 function botDetail(id){
  const p=byId(id);if(!p||!BOTS[id])return box(empty('Bu bot bulunamadı.')+link('botlar','Botlara dön'))
  const b=byId('altut_btc'),t0=startOf(p),own=pts(p),btc=b?since(pts(b),t0):[],tr=D.trades.filter(t=>t.pid===id),st=p.stats||{},four=H4.includes(id)
