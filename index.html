@@ -189,13 +189,13 @@ function lineSvg(id){
 function bindCharts(){
  for(const id in CH){const host=document.getElementById(id);if(!host){delete CH[id];continue}
   const svg=host.querySelector('svg'),tip=host.querySelector('.tip'),c=CH[id];if(!svg||!tip||!c.geo||host.dataset.bound)continue;host.dataset.bound=1
-  const move=ev=>{const g=CH[id].geo,cross=host.querySelector('.cross'),r=host.querySelector('svg').getBoundingClientRect(),px=((ev.touches?ev.touches[0].clientX:ev.clientX)-r.left)/r.width*g.w
+  const move=ev=>{const g=CH[id].geo,cross=host.querySelector('.cross'),tip=host.querySelector('.tip'),r=host.querySelector('svg').getBoundingClientRect(),px=((ev.touches?ev.touches[0].clientX:ev.clientX)-r.left)/r.width*g.w
    const t=Math.min(g.t1,Math.max(g.t0,g.t0+(px-3)/(g.L-8)*Math.max(g.t1-g.t0,36e5)))
    cross.setAttribute('transform','translate('+g.x(t).toFixed(1)+' 0)');cross.setAttribute('visibility','visible')
    const rows=c.series.map(s=>({s,p:s.pts.filter(p=>p[0]<=t).pop()})).filter(o=>o.p).sort((a,b)=>b.p[1]-a.p[1])
    const O=c.opt||{};tip.innerHTML='<small>'+(O.day?fmtD(rows[0]?rows[0].p[0]:t):fmtDT(t))+'</small>'+map(rows,o=>'<div>'+dot(o.s.color)+'<span>'+esc(o.s.name)+'</span><b>'+(O.fmt?O.fmt(o.p[1]):pct(o.p[1]/100,2))+'</b></div>')
    tip.style.display='block';const left=g.x(t)/g.w*r.width;tip.style.left=(left+14+tip.offsetWidth>host.clientWidth?Math.max(left-tip.offsetWidth-14,0):left+14)+'px'}
-  const leave=()=>{tip.style.display='none';host.querySelector('.cross')?.setAttribute('visibility','hidden')}
+  const leave=()=>{const tp=host.querySelector('.tip');if(tp)tp.style.display='none';host.querySelector('.cross')?.setAttribute('visibility','hidden')}
   host.addEventListener('mousemove',move);host.addEventListener('touchstart',move,{passive:true});host.addEventListener('touchmove',move,{passive:true});host.addEventListener('mouseleave',leave);host.addEventListener('touchend',leave)}}
 // Yan yana iki kutuda grafik, komşu kutunun boyuna uzar; iki kutu aynı hizada biter.
 function fitCharts(){
