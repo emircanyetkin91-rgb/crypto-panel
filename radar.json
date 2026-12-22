@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T01:50:00Z",
+ "updated": "2026-12-22T05:56:34Z",
  "items": [
   {
    "id": "2026-12-22-kuantum-panigi",
@@ -11,11 +11,12 @@
     "motif": "halka",
     "tone": "koyu"
    },
-   "summary": "Aralık başında Bitcoin'in şifrelemesine yönelik kuantum bilgisayar korkusu sert bir satış dalgası yarattı. Ortada bir saldırı yoktu; düşüşü yaratan korkunun kendisiydi.",
+   "summary": "Aralık başında kuantum bilgisayar korkusu Bitcoin'de sert bir satış dalgası yarattı. Ortada bir saldırı yoktu; üç hafta sonra fiyat hâlâ düşüş öncesinin belirgin altında ve piyasa duyarlılığı 'aşırı korku' bölgesinde.",
    "body": [
     "Bitcoin'de paranın sahibi olduğunu kanıtlayan şey bir şifreleme anahtarıdır. Yeterince güçlü bir kuantum bilgisayar, kuramsal olarak açık anahtardan gizli anahtarı hesaplayabilir. Bugün bunu yapabilecek bir makine yok.",
-    "2 Aralık'ta ABD kurumları, bütün kuruluşların kuantuma dayanıklı şifreleme yöntemlerine daha hızlı geçmesini istedi. Çağrı Bitcoin'e özel değildi, ama piyasa bunu Bitcoin için bir tehdit olarak okudu.",
-    "Düşüşün bu kadar sert olmasının ikinci nedeni zamanlamaydı: Bitcoin fonlarından günlerdir para çıkıyordu ve piyasada kaldıraçlı işlem çoktu. Alıcı azken gelen kötü haber, zincirleme zorunlu satışlara yol açtı."
+    "The Nation'ın aktardığına göre 2 Aralık'ta aralarında büyük yapay zekâ ve teknoloji şirketlerinin bulunduğu sekiz ABD şirketi kuantuma dayanıklı şifrelemeye geçişin hızlanmasını istedi; ABD Ulusal Güvenlik Ajansı (NSA) da ulusal güvenlik sistemlerini işletenlere aynı çağrıyı yaptı. Çağrı Bitcoin'e özel değildi, ama piyasa bunu Bitcoin için bir tehdit olarak okudu.",
+    "3 Aralık'ta Bitcoin gün içinde yaklaşık 50.860 dolara kadar indi; düşüş sonraki iki gün sürdü ve 5 Aralık'ta 41 bin dolar civarı görüldü. Zorla kapanan kaldıraçlı pozisyonlar için kaynaklar farklı rakam veriyor: The Nation, CoinGlass verisine dayanarak 24 saatte 1,86 milyar dolar diyor; IBTimes başlığında 2 milyar dolardan fazla diyor ve 247 binden çok yatırımcının pozisyonunun kapandığını yazıyor.",
+    "Düşüşün bu kadar sert olmasının ikinci nedeni zamanlamaydı: Bitcoin fonlarından haftalardır para çıkıyordu ve piyasada kaldıraçlı işlem çoktu. Alıcı azken gelen kötü haber zincirleme zorunlu satışlara yol açtı. 21 Aralık'ta fiyat 45 bin dolar civarında kapandı; Benzinga'ya göre o gün de yaklaşık 250 milyon dolarlık pozisyon zorla kapandı."
    ],
    "why": "Piyasa, gerçekleşmemiş bir riski de fiyatlar. Bir haberin etkisi, haberin kendisi kadar piyasanın o andaki durumuna (alıcı var mı, kaldıraç yüksek mi) bağlıdır.",
    "price": {
@@ -25,92 +26,139 @@
    "timeline": [
     {
      "date": "2026-12-02",
-     "title": "ABD kurumlarından çağrı",
-     "text": "Kuantuma dayanıklı şifrelemeye geçişin hızlandırılması istendi. Bitcoin 59 bin dolar civarındaydı."
+     "title": "Geçişi hızlandırın çağrısı",
+     "text": "Sekiz ABD teknoloji şirketi ve NSA, kuantuma dayanıklı şifrelemeye geçişin hızlanmasını istedi. Bitcoin günü 58.900 dolar civarında kapattı."
     },
     {
      "date": "2026-12-03",
      "title": "Sert satış",
-     "text": "Bitcoin tek günde yüzde 10'dan fazla düşüp 50 bin dolar civarına indi. Bir saat içinde yaklaşık 1 milyar dolarlık kaldıraçlı pozisyon zorla kapatıldı."
+     "text": "Bitcoin gün içinde yaklaşık 50.860 dolara indi, günü 52.850 dolar civarında kapattı. 24 saatte 1,86 milyar dolarlık pozisyon zorla kapandı (CoinGlass, The Nation aktarımı)."
     },
     {
-     "date": "2026-12-13",
-     "title": "Kısmi toparlanma",
-     "text": "Fiyat dipten bir miktar toparlandı, ama Bitcoin yıl başına göre hâlâ yüzde 45'ten fazla aşağıda."
+     "date": "2026-12-05",
+     "title": "Dip",
+     "text": "Düşüş üçüncü güne taşındı; fiyat gün içinde 41 bin dolar civarını gördü."
+    },
+    {
+     "date": "2026-12-09",
+     "title": "Kısa toparlanma",
+     "text": "Fiyat 50 bin doların biraz üzerinde kapandı, ertesi gün yeniden 47 bin dolar civarına döndü."
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Hâlâ baskı altında",
+     "text": "Bitcoin 45 bin dolar civarında kapandı; duyarlılık 'aşırı korku' bölgesinde."
     }
    ],
    "views": [
     {
      "who": "Sakin olun diyenler",
-     "text": "Bitwise ve Strategy yöneticilerine göre bu bir panik. Kripto sektörü yeni şifrelemeye geleneksel finanstan daha hızlı geçebilir; aceleyle yapılan değişiklik ise yeni açıklar doğurabilir."
+     "text": "IBTimes'ın aktardığı ortak NSA, CISA ve ONCD açıklamasına göre son gelişmeler yakın ve yaygın bir tehdit oluşturmuyor. Bu görüşe göre çağrı bir hazırlık çağrısıdır, bir alarm değil."
     },
     {
      "who": "Ciddiye alın diyenler",
-     "text": "Glassnode'un Mayıs 2026 araştırmasına göre Bitcoin arzının yaklaşık yüzde 30'unda açık anahtar zincirde görünür durumda. Bu adresler, kuantum riski gerçekleşirse ilk hedef olur; hazırlık yıllar sürebilir."
+     "text": "Çağrının kendisi geçişin yavaş kaldığını söylüyor. Bitcoin gibi merkezi olmayan bir ağda şifreleme değişikliği geniş uzlaşı gerektirir ve yıllar sürebilir; bu yüzden hazırlığa erken başlanması gerektiği savunuluyor."
     }
    ],
    "sources": [
     {
-     "title": "Bleap: Kuantum korkusu nedir?",
-     "url": "https://www.bleap.finance/blog/bitcoin-quantum-fud-explained"
+     "title": "The Nation: Kuantum korkusu 200 milyar dolar sildi (4 Aralık)",
+     "url": "https://www.nationthailand.com/business/digital-assets/40074250"
     },
     {
-     "title": "BeInCrypto: Uzmanlar 2027 için ne diyor?",
-     "url": "https://beincrypto.com/bitcoin-2027-outlook-quantum-scare-experts/"
+     "title": "IBTimes UK: Bitcoin iki yılın dibinde (4 Aralık)",
+     "url": "https://www.ibtimes.co.uk/bitcoin-two-year-low-ai-encryption-fears-sell-off-1836661"
     },
     {
-     "title": "Cryptopolitan: Bitwise ve Strategy sakinlik çağrısı",
-     "url": "https://cryptopolitan.com/bitwise-strategy-bitcoin-quantum-sell-off"
-    },
-    {
-     "title": "Beinsure: 3 Aralık düşüşü",
-     "url": "https://beinsure.com/news/why-is-bitcoin-crashing-today-could-quantum-computers-hack-btc/"
+     "title": "Benzinga: Aşırı korku ortamında düşüş (21 Aralık)",
+     "url": "https://www.benzinga.com/crypto/cryptocurrency/26/12/64364064/bitcoin-ethereum-xrp-dogecoin-crypto-market-11"
     }
-   ]
+   ],
+   "check": "3 Aralık dip fiyatı The Nation haberi ve panelin kendi günlük fiyat verisiyle karşılaştırıldı (uyumlu); likidasyon rakamında The Nation (1,86 milyar dolar) ile IBTimes (2 milyar dolardan fazla) ayrışıyor, ikisi de yazıldı. Korku endeksi Alternative.me sayfasından açılamadı, Benzinga aktarımıdır."
   },
   {
    "id": "2026-12-22-etf-cikislari",
    "date": "2026-12-22",
    "kind": "gundem",
-   "title": "Bitcoin fonlarından para çıkışı",
-   "sub": "Kurumsal para neden önemli",
+   "title": "Bitcoin fonlarında çıkış Aralık'ta da sürdü",
+   "sub": "Bir haftalık giriş, eğilimi çevirmeye yetmedi",
    "cover": {
     "motif": "sutun",
     "tone": "turuncu",
     "dir": "asagi"
    },
-   "summary": "ABD'deki spot Bitcoin fonlarından 2026'da net 7,55 milyar dolar çıktı. Çıkışın çok büyük kısmı tek bir ayda, Kasım'da gerçekleşti.",
+   "summary": "ABD'deki spot Bitcoin fonlarından Aralık'ın ilk 18 gününde net yaklaşık 1,7 milyar dolar çıktı. Ayın ikinci haftasındaki giriş, altı haftalık çıkış serisini bozdu ama ertesi hafta yön yeniden aşağı döndü.",
    "body": [
     "Spot Bitcoin ETF'i, borsada hisse gibi alınıp satılan ve arkasında gerçek Bitcoin tutan bir fondur. Kurumlar ve bireysel yatırımcılar Bitcoin'i doğrudan almak yerine bu fonların payını alır.",
     "Fona para girdiğinde fon Bitcoin satın alır; para çıktığında Bitcoin satar. Bu yüzden fon akışları, büyük yatırımcıların ne yaptığını gösteren en açık verilerden biridir.",
-    "2026'da yön tersine döndü. Yine de fonlar, önceki yıllarda topladıkları paranın büyük kısmını hâlâ elinde tutuyor; yani çıkış var ama toplu bir kaçış yok."
+    "Farside verisini aktaran kaynaklara göre Aralık'ın ilk haftasında (1-4 Aralık) net yaklaşık 1,38 milyar dolar çıktı; en büyük çıkış kuantum paniğinin yaşandığı 3 Aralık'taydı (715,6 milyon dolar). 7-11 Aralık haftasında 571,3 milyon dolar net giriş oldu; bu, Ekim sonundan beri ilk pozitif haftaydı. 14-18 Aralık haftasında yeniden yaklaşık 902 milyon dolar çıktı. Ay içinde çıkışın çok büyük kısmı tek bir fondan, BlackRock'ın IBIT fonundan geldi.",
+    "Büyük resim için iki not: HedgeCo'nun aktardığı Farside verisine göre fonlar Ocak 2024'teki açılıştan bu yana hâlâ net yaklaşık 49,2 milyar dolar girişte; yani çıkış var ama toplu bir kaçış yok. 2026 toplamı için kaynaklar ayrışıyor: Crypto Briefing Aralık başında 7,55 milyar dolar net çıkış yazmıştı, btc-pulse ise 18 Aralık itibarıyla yaklaşık 7,46 milyar dolar veriyor."
    ],
-   "why": "Fon çıkışı sürerken piyasada doğal alıcı azalır ve kötü haberler fiyatı daha sert düşürür. Tek günlük rakama değil, haftalık ve aylık eğilime bakılır.",
+   "why": "Fon çıkışı sürerken piyasada doğal alıcı azalır ve kötü haberler fiyatı daha sert düşürür. Tek günlük rakama değil, haftalık ve aylık eğilime bakılır; tek bir iyi hafta eğilimin döndüğünü göstermez.",
    "chart": {
-    "title": "2026 net çıkışın dağılımı",
-    "unit": "milyar $",
+    "title": "Aralık 2026: haftalık net akış",
+    "unit": "milyon $",
     "bars": [
      {
-      "label": "Kasım ayı",
-      "value": 6.2
+      "label": "1-4 Aralık",
+      "value": -1375.5
      },
      {
-      "label": "Yılın geri kalanı",
-      "value": 1.35
+      "label": "7-11 Aralık",
+      "value": 571.3
+     },
+     {
+      "label": "14-18 Aralık",
+      "value": -902.4
      }
     ],
-    "note": "Aralık başı itibarıyla toplam 7,55 milyar dolar net çıkış. Kaynak: Crypto Briefing."
+    "note": "Farside Investors verisi; btc-pulse (18 Aralık'a kadar) ve HedgeCo aktarımı. İlk ve son hafta günlük rakamların toplamıdır. Ay toplamı: -1.706,6 milyon dolar."
    },
    "sources": [
     {
-     "title": "Crypto Briefing: 2026'da 7,55 milyar dolar net çıkış",
-     "url": "https://cryptobriefing.com/spot-bitcoin-etfs-net-outflows-2026/"
+     "title": "btc-pulse: Aralık 2026 günlük fon akışları (Farside verisi)",
+     "url": "https://btc-pulse.com/bitcoin/bitcoin-etf-flows-december-2026/"
     },
     {
-     "title": "Crypto Briefing: Fonlar girişlerin çoğunu koruyor",
-     "url": "https://cryptobriefing.com/spot-bitcoin-etfs-inflows-despite-price-drop/"
+     "title": "HedgeCo: Altı haftalık çıkış serisi bozuldu (15 Aralık)",
+     "url": "https://hedgeco.net/news/12/2026/spot-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-then-bleed-289-million-on-monday.html"
+    },
+    {
+     "title": "HedgeCo: Beş günde 1,06 milyar dolar çıkış (17 Aralık)",
+     "url": "https://hedgeco.net/news/12/2026/u-s-spot-bitcoin-etfs-extend-their-outflow-streak-to-five-sessions-shedding-1-06-billion-and-erasing-the-prior-run-of-inflows.html"
+    },
+    {
+     "title": "Crypto Briefing: 2026'da 7,55 milyar dolar net çıkış",
+     "url": "https://cryptobriefing.com/spot-bitcoin-etfs-net-outflows-2026/"
     }
-   ]
+   ],
+   "timeline": [
+    {
+     "date": "2026-12-03",
+     "title": "Ayın en büyük çıkışı",
+     "text": "Tek günde 715,6 milyon dolar net çıkış; Bitcoin'in sert düştüğü gün."
+    },
+    {
+     "date": "2026-12-11",
+     "title": "İlk pozitif hafta",
+     "text": "7-11 Aralık haftası 571,3 milyon dolar net girişle kapandı; altı haftalık çıkış serisi bozuldu."
+    },
+    {
+     "date": "2026-12-16",
+     "title": "Beş gün üst üste çıkış",
+     "text": "10-16 Aralık arasındaki beş işlem gününde toplam yaklaşık 1,06 milyar dolar çıktı."
+    },
+    {
+     "date": "2026-12-18",
+     "title": "Küçük bir giriş",
+     "text": "Seri 12,6 milyon dolarlık girişle durdu."
+    }
+   ],
+   "price": {
+    "coin": "BTC",
+    "days": 30
+   },
+   "check": "Günlük rakamlar Farside sayfasından doğrudan açılamadı; Farside'ı kaynak gösteren btc-pulse ve HedgeCo karşılaştırıldı. 10, 11, 15 ve 16 Aralık rakamları ile haftalık 571,3 milyon dolar iki kaynakta aynı; 14 Aralık için HedgeCo yaklaşık 289, btc-pulse düzeltilmiş 293,2 milyon dolar çıkış veriyor."
   },
   {
    "id": "2026-12-22-rwa",
@@ -125,7 +173,7 @@
    "summary": "Geleneksel varlıkların token olarak blokzincirde temsil edilmesi. Piyasa düşerken büyüyen ender alanlardan biri.",
    "cols": {
     "what": "Tahvil, fon, altın ya da hisse gibi varlıklar blokzincir üzerinde token olarak temsil edilir. Tokenı tutan kişi varlığın payını tutmuş olur; alım satım günün her saati ve daha az aracıyla yapılabilir.",
-    "now": "Birdeye'ın yıl sonu raporuna göre stablecoin hariç tokenlaştırılmış varlıklar 2026'da yüzde 42 artarak 50,4 milyar dolara ulaştı; tokenlaştırılmış hisse arzı yaklaşık yedi katına çıktı. RedStone farklı bir ölçümle büyümeyi yüzde 66 olarak veriyor.",
+    "now": "RWA.xyz'e göre serbestçe el değiştirebilen tokenlaştırılmış varlıkların değeri (stablecoin hariç) 41,59 milyar dolar; son 30 günde yüzde 2,94 arttı, sahip sayısı yaklaşık 6,15 milyon (22 Aralık'ta bakıldı). Token Terminal farklı bir ölçümle 14 Aralık için 52,4 milyar dolar veriyor. Fark yöntemden geliyor: hangi varlıkların sayıldığı kaynağa göre değişir.",
     "risk": "Sektörün büyümesi, sektör coinlerinin yükseleceği anlamına gelmez. Kazancın bir kısmı varlığı çıkaran büyük finans kurumlarında kalıyor. Düzenleme değişiklikleri ve varlığı saklayan kuruma güven ayrı risklerdir."
    },
    "flow": [
@@ -147,19 +195,23 @@
     }
    ],
    "chart": {
-    "title": "2026'da değişim",
-    "unit": "%",
+    "title": "Tokenlaştırılmış varlıklar: türlere göre",
+    "unit": "milyar $",
     "bars": [
      {
-      "label": "Tokenlaştırılmış varlıklar",
-      "value": 66
+      "label": "Fonlar",
+      "value": 38.6
      },
      {
-      "label": "Bitcoin",
-      "value": -32
+      "label": "Emtia",
+      "value": 8.3
+     },
+     {
+      "label": "Hisseler",
+      "value": 5.6
      }
     ],
-    "note": "RedStone raporundaki karşılaştırma. Ölçüm dönemi ve yöntemi kaynağa göre değişir; Birdeye aynı büyümeyi yüzde 42 olarak veriyor."
+    "note": "Token Terminal verisi, 14 Aralık 2026; Crypto Briefing aktarımı. Stablecoin hariç. RWA.xyz daha dar bir tanımla toplamı 41,59 milyar dolar veriyor."
    },
    "metrics": [
     {
@@ -172,7 +224,7 @@
     },
     {
      "name": "Teminat olarak kullanım",
-     "text": "RedStone'a göre bu varlıkların yalnızca yüzde 6,3'ü kripto finans uygulamalarında teminat. Oran düşükse varlık zincirde duruyor ama kullanılmıyor demektir."
+     "text": "Bu varlıkların ne kadarının kripto finans uygulamalarında teminat gösterildiği. RedStone'a göre bu pay 2026'da geriledi; oran düşükse varlık zincirde duruyor ama kullanılmıyor demektir."
     }
    ],
    "coins": [
@@ -191,18 +243,19 @@
    ],
    "sources": [
     {
-     "title": "crypto.news: Tokenlaştırılmış varlıklar %42 büyüdü",
-     "url": "https://crypto.news/tokenized-assets-growth-crypto-market-downturn-birdeye/"
+     "title": "RWA.xyz: Güncel tokenlaştırılmış varlık verisi",
+     "url": "https://app.rwa.xyz/"
+    },
+    {
+     "title": "Crypto Briefing: Token Terminal'e göre 52,4 milyar dolar (14 Aralık)",
+     "url": "https://cryptobriefing.com/tokenized-real-world-assets-52-billion-market-cap/"
     },
     {
      "title": "Crypto Briefing: RedStone raporu",
-     "url": "https://cryptobriefing.com/tokenized-rwas-grow-66-percent-2026-redstone"
-    },
-    {
-     "title": "FXStreet: Tokenlaştırmadan kim kazanıyor?",
-     "url": "https://www.fxstreet.com/cryptocurrencies/news/rwa-tokenization-who-is-making-money-and-which-crypto-projects-stand-to-gain-202612151217"
+     "url": "https://cryptobriefing.com/?p=431626"
     }
-   ]
+   ],
+   "check": "Toplam değer RWA.xyz sayfasından alındı ve Token Terminal rakamıyla (Crypto Briefing aktarımı) karşılaştırıldı; iki kaynak farklı yöntem kullandığı için ikisi de yazıldı. Tür dağılımı tek kaynak: Token Terminal."
   },
   {
    "id": "2026-12-22-etf-net-akisi",
@@ -217,7 +270,8 @@
    "summary": "Bir fona bir günde giren para ile çıkan paranın farkı. Kurumsal ilginin yönünü gösterir.",
    "body": [
     "Net akış pozitifse fona giren para çıkandan fazladır; negatifse tersidir. Spot Bitcoin fonlarında bu fark doğrudan Bitcoin alımına ya da satımına dönüşür.",
-    "Tek günlük rakam yanıltıcı olabilir: büyük bir yatırımcının tek işlemi günü tek başına belirleyebilir. Bu yüzden haftalık ve aylık toplamlara bakmak daha sağlıklıdır."
+    "Tek günlük rakam yanıltıcı olabilir: büyük bir yatırımcının tek işlemi günü tek başına belirleyebilir. Bu yüzden haftalık ve aylık toplamlara bakmak daha sağlıklıdır.",
+    "Bu ayın verisi iyi bir örnek: 18 Aralık'ta fonlara net 12,6 milyon dolar girdi, yani gün pozitifti. Ama aynı hafta toplamda yaklaşık 902 milyon dolar, ayın ilk 18 gününde ise yaklaşık 1,7 milyar dolar net çıkış vardı. Tek güne bakan 'para geri dönüyor' der; haftaya ve aya bakan eğilimin hâlâ aşağı olduğunu görür."
    ],
    "flow": [
     {
@@ -234,7 +288,12 @@
     }
    ],
    "why": "Net akış bir sonuç göstergesidir: neyin olduğunu söyler, neyin olacağını söylemez.",
-   "sources": []
+   "sources": [
+    {
+     "title": "btc-pulse: Aralık 2026 günlük fon akışları (Farside verisi)",
+     "url": "https://btc-pulse.com/bitcoin/bitcoin-etf-flows-december-2026/"
+    }
+   ]
   }
  ],
  "watch": [
@@ -243,7 +302,7 @@
    "name": "Ondo Finance",
    "sector": "RWA",
    "in_bots": false,
-   "note": "Fiyat geçmişi ve işlem hacmi henüz kontrol edilmedi.",
+   "note": "RWA sektörü örneği; fiyat geçmişi ve işlem hacmi henüz ayrıca incelenmedi.",
    "cg": "ondo-finance"
   },
   {
@@ -353,6 +412,13 @@
     "domain": "decrypt.co",
     "tier": "haber",
     "use": "Açıklayıcı haberler"
+   },
+   {
+    "name": "Token Terminal",
+    "domain": "tokenterminal.com",
+    "tier": "haber",
+    "use": "Protokol gelirleri ve tokenlaştırılmış varlık dağılımı",
+    "note": "Doğrudan açılmadı; rakamı Crypto Briefing aktarımıyla kullanıldı."
    },
    {
     "name": "Cointelegraph",
