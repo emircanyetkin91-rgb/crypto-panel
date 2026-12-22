@@ -198,6 +198,11 @@ a.rad:hover{background:var(--pill)}
 /* bot sayfası */
 .strip{display:flex;flex-wrap:wrap;gap:8px 34px;padding:14px 18px;border-bottom:1px solid var(--line2)}
 .strip .lbl{font-size:11.5px}
+.strip.eq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:0}
+.strip.eq>div{padding:14px 18px;border-right:1px solid var(--line2);min-width:0}
+.strip.eq>div:last-child{border-right:0}
+.strip.eq b{display:block;font-size:17px;font-weight:800;margin:3px 0 1px;white-space:nowrap}
+.strip.eq small{display:block;font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .strip b{display:flex;align-items:center;gap:6px;font-size:13px}
 .tabs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line2)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;grid-auto-rows:1fr}
@@ -280,6 +285,8 @@ footer p{margin:0;max-width:90ch}
   .wrap{padding:18px 14px 48px}
   .g3,.g11{grid-template-columns:minmax(0,1fr)}
   .ch{padding:12px 14px}.cb{padding:14px}
+  .strip.eq{grid-template-columns:repeat(2,minmax(0,1fr))}.strip.eq>div{padding:11px 14px;border-bottom:1px solid var(--line2)}.strip.eq>div:nth-child(even){border-right:0}
+  #botPick{width:100%}
   .kpis{grid-template-columns:minmax(0,1fr);gap:10px}.kpi{padding:12px 14px}.kpi b{font-size:24px}
   .botr,.mkr{padding:11px 14px}
   .rad{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:13px 14px}
@@ -373,14 +380,14 @@ footer p{margin:0;max-width:90ch}
   <section id="p-bot" hidden>
     <div class="ph">
       <div><h1><a class="back" href="#botlar" aria-label="Botlara dön"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span id="bName"></span></h1><p id="bDesc"></p></div>
+      <select id="botPick" aria-label="Bot seç"></select>
     </div>
-    <div class="grid g21">
+    <div class="grid">
       <div class="card">
-        <div class="strip" id="bStrip"></div>
+        <div class="strip eq" id="bStrip"></div>
         <div class="tabs"><div class="pills" id="bTabs" role="group" aria-label="Görünüm"><button data-t="perf" aria-pressed="true">Performans</button><button data-t="coin" aria-pressed="false">Mum grafiği</button><button data-t="pos" aria-pressed="false">Pozisyonlar</button><button data-t="hist" aria-pressed="false">İşlem geçmişi</button></div><div id="bTabTools" class="pills"></div></div>
         <div id="bBody"></div>
       </div>
-      <div class="card"><div class="stats" id="bStats"></div></div>
     </div>
     <div class="grid">
       <div class="card">
@@ -946,15 +953,11 @@ function renderBots() {
       el('div', {class: 'row sub'}, el('span', {}, 'Başlangıç ' + usd(p.initial)), el('span', {}, 'Maks. düşüş ' + pct(Math.min(p.maxdd, 0)))),
       el('span', {class: 'go'}, 'Botu aç'));
   }));
-  const scale = Math.max(0.02, ...D.portfolios.map(p => Math.abs(p.ret)));
-  $('compare').replaceChildren(table([{t: 'Bot'}, {t: 'Bakiye', num: 1}, {t: 'Getiri'}, {t: 'Getiri', cls: 'mob'}, {t: 'Coinde', num: 1}, {t: 'İşlem', num: 1}],
+  $('compare').replaceChildren(table([{t: 'Bot'}, {t: 'Bakiye', num: 1}, {t: 'Getiri', num: 1}, {t: 'En büyük düşüş', num: 1}, {t: 'Coinde', num: 1}, {t: 'İşlem', num: 1}],
     D.portfolios.map(p => {
-      const w = Math.abs(p.ret) / scale * 46, neg = p.ret < -0.00005, side = neg ? 'right' : 'left', share = Math.max(0, Math.min(100, invested(p) / p.value * 100));
-      const bar = el('div', {style: 'position:relative;height:22px;min-width:200px', role: 'img', 'aria-label': `${p.label} getirisi ${pct(p.ret)}`},
-        el('span', {style: 'position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--axis)'}),
-        el('i', {style: `position:absolute;top:5px;height:12px;border-radius:4px;min-width:3px;${side}:50%;width:${w}%;background:${color(p.id)}`}),
-        el('span', {class: 'n ' + cls(p.ret), style: `position:absolute;top:1px;font-size:12.5px;font-weight:700;white-space:nowrap;${side}:calc(50% + ${w}% + 8px)`}, pct(p.ret)));
-      return [{v: el('a', {href: '#bot/' + p.id, style: 'text-decoration:none'}, who(p.id, p.label)), cls: 'title strong'}, usd(p.value), {v: bar, cls: 'wide desk'}, {v: pct(p.ret), cls: cls(p.ret) || 'muted'}, share < .5 ? 'nakitte' : '%' + nf(share), String(p.stats?.trades ?? 0)];
+      const share = Math.max(0, Math.min(100, invested(p) / p.value * 100));
+      return [{v: el('a', {href: '#bot/' + p.id, style: 'text-decoration:none'}, who(p.id, p.label)), cls: 'title strong'}, usd(p.value), {v: pct(p.ret), cls: cls(p.ret) || 'muted'},
+        {v: pct(Math.min(p.maxdd, 0)), cls: 'muted'}, share < .5 ? 'nakitte' : '%' + nf(share), String(p.stats?.trades ?? 0)];
     })));
 }
 
@@ -966,23 +969,18 @@ function renderBot(pid) {
   $('bDesc').textContent = meta.desc || '';
   $('botSwitch').replaceChildren(...D.portfolios.map(q => el('a', {class: q.id === pid ? 'on' : '', href: '#bot/' + q.id}, dot(q.id), q.label)));
   const start = startOf(p);
+  const pick = $('botPick');
+  pick.replaceChildren(...D.portfolios.map(q => el('option', {value: q.id}, q.label))); pick.value = pid;
+  pick.onchange = () => { location.hash = 'bot/' + pick.value; };
+  const st2 = p.stats || {}, diff = p.ret - btcSince(start);
+  const cell = (k, v, c, sub) => el('div', {}, el('div', {class: 'lbl'}, k), el('b', {class: 'n ' + (c || '')}, v), sub ? el('small', {}, sub) : '');
   $('bStrip').replaceChildren(
-    el('div', {}, el('div', {class: 'lbl'}, 'Durum'), el('b', {}, chip(busy(p), `${p.positions.length} coinde`, 'nakitte'))),
-    el('div', {}, el('div', {class: 'lbl'}, 'Başlangıç'), el('b', {}, fmtT(start, false))),
-    el('div', {}, el('div', {class: 'lbl'}, 'Bakiye'), el('b', {class: 'n'}, usd(p.value), el('span', {class: cls(p.ret)}, pct(p.ret)))));
-  const s30 = retAgo(p, 30), days = Math.max(1, (Date.now() - start) / 864e5), freq = (st.trades || 0) / days * 30;
-  const cost = D.trades.filter(t => t.pid === pid).reduce((a, t) => a + (t.cost || 0), 0);
-  const stat = (k, v, c) => el('div', {}, el('span', {class: 'lbl'}, k), el('b', {class: 'n ' + (c || '')}, v));
-  const diff = p.ret - btcSince(start);
-  $('bStats').replaceChildren(
-    stat('Bitcoin\'e göre', sign(diff) + nf(Math.abs(diff) * 100, 1) + ' puan', cls(diff)), stat('En büyük düşüş', pct(Math.min(p.maxdd, 0)), p.maxdd < 0 ? 'down' : ''),
-    stat('İşlem sayısı', nf(st.trades || 0)), stat('Kapanan işlem', st.closed ? `${st.closed} (${st.wins} kârlı)` : '0'),
-    stat('Coinde', usd(invested(p))), stat('Nakitte (USDT)', usd(p.cash)));
-  $('bLive').replaceChildren(
-    el('div', {}, el('span', {class: 'lbl'}, 'Mod'), el('b', {}, 'Sanal para (paper trading)')),
-    el('div', {}, el('span', {class: 'lbl'}, 'Başlangıç'), el('b', {}, fmtT(start, false) + ' · ' + usd(p.initial))),
-    el('div', {}, el('span', {class: 'lbl'}, 'Yapılan işlem'), el('b', {class: 'n'}, nf(st.trades || 0))),
-    el('div', {}, el('span', {class: 'lbl'}, 'Ödenen komisyon ve kayma'), el('b', {class: 'n'}, usd(cost, 2))));
+    cell('Bakiye', usd(p.value), '', 'başlangıç ' + usd(p.initial)),
+    cell('Getiri', pct(p.ret), cls(p.ret), fmtT(start, false) + ' tarihinden beri'),
+    cell('Bitcoin\'e göre', sign(diff) + nf(Math.abs(diff) * 100, 1) + ' puan', cls(diff), 'aynı dönemde'),
+    cell('En büyük düşüş', pct(Math.min(p.maxdd, 0)), p.maxdd < 0 ? 'down' : '', 'tepeden dibe'),
+    cell('İşlem', nf(st2.trades || 0), '', st2.closed ? `${st2.closed} kapandı, ${st2.wins} kârlı` : 'kapanan yok'),
+    cell('Durum', busy(p) ? `${p.positions.length} coinde` : 'Nakitte', '', busy(p) ? usd(invested(p)) + ' coinde' : 'alım bekliyor'));
   $('bRules').replaceChildren(...rules(pid));
   renderBotTab(p);
 }
