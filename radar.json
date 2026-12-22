@@ -1,0 +1,97 @@
+{
+ "updated": "2026-12-22T01:45:00Z",
+ "date": "2026-12-22",
+ "headline": "Kuantum korkusu ve fon çıkışları: piyasa neden düştü?",
+ "summary": "Aralık başındaki sert düşüşün arkasında iki şey var: Bitcoin'in şifrelemesine yönelik kuantum bilgisayar korkusu ve ABD'deki Bitcoin fonlarından süren para çıkışı. Aynı dönemde gerçek varlıkların blokzincire taşınması (RWA) büyümeye devam etti.",
+ "agenda": [
+  {
+   "title": "Kuantum paniği",
+   "text": "2 Aralık'ta ABD kurumları, şifreleme sistemlerinin kuantum bilgisayarlara dayanıklı yöntemlere daha hızlı geçmesini istedi. Çağrı Bitcoin'e özel değildi, ama ertesi gün Bitcoin tek günde yüzde 10'dan fazla düşüp 50 bin dolar civarına indi. Bugün Bitcoin'in şifrelemesini kırabilecek bir kuantum bilgisayar yok. Uzmanların ortak görüşü, bunun acil değil ama şimdiden hazırlık isteyen uzun vadeli bir risk olduğu.",
+   "why": "Öğrenilecek şey: piyasa, gerçekleşmemiş bir riski de fiyatlar. Korku tek başına sert düşüş yaratabilir.",
+   "sources": [
+    {
+     "title": "Bleap: Kuantum korkusu nedir?",
+     "url": "https://www.bleap.finance/blog/bitcoin-quantum-fud-explained"
+    },
+    {
+     "title": "BeInCrypto: Uzmanlar 2027 için ne diyor?",
+     "url": "https://beincrypto.com/bitcoin-2027-outlook-quantum-scare-experts/"
+    },
+    {
+     "title": "Cryptopolitan: Bitwise ve Strategy sakinlik çağrısı",
+     "url": "https://cryptopolitan.com/bitwise-strategy-bitcoin-quantum-sell-off"
+    }
+   ]
+  },
+  {
+   "title": "Bitcoin fonlarından para çıkışı",
+   "text": "ABD'deki spot Bitcoin ETF'lerinden 2026'da net 7,55 milyar dolar çıktı; bunun 6,2 milyar doları yalnızca Kasım ayında gerçekleşti. Fonların toplam varlığı yarıdan fazla küçüldü. Yine de fonlar, zirvede topladıkları paranın büyük kısmını hâlâ elinde tutuyor.",
+   "why": "Öğrenilecek şey: bu fonlar kurumsal ilginin göstergesi sayılır. Çıkış sürerken piyasada alıcı az olur ve düşüşler derinleşir.",
+   "sources": [
+    {
+     "title": "Crypto Briefing: 2026'da 7,55 milyar dolar net çıkış",
+     "url": "https://cryptobriefing.com/spot-bitcoin-etfs-net-outflows-2026/"
+    },
+    {
+     "title": "Crypto Briefing: Fonlar girişlerin çoğunu koruyor",
+     "url": "https://cryptobriefing.com/spot-bitcoin-etfs-inflows-despite-price-drop/"
+    }
+   ]
+  }
+ ],
+ "sectors": [
+  {
+   "name": "Gerçek dünya varlıkları (RWA)",
+   "what": "Tahvil, fon, altın ya da hisse gibi geleneksel varlıkların blokzincir üzerinde token olarak temsil edilmesi. Tokenı tutan kişi varlığın payını tutmuş olur; alım satım günün her saati ve daha az aracıyla yapılabilir.",
+   "now": "Piyasa düşerken bu alan büyüdü. Birdeye'ın yıl sonu raporuna göre stablecoin hariç tokenlaştırılmış varlıklar 2026'da yüzde 42 artarak 50,4 milyar dolara ulaştı; tokenlaştırılmış hisse arzı yaklaşık yedi katına çıktı. RedStone farklı bir ölçümle yıllık büyümeyi yüzde 66 olarak veriyor. Rakamlar kaynağa göre değişiyor, ama yön aynı.",
+   "risk": "Sektörün büyümesi, sektör coinlerinin yükseleceği anlamına gelmez. Kazancın bir kısmı varlığı çıkaran büyük finans kurumlarında ve altyapı şirketlerinde kalıyor. RedStone'a göre tokenlaştırılmış varlıkların yalnızca yüzde 6,3'ü kripto finans uygulamalarında teminat olarak kullanılıyor. Düzenleme değişiklikleri de ayrı bir risk.",
+   "coins": [
+    {
+     "symbol": "ONDO",
+     "name": "Ondo Finance",
+     "note": "tokenlaştırılmış tahvil ve hisse ürünleri"
+    },
+    {
+     "symbol": "LINK",
+     "name": "Chainlink",
+     "note": "bu ürünlere fiyat verisi sağlayan altyapı"
+    }
+   ],
+   "sources": [
+    {
+     "title": "crypto.news: Tokenlaştırılmış varlıklar %42 büyüdü",
+     "url": "https://crypto.news/tokenized-assets-growth-crypto-market-downturn-birdeye/"
+    },
+    {
+     "title": "Crypto Briefing: RedStone raporu",
+     "url": "https://cryptobriefing.com/tokenized-rwas-grow-66-percent-2026-redstone"
+    },
+    {
+     "title": "FXStreet: Tokenlaştırmadan kim kazanıyor?",
+     "url": "https://www.fxstreet.com/cryptocurrencies/news/rwa-tokenization-who-is-making-money-and-which-crypto-projects-stand-to-gain-202612151217"
+    }
+   ]
+  }
+ ],
+ "term": {
+  "name": "ETF net akışı",
+  "text": "Bir fona bir günde giren para ile çıkan paranın farkı. Net giriş varsa fon yeni Bitcoin almak zorundadır, bu da alım baskısı yaratır. Net çıkış varsa fon Bitcoin satar. Tek günlük rakam yanıltıcı olabilir; haftalık ve aylık eğilime bakmak daha sağlıklıdır."
+ },
+ "watch": [
+  {
+   "symbol": "ONDO",
+   "name": "Ondo Finance",
+   "sector": "RWA",
+   "in_bots": false,
+   "note": "Fiyat geçmişi ve işlem hacmi henüz kontrol edilmedi."
+  },
+  {
+   "symbol": "LINK",
+   "name": "Chainlink",
+   "sector": "RWA altyapısı",
+   "in_bots": true,
+   "note": "Popüler coin botları zaten izliyor."
+  }
+ ],
+ "history": []
+}

@@ -29,6 +29,9 @@ header .wrap>.sidefoot{display:flex;align-items:center;gap:10px}
 .wrapt{flex-wrap:wrap;width:auto}.wrapl{flex-wrap:wrap;gap:8px 18px;justify-content:center}
 .chartbox{position:relative}
 .split>.stack{align-content:start}
+.srcs{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #e7ece9}.srcs small{margin-right:2px}.srcs .link svg{display:none}
+.note{font-size:13px;color:#61756F;margin-top:12px}.learn{margin-top:18px;gap:26px}.learn p{margin-top:4px;font-size:14px}.coinsrow{margin-top:20px}
+.hero .number{max-width:60%}
 .slim{padding-top:18px;padding-bottom:18px}.seg{display:flex;gap:5px}.seg .bar{flex:1;margin:12px 0 9px}
 .box[data-fit]{display:flex;flex-direction:column}.box[data-fit]>.chartbox{margin-top:auto}
 .tip{position:absolute;top:6px;display:none;pointer-events:none;z-index:2;background:#0B2924;color:#fff;border-radius:10px;padding:9px 11px;font-size:12px;white-space:nowrap}
@@ -51,6 +54,7 @@ summary>.pair{display:inline-flex;width:calc(100% - 22px);vertical-align:middle}
 }
 @media(max-width:1040px){
  header .sidefoot small{display:none}
+ .hero .number{max-width:100%}.learn{gap:16px}
  .hold{grid-template-columns:1fr auto}
  nav a.on{border-radius:12px}
  footer{padding-bottom:96px}
@@ -209,7 +213,7 @@ function ready(){
  return box(pair(row('<b>Gerçek paraya hazırlık</b>'),tag(done+' / 3 koşul',done===3?'':'gray'))
   +div('seg',bar(Math.min(100,n/READY.closed*100))+bar(okD?100:0)+bar(READY.infra?100:0))
   +sm('Ana portföy '+n+' / '+READY.closed+' işlem kapattı · Düşüş sınırı '+pct(READY.maxdd,0)+(okN?(okD?' içinde':' aşıldı'):'')+' · Emir altyapısı '+(READY.infra?'kuruldu':'kurulmadı')),'slim')}
-const botnav=n=>tabs([['botlar','Karşılaştırma'],['varliklar','Varlıklar']],n),marketnav=n=>tabs([['piyasa','Fiyat grafiği'],['sinyaller','Sinyal takibi']],n),guidenav=n=>tabs([['rehber','Temel bilgiler'],['stratejiler','Stratejiler ve maliyet']],n)
+const botnav=n=>tabs([['botlar','Karşılaştırma'],['varliklar','Varlıklar']],n),marketnav=n=>tabs([['piyasa','Fiyat grafiği'],['sinyaller','Sinyal takibi'],['radar','Sektör radarı']],n),guidenav=n=>tabs([['rehber','Temel bilgiler'],['stratejiler','Stratejiler ve maliyet']],n)
 const status=p=>busy(p)?tag(p.positions.length+' varlık'):tag('Nakitte','gray')
 function botsPage(){
  const S=strat(),m=mobile()
@@ -256,6 +260,22 @@ function signals(){
  const blk=(t,d)=>{const k=(d.trend?1:0)+(d.mom?1:0);return '<div class="cond">'+h(t)+line(sm('Ortalamaya göre'),(d.gap<0?'−':'+')+'%'+nf(Math.abs(d.gap)*100))+line(sm('Momentum'),'<b class="'+cls(d.ret)+'">'+pct(d.ret)+'</b>')+bar(k*50)+sm(k+' / 2 koşul sağlandı')+'</div>'}
  return box(pair(h('Alıma en yakın varlıklar'),'<a class="tag gray" data-sig href="#sinyaller">'+(ui.sigAll?'İlk 3':'Tümü · '+L.length)+'</a>')+'<p>'+(open?open+' varlıkta alım sinyali açık.':pos?'Kısa vadede en yakın üç varlığın '+(pos===3?'üçünün de':pos+' tanesinin')+' momentumu pozitif. Fiyatlar hâlâ alım eşiğinin altında.':'Hiçbir varlıkta alım koşulu oluşmadı. Fiyatlar alım eşiğinin altında.')+'</p>')
   +div('three',map(top,s=>box(pair('<a href="#piyasa/'+s.coin+'">'+coin(s.coin,true)+'</a>',sigOn(s)?tag('Sinyal açık'):tag('Bekliyor','gray'))+blk('4 saatlik',s.short)+blk('Günlük',s.daily))))}
+// Sektör radarı: öğrenme amaçlı günlük derleme. Botların kararına girmez.
+let R=null
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u||'')?u:null
+const srcs=L=>{const A=(L||[]).filter(x=>safeUrl(x.url)).slice(0,4);return A.length?'<div class="srcs"><small>Kaynaklar</small>'+map(A,x=>'<a class="link" target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">'+esc(x.title||x.url)+'</a>')+'</div>':''}
+function radar(){
+ if(!R)return box(h('Sektör radarı')+empty('İlk sayı hazırlanıyor. Radar her gün güncellenir.'))
+ const day=R.date?fmtD(ts(R.date),{day:'numeric',month:'long',year:'numeric'}):''
+ return div('hero',tag(day||'Sektör radarı')+num(esc(R.headline||''))+'<p>'+esc(R.summary||'')+'</p>')
+  +((R.agenda||[]).length?div((R.agenda.length>1?'grid':'stack'),map(R.agenda.slice(0,4),a=>box(pair(h(esc(a.title)),tag('Gündem','gray'))+'<p>'+esc(a.text)+'</p>'+(a.why?'<p class="note">'+esc(a.why)+'</p>':'')+srcs(a.sources)))):'')
+  +map((R.sectors||[]).slice(0,3),x=>box(pair(row(tile(2,1)+h(esc(x.name))),tag('Günün sektörü'))+div('three learn',div('',sm('Ne yapar')+'<p>'+esc(x.what)+'</p>')+div('',sm('Şu an ne oluyor')+'<p>'+esc(x.now)+'</p>')+div('',sm('Riskler')+'<p>'+esc(x.risk)+'</p>'))
+    +((x.coins||[]).length?'<div class="coinsrow">'+sm('Bu alandaki örnek projeler')+map(x.coins.slice(0,6),c=>line('<b>'+esc(c.symbol)+'</b>'+sm(esc(c.name)),sm(esc(c.note||''))))+'</div>':'')+srcs(x.sources)))
+  +div('grid',(R.term?box(pair(h('Günün kavramı'),tag(esc(R.term.name),'gray'))+'<p>'+esc(R.term.text)+'</p>'):'')
+   +box(pair(h('İzleme listesi'),tag((R.watch||[]).length+' proje','gray'))+((R.watch||[]).length?map(R.watch.slice(0,8),w=>line('<b>'+esc(w.symbol)+'</b>'+sm(esc(w.name)+' · '+esc(w.sector||'')),w.in_bots?tag('Botlarda'):tag('Yalnızca izleniyor','gray'))+(w.note?'<p class="why">'+esc(w.note)+'</p>':'')):empty('Henüz izlenen proje yok.'))
+    +'<p class="note">Bir projenin botlara girmesi için en az bir yıllık fiyat geçmişi, yeterli işlem hacmi ve geçmiş test gerekir. Bu liste karar değildir.</p>'))
+  +((R.history||[]).length?box(h('Önceki sayılar')+map(R.history.slice(0,10),x=>line(sm(fmtD(ts(x.date)))+'<span>'+esc(x.headline)+'</span>',x.term?tag(esc(x.term),'gray'):''))):'')
+  +'<p class="note">Bu sayfa öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Botların kararlarını etkilemez ve yatırım tavsiyesi değildir.</p>'}
 function transactions(f){
  const all=D.trades.filter(t=>BOTS[t.pid]),L=all.filter(t=>!f||(f==='al'?t.side==='AL':t.side!=='AL')),cl=D.closed.filter(c=>BOTS[c.pid]),wins=cl.filter(c=>c.pnl>0).length,net=cl.reduce((a,c)=>a+c.pnl,0),cost=all.reduce((a,t)=>a+(t.cost||0),0)
  return box(div('four',metric('Toplam işlem',nf(all.length))+metric('Kapanan işlem',nf(cl.length),cl.length?wins+' kârlı':'')+metric('Kapananların sonucu',cl.length?money(net):'–','',cl.length?cls(net):'')+metric('Komisyon ve kayma',usd(cost,2))))
@@ -273,7 +293,7 @@ function library(){
 
 /* ---------- yönlendirme ---------- */
 const NAV=[['','Panel',0],['botlar','Botlar',1],['piyasa','Piyasa',2],['islemler','İşlemler',3],['rehber','Rehber',4]]
-const GROUP={'':'',botlar:'botlar',varliklar:'botlar',bot:'botlar',piyasa:'piyasa',sinyaller:'piyasa',islemler:'islemler',rehber:'rehber',stratejiler:'rehber',nasil:'rehber'}
+const GROUP={'':'',botlar:'botlar',varliklar:'botlar',bot:'botlar',piyasa:'piyasa',sinyaller:'piyasa',radar:'piyasa',islemler:'islemler',rehber:'rehber',stratejiler:'rehber',nasil:'rehber'}
 let lastPage=null
 function render(){
  if(!D)return
@@ -282,13 +302,13 @@ function render(){
  document.querySelector('header').innerHTML=div('wrap','<a class=brand href="#" aria-label="AgentX ana sayfa">'+logo+'</a><nav aria-label="Ana menü">'+map(NAV,([hh,t,i])=>'<a class="'+(GROUP[pg]===hh?'on':'')+'" href="#'+hh+'"'+(GROUP[pg]===hh?' aria-current="page"':'')+'>'+icon(i)+t+'</a>')+'</nav>'
   +div('sidefoot',(age>9?tag(dot('#C23D50')+'Veri gecikti','red'):tag(dot('#00a675')+'Sanal portföy'))+sm('Güncelleme · '+upd)))
  const p=pg==='bot'?byId(arg):null
- const title={'':'Genel bakış',botlar:'Botlar',varliklar:'Varlık dağılımı',bot:'Bot detayı',piyasa:'Piyasa',sinyaller:'Sinyal takibi',islemler:'İşlemler',rehber:'Nasıl çalışır?',stratejiler:'Strateji rehberi'}[pg]
+ const title={'':'Genel bakış',botlar:'Botlar',varliklar:'Varlık dağılımı',bot:'Bot detayı',piyasa:'Piyasa',sinyaller:'Sinyal takibi',radar:'Sektör radarı',islemler:'İşlemler',rehber:'Nasıl çalışır?',stratejiler:'Strateji rehberi'}[pg]
  const nT=D.trades.filter(t=>BOTS[t.pid]),nB=new Set(nT.map(t=>t.pid)).size
- const action={'':row(icon(12,16)+sm(fmtD(Date.parse(D.updated),{day:'numeric',month:'short',year:'numeric'})+' · '+fmtD(Date.parse(D.updated),{hour:'2-digit',minute:'2-digit'}))),botlar:botnav('botlar'),varliklar:botnav('varliklar'),bot:link('botlar','Botlar'),piyasa:marketnav('piyasa'),sinyaller:marketnav('sinyaller'),islemler:sm(nf(nT.length)+' işlem · '+nB+' bot'),rehber:guidenav('rehber'),stratejiler:guidenav('stratejiler')}[pg]
+ const action={'':row(icon(12,16)+sm(fmtD(Date.parse(D.updated),{day:'numeric',month:'short',year:'numeric'})+' · '+fmtD(Date.parse(D.updated),{hour:'2-digit',minute:'2-digit'}))),botlar:botnav('botlar'),varliklar:botnav('varliklar'),bot:link('botlar','Botlar'),piyasa:marketnav('piyasa'),sinyaller:marketnav('sinyaller'),radar:marketnav('radar'),islemler:sm(nf(nT.length)+' işlem · '+nB+' bot'),rehber:guidenav('rehber'),stratejiler:guidenav('stratejiler')}[pg]
  chartN=0
- const content={'':panel,botlar:botsPage,varliklar:assets,bot:()=>botDetail(arg),piyasa:()=>market(arg),sinyaller:signals,islemler:()=>transactions(arg==='al'||arg==='sat'?arg:''),rehber:learn,stratejiler:library}[pg]()
+ const content={'':panel,botlar:botsPage,varliklar:assets,bot:()=>botDetail(arg),piyasa:()=>market(arg),sinyaller:signals,radar,islemler:()=>transactions(arg==='al'||arg==='sat'?arg:''),rehber:learn,stratejiler:library}[pg]()
  document.title=(pg===''?'':(p&&BOTS[arg]?BOTS[arg][0]:title)+' · ')+'AgentX · Sanal portföy'
- document.querySelector('main').innerHTML=pair('<h1>'+title+'</h1>',action,'title '+(['botlar','varliklar','piyasa','sinyaller','rehber','stratejiler'].includes(pg)?'mobileStack':''))+div('stack',content)
+ document.querySelector('main').innerHTML=pair('<h1>'+title+'</h1>',action,'title '+(['botlar','varliklar','piyasa','sinyaller','radar','rehber','stratejiler'].includes(pg)?'mobileStack':''))+div('stack',content)
   +'<footer>Sanal portföy · Son güncelleme '+upd+' · Fiyatlar Binance\'ten alınır. Gerçek emir gönderilmez; sonuçlar yatırım tavsiyesi değildir.</footer>'
  bindCharts();fitCharts();bindCharts()
  if(pg!==lastPage)scrollTo(0,0);lastPage=pg}
@@ -302,6 +322,7 @@ let rz,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw
 document.fonts?.ready.then(()=>D&&render())
 const SRC=new URLSearchParams(location.search).get('veri')
 async function load(){
+ fetch('radar.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){R=j;if(D&&location.hash.slice(1)==='radar')render()}}).catch(()=>{})
  try{const r=await fetch((SRC&&/^[\w.-]+\.json$/.test(SRC)?SRC:'data.json')+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();render()}
  catch(e){if(!D)document.querySelector('main').innerHTML=pair('<h1>Genel bakış</h1>','','title')+box(empty('Veri yüklenemedi. Sayfayı birkaç dakika sonra yenile.'))}}
 load();setInterval(load,10*60*1000)
