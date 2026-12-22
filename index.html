@@ -80,6 +80,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(
 .grid{display:grid;gap:16px;margin-bottom:16px}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.kpi2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .kpi{padding:16px 18px}.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.2;margin:4px 0 2px}.kpi small{font-size:12.5px;color:var(--ink2)}
 .g21{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}
 .g11{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -289,7 +290,7 @@ footer p{margin:0;max-width:90ch}
   .ch{padding:12px 14px}.cb{padding:14px}
   .strip.eq{grid-template-columns:repeat(2,minmax(0,1fr))}.strip.eq>div{padding:11px 14px;border-bottom:1px solid var(--line2)}.strip.eq>div:nth-child(even){border-right:0}
   #botPick{width:100%}
-  .kpis{grid-template-columns:minmax(0,1fr);gap:10px}.kpi{padding:12px 14px}.kpi b{font-size:24px}
+  .kpi2{grid-template-columns:minmax(0,1fr);gap:10px}#kpis{gap:10px}.kpi{padding:12px 14px}.kpi b{font-size:24px}
   .botr,.mkr{padding:11px 14px}
   .rad{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:13px 14px}
   .rad .cn,.rad .stc{grid-column:1/-1}
@@ -369,7 +370,7 @@ footer p{margin:0;max-width:90ch}
   <!-- PANEL -->
   <section id="p-panel">
     <div class="ph"><div><h1>Genel bakış</h1><p id="status">Veri yükleniyor.</p></div></div>
-    <div class="kpis" id="kpis"></div>
+    <div class="grid g21" id="kpis"></div>
     <div class="grid g21">
       <div class="card">
         <div class="ch"><h2>Başlangıçtan bu yana getiri</h2><div class="pills" id="range" role="group" aria-label="Zaman aralığı"><button data-d="7" aria-pressed="false">7 gün</button><button data-d="30" aria-pressed="false">30 gün</button><button data-d="0" aria-pressed="true">Tümü</button></div></div>
@@ -731,9 +732,9 @@ function initHidden() {
 function renderKpis() {
   const S = strat(), b = byId('altut_btc'), tot = S.reduce((a, p) => a + p.value, 0), ini = S.reduce((a, p) => a + p.initial, 0), r = tot / ini - 1;
   const tile = (l, v, c, sub) => el('div', {class: 'card kpi'}, el('span', {class: 'lbl'}, l), el('b', {class: 'n ' + c}, v), el('small', {}, sub));
-  $('kpis').replaceChildren(
+  $('kpis').replaceChildren(el('div', {class: 'kpi2'},
     tile(`${S.length} botun toplamı`, pct(r), cls(r), `${usd(tot)} · başlangıç ${usd(ini)}`),
-    tile('Bitcoin alıp tutmak', b ? pct(b.ret) : '–', b ? cls(b.ret) : '', b ? `${fmtT(startOf(b), false)} tarihinden beri` : ''),
+    tile('Bitcoin alıp tutmak', b ? pct(b.ret) : '–', b ? cls(b.ret) : '', b ? `${fmtT(startOf(b), false)} tarihinden beri` : '')),
     tile('Pozisyondaki bot', `${S.filter(busy).length} / ${S.length}`, '', S.some(busy) ? S.filter(busy).map(p => p.label.replace(/ \(.*/, '')).join(', ') : 'hepsi nakitte bekliyor'));
 }
 function renderActiveBots() {
@@ -1155,6 +1156,8 @@ function render() {
   $('pf').replaceChildren(el('option', {value: 'all'}, 'Tüm botlar'), ...D.portfolios.map(p => el('option', {value: p.id}, p.label)));
   initHidden(); renderStatus(); renderKpis(); renderActiveBots(); renderRadar(); renderHoldings(); renderAI(); renderRecent();
 }
+// Yazı tipi yüklenince ölçüler değişir; grafik yüksekliği yeniden hesaplanır.
+document.fonts?.ready.then(() => { if (D && !$('p-panel').hidden) lineChart(); });
 $('range').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   rangeDays = +b.dataset.d;
