@@ -126,7 +126,7 @@ select{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);background
 
 /* aktif botlar */
 .bots{display:flex;flex-direction:column}
-.botr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--line2);text-decoration:none;color:inherit}
+.botr{display:grid;grid-template-columns:minmax(0,1fr) auto 76px 58px;gap:2px 10px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--line2);text-decoration:none;color:inherit}
 .botr:last-child{border-bottom:0}
 .botr:hover{background:var(--pill)}
 .botr .nm{font-weight:700;display:flex;align-items:center;gap:8px;min-width:0}
@@ -350,17 +350,15 @@ footer p{margin:0;max-width:90ch}
         <div class="cf"><a href="#botlar">Tüm botları gör</a></div>
       </div>
     </div>
+  </section>
+
+  <!-- BOTLAR -->
+  <section id="p-botlar" hidden>
+    <div class="ph"><div><h1>Botlar</h1><p>Her bot ayrı bir sanal hesapla çalışır. Ayrıntı için bot adına dokun. Al-tut portföyleri kıyas içindir.</p></div></div>
     <div class="grid">
       <div class="card">
-        <div class="ch"><h2>Alıma en yakın coinler</h2><a class="lnk" href="#nasil">Göstergeler nasıl okunur</a></div>
-        <p class="sub" style="margin:0;padding:12px 18px 4px;max-width:100ch">Bir bot coini, iki çubuk da alım çizgisini geçip yeşile döndüğünde alır. Alıma en yakın coinler üstte.</p>
-        <div id="radar"></div>
-      </div>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="ch"><h2>Son işlemler</h2><a class="lnk" href="#islemler">Tümü</a></div>
-        <div class="scroll" id="recent"></div>
+        <div class="ch"><h2>Karşılaştırma</h2><span class="sub">başlangıçtan bu yana</span></div>
+        <div class="scroll" id="compare"></div>
       </div>
     </div>
     <div class="grid">
@@ -371,23 +369,10 @@ footer p{margin:0;max-width:90ch}
     </div>
   </section>
 
-  <!-- BOTLAR -->
-  <section id="p-botlar" hidden>
-    <div class="ph"><div><h1>Botlar</h1><p>Her bot ayrı bir sanal hesapla çalışır. Al-tut portföyleri kıyas içindir: ilk gün alınıp hiç dokunulmaz.</p></div></div>
-    <div class="grid g4" id="botCards"></div>
-    <div class="grid">
-      <div class="card">
-        <div class="ch"><h2>Karşılaştırma</h2><span class="sub">başlangıçtan bu yana</span></div>
-        <div class="scroll" id="compare"></div>
-      </div>
-    </div>
-  </section>
-
   <!-- BOT DETAY -->
   <section id="p-bot" hidden>
     <div class="ph">
       <div><h1><a class="back" href="#botlar" aria-label="Botlara dön"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span id="bName"></span></h1><p id="bDesc"></p></div>
-      <div class="botsw" id="botSwitch"></div>
     </div>
     <div class="grid g21">
       <div class="card">
@@ -397,11 +382,7 @@ footer p{margin:0;max-width:90ch}
       </div>
       <div class="card"><div class="stats" id="bStats"></div></div>
     </div>
-    <div class="grid g11">
-      <div class="card">
-        <div class="ch"><h2><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".5"/></svg>Bot canlı</h2><span class="chip on"><i></i>sanal para</span></div>
-        <div class="cb"><div class="kv" id="bLive"></div></div>
-      </div>
+    <div class="grid">
       <div class="card">
         <div class="ch"><h2><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M3 8h7M3 12h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Kurallar</h2></div>
         <div class="cb"><div class="seq" id="bRules"></div></div>
@@ -422,6 +403,13 @@ footer p{margin:0;max-width:90ch}
       <div class="card">
         <div class="ch"><h2>Alım koşulları</h2><span id="cChip"></span></div>
         <div class="cb sigd" id="cSig"></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ch"><h2>Alıma en yakın coinler</h2><a class="lnk" href="#nasil">Göstergeler nasıl okunur</a></div>
+        <p class="sub" style="margin:0;padding:12px 18px 4px;max-width:100ch">Bir bot coini, iki çubuk da alım çizgisini geçip yeşile döndüğünde alır. Alıma en yakın coinler üstte.</p>
+        <div id="radar"></div>
       </div>
     </div>
   </section>
@@ -476,7 +464,7 @@ footer p{margin:0;max-width:90ch}
 <footer><p>Coinler: BTC, ETH, SOL, BNB, XRP; popüler botlarda DOGE, ADA, LINK, AVAX, DOT. Yalnızca spot, kaldıraç yok. Her işlemde tek yön %0,15 komisyon ve fiyat kayması düşülür. Fiyatlar Binance'ten alınır, panel dört saatte bir güncellenir. Tüm portföyler sanal parayla çalışır; sonuçlar yatırım tavsiyesi değildir.</p></footer>
 
 <script>
-const $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id) || document.createElement('div');   // kaldırılan bölümler için boş hedef
 const el = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null && v !== false) k === 'class' ? e.className = v : k === 'style' ? e.style.cssText = v : e.setAttribute(k, v);
@@ -719,8 +707,7 @@ function renderActiveBots() {
   const S = strat();
   $('botCount').textContent = `${S.length} bot · ${S.filter(busy).length} pozisyonda`;
   $('activeBots').replaceChildren(...S.map(p => el('a', {class: 'botr', href: '#bot/' + p.id},
-    el('div', {class: 'nm'}, dot(p.id), el('span', {}, p.label)), el('div', {class: 'vv n'}, usd(p.value)),
-    el('div', {class: 'meta'}, chip(busy(p), `${p.positions.length} coinde`, 'nakitte'), el('span', {}, BOTS[p.id]?.freq || '')),
+    el('div', {class: 'nm'}, dot(p.id), el('span', {}, p.label.replace(/ \((günlük|4 saatlik)\)$/, ''))), busy(p) ? chip(true, `${p.positions.length} coinde`) : el('span'), el('div', {class: 'vv n'}, usd(p.value)),
     el('div', {class: 'rr n ' + cls(p.ret)}, pct(p.ret)))));
 }
 
@@ -856,13 +843,15 @@ function lineChart(o = {}) {
   host.prepend(svg);
   if (only) { legendEl.replaceChildren(...all.map(q => el('span', {class: 'lg'}, dot(q.id), q.label))); return; }
   const flat = all.filter(q => !hidden.has(q.id) && q.pts.every(p => Math.abs(p[1]) < 1e-9)), note = $('chartNote');
-  note.hidden = flat.length < 2;
+  note.hidden = true;
   note.textContent = flat.length < 2 ? '' : `${list(flat.map(q => q.label))} nakitte olduğu için çizgileri %0'da üst üste biniyor.`;
-  legendEl.replaceChildren(...all.map(q => {
+  const shownL = ui.legAll ? all : all.filter(q => !hidden.has(q.id)), rest = all.length - shownL.length;
+  const moreL = el('button', {type: 'button'}, `+ ${rest} bot daha`); moreL.onclick = () => { ui.legAll = true; lineChart(); };
+  legendEl.replaceChildren(...shownL.map(q => {
     const b = el('button', {'aria-pressed': String(!hidden.has(q.id)), type: 'button'}, dot(q.id), q.label);
     b.onclick = () => { if (hidden.has(q.id)) hidden.delete(q.id); else if (hidden.size < all.length - 1) hidden.add(q.id); lineChart(); };
     return b;
-  }));
+  }), rest ? moreL : '');
 }
 
 /* ---------- mum grafiği ---------- */
@@ -980,19 +969,15 @@ function renderBot(pid) {
   $('bStrip').replaceChildren(
     el('div', {}, el('div', {class: 'lbl'}, 'Durum'), el('b', {}, chip(busy(p), `${p.positions.length} coinde`, 'nakitte'))),
     el('div', {}, el('div', {class: 'lbl'}, 'Başlangıç'), el('b', {}, fmtT(start, false))),
-    el('div', {}, el('div', {class: 'lbl'}, 'Fiyat kaynağı'), el('b', {}, 'Binance · spot')),
     el('div', {}, el('div', {class: 'lbl'}, 'Bakiye'), el('b', {class: 'n'}, usd(p.value), el('span', {class: cls(p.ret)}, pct(p.ret)))));
   const s30 = retAgo(p, 30), days = Math.max(1, (Date.now() - start) / 864e5), freq = (st.trades || 0) / days * 30;
   const cost = D.trades.filter(t => t.pid === pid).reduce((a, t) => a + (t.cost || 0), 0);
   const stat = (k, v, c) => el('div', {}, el('span', {class: 'lbl'}, k), el('b', {class: 'n ' + (c || '')}, v));
   const diff = p.ret - btcSince(start);
   $('bStats').replaceChildren(
-    stat('Bitcoin\'e göre', sign(diff) + nf(Math.abs(diff) * 100, 1) + ' puan', cls(diff)), stat('Son 30 gün', pct(s30), cls(s30)),
-    stat('Risk profili', meta.risk || '–'), stat('Karar sıklığı', meta.freq || '–'),
-    stat('İşlem sayısı', nf(st.trades || 0)), stat('Ayda ortalama işlem', nf(freq, 1)),
-    stat('Kapanan işlem', st.closed ? `${st.closed} (${st.wins} kârlı)` : '0'), stat('En büyük düşüş', pct(Math.min(p.maxdd, 0)), p.maxdd < 0 ? 'down' : ''),
-    stat('Coinde', usd(invested(p))), stat('Nakitte (USDT)', usd(p.cash)),
-    stat('Mum aralığı', meta.iv === '4h' ? '4 saat' : '1 gün'), stat('İzlenen coin', isPop(pid) ? POP.join(', ') : 'BTC, ETH, SOL, BNB, XRP'));
+    stat('Bitcoin\'e göre', sign(diff) + nf(Math.abs(diff) * 100, 1) + ' puan', cls(diff)), stat('En büyük düşüş', pct(Math.min(p.maxdd, 0)), p.maxdd < 0 ? 'down' : ''),
+    stat('İşlem sayısı', nf(st.trades || 0)), stat('Kapanan işlem', st.closed ? `${st.closed} (${st.wins} kârlı)` : '0'),
+    stat('Coinde', usd(invested(p))), stat('Nakitte (USDT)', usd(p.cash)));
   $('bLive').replaceChildren(
     el('div', {}, el('span', {class: 'lbl'}, 'Mod'), el('b', {}, 'Sanal para (paper trading)')),
     el('div', {}, el('span', {class: 'lbl'}, 'Başlangıç'), el('b', {}, fmtT(start, false) + ' · ' + usd(p.initial))),
