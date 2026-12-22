@@ -316,6 +316,30 @@ footer p{margin:0;max-width:90ch}
   table.stack tr.child td:first-child::before{display:none}
 }
 @media (prefers-reduced-motion:no-preference){.botr,.mkr,a.rad,.links a,.pills button{transition:background .15s,color .15s,border-color .15s}}
+
+/* ---------- uygulama düzeni: masaüstünde sol kenar çubuğu, telefonda alt sekme çubuğu ---------- */
+@media (min-width:1001px){
+  body{padding-left:228px}
+  .nav{position:fixed;left:0;top:0;bottom:0;width:228px;border-bottom:0;border-right:1px solid var(--line)}
+  .nav .in{flex-direction:column;align-items:stretch;gap:26px;height:100%;max-width:none;padding:20px 14px 16px}
+  .nav .logo{padding:0 8px}
+  .links{flex-direction:column;justify-content:flex-start;gap:4px;overflow:visible}
+  .links a{padding:10px 12px;font-size:14px;gap:11px}
+  .links a svg{width:17px;height:17px}
+  .nav .right{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 4px 0 8px;border-top:1px solid var(--line2)}
+  .wrap{padding-top:30px}
+}
+@media (max-width:1000px){
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--page)}   /* bulanıklık, sabit alt çubuğu nav içine hapseder */
+  .links{position:fixed;left:0;right:0;bottom:0;z-index:30;order:0;flex-basis:auto;margin:0;gap:0;justify-content:space-around;overflow:visible;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .links a{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:6px 2px;font-size:10.5px;justify-content:center;border-color:transparent}
+  .links a svg{width:20px;height:20px}
+  .links a.on{background:none;border-color:transparent;color:var(--ink)}
+  .links a.on svg{color:var(--acc2)}
+  .nav .in{flex-wrap:nowrap;height:54px;justify-content:space-between}
+}
 </style>
 </head>
 <body>
