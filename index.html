@@ -65,6 +65,9 @@ header .wrap>.sidefoot{display:flex;align-items:center;gap:10px}
 .thesis .para{margin:10px 0 14px;max-width:80ch}.tcols{gap:22px;margin-bottom:10px}.tcols>div{background:#F3F6F5;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.tcols p{font-size:14px}.tcols .link{font-size:13px}.tcols .link svg{display:none}
 .scen{gap:18px;margin-top:14px}.scen .view small{font-weight:700;color:#067657}.scen .view p+small{display:block;margin-top:12px;font-weight:400;color:#61756F}
 @media(max-width:1040px){.vband{padding:20px}.vband b{font-size:27px;margin-top:22px}.vband ol{grid-template-columns:100%}}
+.strip4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:14px 0 8px}.strip4 .number{font-size:26px}.call{border-top:1px solid #e7ece9;padding:16px 0 14px}.call .dir{font-size:15px}.call>small{display:block;margin-top:6px}.call .why{margin:6px 0 0;max-width:90ch}.vband p{font-weight:400}.vband.wait .bar{background:#1F5246;margin:18px 0 0;max-width:520px}.link.back svg{display:none}.box>.pair{flex-wrap:wrap;row-gap:8px}
+.vband .vstat{float:right;margin-top:20px;font-size:13px;color:#D5EAE2}
+@media(max-width:700px){.strip4{grid-template-columns:1fr 1fr}.vband .vstat{float:none;display:block;margin-top:8px}}
 .burger{display:none}
 @media(max-width:1280px){.rgrid{columns:2}.rgrid.teaser{columns:3}}
 @media(max-width:1040px){
@@ -183,12 +186,13 @@ function holdingsAgg(){
  return {L,tot}}
 
 /* ---------- grafikler ---------- */
+const narrow=()=>innerWidth<=700
 const CH={};let chartN=0
 function lineChart(series,opt={}){const id='ch'+(++chartN);CH[id]={series:series.filter(s=>s.pts.length),opt};return '<div class="chartbox" id="'+id+'">'+lineSvg(id)+'</div>'}
 function lineSvg(id){
- const c=CH[id];if(c.candle){c.geo={w:mobile()?320:730};return candleSvg(c.candle[0],c.candle[1],c.extra||0)}
+ const c=CH[id];if(c.candle){c.geo={w:narrow()?320:730};return candleSvg(c.candle[0],c.candle[1],c.extra||0)}
  if(c.ev)return evSvg(id)
- const S=c.series,w=mobile()?320:730,H=(mobile()?180:235)+(c.extra||0),L=w-46
+ const S=c.series,w=narrow()?320:730,H=(narrow()?180:235)+(c.extra||0),L=w-46
  if(!S.length)return empty('Grafik bir sonraki güncellemede burada görünecek.')
  const all=S.flatMap(s=>s.pts),t0=Math.min(...all.map(p=>p[0])),t1=Math.max(...all.map(p=>p[0])),vs=all.map(p=>p[1])
  let lo=Math.min(0,...vs),hi=Math.max(0,...vs);const step=[.5,1,2,5,10,20,50].find(q=>(hi-lo)/q<=4.5)||100
@@ -222,7 +226,7 @@ function fitCharts(){
 function candleChart(coinId,iv){const id='ch'+(++chartN);CH[id]={candle:[coinId,iv],series:[]};return '<div class="chartbox" id="'+id+'">'+lineSvg(id)+'</div>'}
 function candleSvg(coinId,iv,extra=0){
  const raw=D.candles?.[coinId]?.[iv];if(!raw||raw.length<5)return empty('Mum grafiği bir sonraki güncellemede burada görünecek.')
- const w=mobile()?320:730,H=(mobile()?190:250)+extra,L=w-46,N=Math.min(raw.length,mobile()?60:110),off=raw.length-N,C=raw.slice(off)
+ const w=narrow()?320:730,H=(narrow()?190:250)+extra,L=w-46,N=Math.min(raw.length,narrow()?60:110),off=raw.length-N,C=raw.slice(off)
  const defs=iv==='1d'?[[30,'#049979'],[100,'#7964d5']]:[[180,'#049979']]
  const smas=defs.map(([n,col])=>({col,v:C.map((_,i)=>{const j=off+i;if(j+1<n)return null;let a=0;for(let k=j-n+1;k<=j;k++)a+=raw[k][4];return a/n})}))
  let lo=Math.min(...C.map(c=>c[3]),...smas.flatMap(s=>s.v.filter(v=>v!==null))),hi=Math.max(...C.map(c=>c[2]),...smas.flatMap(s=>s.v.filter(v=>v!==null)))
@@ -323,17 +327,37 @@ const rcard=it=>tcard(it)
 const VST={yeni:['Yeni','gray'],guclendi:['Güçlendi',''],zayifladi:['Zayıfladı','red'],degismedi:['Değişmedi','gray']}
 const VRES={dogrulandi:['Doğrulandı',''],yanlislandi:['Yanlışlandı','red'],belirsiz:['Belirsiz','gray']}
 const vtag=st=>{const v=VST[st]||VST.degismedi;return tag(v[0],v[1])}
-function visionBlock(){const V=R?.vision;if(!V||!V.summary)return ''
- return '<a class="vband" href="#radar/vizyon"><span class="tk">Vizyon<i>'+(V.updated?fmtD(ts(V.updated.slice(0,10)),{day:'numeric',month:'long'})+' güncellendi':'')+'</i></span><b>'+esc(V.title||'Büyük resim')+'</b><p>'+esc(V.summary)+'</p>'
-  +((V.theses||[]).length?'<ol>'+map(V.theses.slice(0,3),x=>'<li>'+esc(x.title)+'</li>')+'</ol>':'')+'<span class="more">Vizyonun tamamı →</span></a>'}
+// Sınanan görüşler: sistemin haberlerden çıkardığı yön görüşleri, fiyat verisiyle otomatik puanlanır.
+const NEED=30,DIR={yukari:'Yukarı',asagi:'Aşağı'}
+function scoreCall(c){const K=D.candles?.[c.coin]?.['1d']||[],d0=ts(c.date)/1000,i=K.findIndex(k=>k[0]===d0),s=c.dir==='asagi'?-1:1
+ if(c.result&&typeof c.result.ret==='number')return {st:'kapandi',ret:c.result.ret*s,win:c.result.ret*s>0}
+ if(i<0||i>=K.length-1)return {st:'bekliyor'}
+ const j=i+(c.days||14);if(j<=K.length-2){const r=(K[j][4]/K[i][4]-1)*s;return {st:'kapandi',ret:r,win:r>0}}
+ return {st:'acik',ret:(K[K.length-1][4]/K[i][4]-1)*s,left:j-(K.length-1)}}
+function callStats(){const C=(R?.vision?.calls||[]).filter(c=>c&&c.coin&&DIR[c.dir]).map(c=>({c,r:scoreCall(c)})),done=C.filter(x=>x.r.st==='kapandi'),win=done.filter(x=>x.r.win).length
+ return {C,done,win,open:C.length-done.length,avg:done.length?done.reduce((a,x)=>a+x.r.ret,0)/done.length:0}}
+function callsBox(){const S=callStats(),n=S.done.length,ready=n>=NEED
+ const res=x=>x.r.st==='kapandi'?tag((x.r.win?'Tuttu ':'Tutmadı ')+pct(x.r.ret),x.r.win?'':'red'):x.r.st==='acik'?tag('Açık '+pct(x.r.ret)+' · '+x.r.left+' gün kaldı','gray'):tag('Başlangıç fiyatı bekleniyor','gray')
+ return box(pair(h('Sınanan görüşler'),tag(ready?'Sınandı: '+n+' sonuç':'Öğrenme aşaması '+n+' / '+NEED,ready?'':'gray'))
+  +'<p class="note" style="margin-top:4px">Sistem haberlerden yön görüşü çıkarır, panel bunları gerçek fiyatla kendisi puanlar. '+(ready?'İsabet yüzde 50 civarındaysa yazı turadan farkı yoktur.':NEED+' sonuç birikmeden isabet oranı bir şey kanıtlamaz; bu yüzden henüz tavsiye sayılmaz.')+'</p>'
+  +bar(Math.min(100,n/NEED*100))
+  +div('strip4',metric('Açık görüş',nf(S.open))+metric('Sonuçlanan',nf(n))+metric('İsabet',n?'%'+nf(S.win/n*100):'–',n?S.win+' / '+n:'veri yok')+metric('Ortalama sonuç',n?pct(S.avg):'–','yön doğruysa artı',n?cls(S.avg):''))
+  +(S.C.length?map(S.C.slice(0,40),x=>'<div class="call">'+pair(row(coin(x.c.coin)+'<b class="dir">'+DIR[x.c.dir]+'</b>'),res(x))+sm((x.c.days||14)+' gün · '+fmtD(ts(x.c.date))+' tarihli'+(x.c.conf?' · güven '+esc(x.c.conf):''))+'<p class="why">'+esc(x.c.reason||'')+'</p></div>'):empty('İlk görüşler ilk haftalık raporla birlikte yazılır.')))}
+const VNEED=7
+function visionBlock(){const V=R?.vision
+ if(!V||!V.summary){const n=new Set(ritems().map(x=>x.date)).size,d=new Date(Date.now()+3*36e5),add=((8-d.getUTCDay())%7)||7;let nx=new Date(d.getTime()+add*864e5);if(n+add<VNEED)nx=new Date(nx.getTime()+7*864e5)
+  return '<div class="vband wait"><span class="tk">Haftalık vizyon<i>Veri birikiyor</i></span><b>İlk rapor için '+Math.min(n,VNEED)+' / '+VNEED+' gün</b><p>Sistem her gün haber, sektör ve kavram biriktiriyor. En az bir haftalık veri dolunca ilk haftalık raporu yazar: büyük resim, tezler ve fiyatla sınanacak görüşler. Sonra her pazartesi günceller.</p>'+bar(Math.min(100,n/VNEED*100),'#75F5BF')+'<span class="vstat" style="float:none;display:block;margin-top:10px">İlk rapor: '+nx.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long',timeZone:'UTC'})+'</span></div>'}
+ return '<a class="vband" href="#radar/vizyon"><span class="tk">Haftalık vizyon<i>'+(V.updated?fmtD(ts(V.updated.slice(0,10)),{day:'numeric',month:'long'})+' güncellendi':'')+'</i></span><b>'+esc(V.title||'Büyük resim')+'</b><p>'+esc(V.summary)+'</p>'
+  +((V.theses||[]).length?'<ol>'+map(V.theses.slice(0,3),x=>'<li>'+esc(x.title)+'</li>')+'</ol>':'')+'<span class="more">Rapor ve sınanan görüşler →</span><span class="vstat">'+(S=>S.done.length?'İsabet %'+nf(S.win/S.done.length*100)+' · '+S.done.length+' sonuç':S.C.length?S.C.length+' görüş sınanıyor':'')(callStats())+'</span></a>'}
 function visionPage(){const V=R.vision,A=ritems(),T=(V.theses||[]).slice(0,6),C=(V.closed||[]).slice(0,12),ok=C.filter(c=>c.result==='dogrulandi').length,no=C.filter(c=>c.result==='yanlislandi').length
- return '<div class="rdetail" style="--acc:#067657">'+div('rback',link('radar','Tüm radar içerikleri'))
-  +'<div class="rhero" style="background:#0B2924;color:#75F5BF"><span class="tk">Vizyon<i>'+(V.updated?fmtD(ts(V.updated.slice(0,10)),{day:'numeric',month:'long',year:'numeric'}):'')+'</i></span><h2 class="rtitle" style="color:#75F5BF">'+esc(V.title||'Büyük resim')+'</h2><p style="color:#D5EAE2">'+esc(V.summary)+'</p></div>'
+ return '<div class="rdetail" style="--acc:#067657">'+'<div class="rback"><a class="link back" href="#radar">← Tüm radar içerikleri</a></div>'
+  +'<div class="rhero" style="background:#0B2924;color:#75F5BF"><span class="tk">Haftalık vizyon<i>'+(V.updated?fmtD(ts(V.updated.slice(0,10)),{day:'numeric',month:'long',year:'numeric'}):'')+'</i></span><h2 class="rtitle" style="color:#75F5BF">'+esc(V.title||'Büyük resim')+'</h2><p style="color:#D5EAE2">'+esc(V.summary)+'</p></div>'
+  +callsBox()+((V.lessons||[]).length?box(h('Sistem ne öğrendi?')+map(V.lessons.slice(0,12),l=>line(sm(fmtD(ts(l.date)))+'<span>'+esc(l.text)+'</span>',''))):'')
   +(T.length?box(h('Güncel tezler')+'<p class="note" style="margin-top:4px">Her tez bir varsayımdır: dayandığı kanıt, karşı kanıt ve onu neyin değiştireceği birlikte yazılır.</p>'+map(T,(x,i)=>'<div class="thesis"><div class="pair"><h3><span>'+(i+1)+'</span>'+esc(x.title)+'</h3>'+vtag(x.status)+'</div><p class="para">'+esc(x.text||'')+'</p><div class="three tcols">'
      +div('',sm('Dayandığı kanıt')+'<p>'+esc(x.for||'')+'</p>'+map((x.evidence||[]).map(id=>A.find(a=>a.id===id)).filter(Boolean).slice(0,3),a=>'<a class="link" href="#radar/'+encodeURIComponent(a.id)+'">'+esc(a.title)+'</a>'))
      +div('',sm('Karşı kanıt')+'<p>'+esc(x.against||'')+'</p>')+div('',sm('Ne olursa değişir')+'<p>'+esc(x.change||'')+'</p>')+'</div>'+(x.since?sm(fmtD(ts(x.since))+' tarihinden beri izleniyor'):'')+'</div>')):'')
   +((V.scenarios||[]).length?box(h('Senaryolar')+'<p class="note" style="margin-top:4px">Tahmin değil, olasılıkları düşünme alıştırması. Her senaryonun yanında onu haber verecek işaretler var.</p>'+div('three scen',map(V.scenarios.slice(0,3),x=>div('view',sm(esc(x.name))+'<p>'+esc(x.text)+'</p>'+sm('İşaretleri')+'<p>'+esc(x.signs||'')+'</p>')))):'')
-  +box(pair(h('Karne'),tag(C.length?ok+' doğrulandı · '+no+' yanlışlandı':'Henüz kapanan tez yok','gray'))+(C.length?map(C,c=>line('<b>'+esc(c.title)+'</b>'+sm(fmtD(ts(c.since))+' – '+fmtD(ts(c.closed))),tag((VRES[c.result]||VRES.belirsiz)[0],(VRES[c.result]||VRES.belirsiz)[1]))+(c.text?'<p class="why">'+esc(c.text)+'</p>':'')):'<p class="note">Bir tez açıkça doğrulandığında ya da yanlışlandığında buraya yazılır. Vizyonun işe yarayıp yaramadığını bu liste gösterir.</p>'))
+  +box(pair(h('Tez karnesi'),tag(C.length?ok+' doğrulandı · '+no+' yanlışlandı':'Henüz kapanan tez yok','gray'))+(C.length?map(C,c=>line('<b>'+esc(c.title)+'</b>'+sm(fmtD(ts(c.since))+' – '+fmtD(ts(c.closed))),tag((VRES[c.result]||VRES.belirsiz)[0],(VRES[c.result]||VRES.belirsiz)[1]))+(c.text?'<p class="why">'+esc(c.text)+'</p>':'')):'<p class="note">Bir tez açıkça doğrulandığında ya da yanlışlandığında buraya yazılır. Vizyonun işe yarayıp yaramadığını bu liste gösterir.</p>'))
   +((V.log||[]).length?box(h('Vizyon nasıl değişti?')+map(V.log.slice(0,15),l=>line(sm(fmtD(ts(l.date)))+'<span>'+esc(l.text)+'</span>',''))):'')
   +'<p class="note">Vizyon, yapay zekânın haberlerden çıkardığı yorumdur; hata içerebilir. Botların kararını etkilemez ve yatırım tavsiyesi değildir.</p></div>'}
 function radarTeaser(){const A=ritems().slice(0,3);if(!A.length)return '';return box(pair(h('Sektör radarı'),link('radar','Tümünü gör'))+'<div class="tgrid">'+map(A,it=>tcard(it,1))+'</div>')}
@@ -349,7 +373,7 @@ function radar(id){
 // Fiyat grafiği: günlük kapanışlar, zaman çizelgesindeki olaylar numarayla işaretlenir.
 function evChart(coinId,days,marks){const K=(D.candles?.[coinId]?.['1d']||[]).slice(-(days||60));if(K.length<5)return ''
  const id='ch'+(++chartN);CH[id]={ev:{marks:marks||[]},series:[{name:coinId,color:'#0A9A75',pts:K.map(k=>[k[0]*1000,k[4]])}],opt:{fmt:v=>price(v)+' $',day:1}};return '<div class="chartbox" id="'+id+'">'+lineSvg(id)+'</div>'}
-function evSvg(id){const c=CH[id],P=c.series[0].pts,w=mobile()?320:730,H=mobile()?170:230,L=w-54,t0=P[0][0],t1=P[P.length-1][0],vs=P.map(p=>p[1])
+function evSvg(id){const c=CH[id],P=c.series[0].pts,w=narrow()?320:730,H=narrow()?170:230,L=w-54,t0=P[0][0],t1=P[P.length-1][0],vs=P.map(p=>p[1])
  let lo=Math.min(...vs),hi=Math.max(...vs);const raw=(hi-lo)/4||1,mag=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].map(q=>q*mag).find(q=>(hi-lo)/q<=4.5)||raw;lo-=(hi-lo)*.08;const top=hi+(hi-lo)*.16
  const x=t=>3+(t-t0)/Math.max(t1-t0,36e5)*(L-8),y=v=>16+H*(top-v)/(top-lo)
  let out='<svg class=chart viewBox="0 0 '+w+' '+(H+52)+'" font-size="11" fill="#657974" role="img" aria-label="'+esc(c.series[0].name)+' fiyat grafiği"><defs><linearGradient id="g'+id+'" x2="0" y2="1"><stop stop-color="#0A9A75" stop-opacity=".16"/><stop offset="1" stop-color="#0A9A75" stop-opacity="0"/></linearGradient></defs>'
@@ -368,7 +392,7 @@ function spark(c){const K=(D.candles?.[c]?.['1d']||[]).slice(-30);if(K.length<5)
  return '<span class="sparkw"><svg width="92" height="28" viewBox="0 0 92 28" aria-hidden="true"><path d="M'+map(v,(q,i)=>(2+i*88/(v.length-1)).toFixed(1)+','+(25-(q-lo)/((hi-lo)||1)*22).toFixed(1)+' ')+'" fill="none" stroke="'+(ch<0?'#C23D50':'#0A9A75')+'" stroke-width="1.8" stroke-linejoin="round"/></svg><b class="'+cls(ch)+'">'+pct(ch)+'</b>'+sm('30 gün')+'</span>'}
 function radarDetail(it,A){const i=A.indexOf(it),prev=A[i+1],next=A[i-1],T=(it.timeline||[]).slice(0,6),ch=it.price&&D.candles?.[it.price.coin]?evChart(it.price.coin,it.price.days,T):''
  const sec=(t,c,k='')=>c?box(h(t)+c,k):'',[k,bg,ink]=tone(it)
- return '<div class="rdetail" style="--acc:'+ACC[k]+'">'+div('rback',link('radar','Tüm radar içerikleri'))
+ return '<div class="rdetail" style="--acc:'+ACC[k]+'">'+'<div class="rback"><a class="link back" href="#radar">← Tüm radar içerikleri</a></div>'
   +'<div class="rhero" style="background:'+bg+';color:'+ink+'"><span class="tk">'+esc(KIND[it.kind]||'Radar')+'<i>'+fmtD(ts(it.date),{day:'numeric',month:'long',year:'numeric'})+'</i></span><h2 class="rtitle" style="color:'+(k==='koyu'?'#75F5BF':ink)+'">'+esc(it.title)+'</h2><p style="color:'+(k==='koyu'?'#D5EAE2':ink)+'">'+esc(it.summary||it.sub||'')+'</p></div>'
   +((it.body||[]).length||it.why?box(div(it.why&&(it.body||[]).length?'bodygrid':'bodyone',((it.body||[]).length?div('paras',map(it.body.slice(0,6),p=>'<p class="para">'+esc(p)+'</p>')):'')+(it.why?'<div class="learnbox">'+sm('Öğrenilecek şey')+'<p>'+esc(it.why)+'</p></div>':''))):'')
   +(it.cols?box(div('three learn',div('',sm('Ne yapar')+'<p>'+esc(it.cols.what)+'</p>')+div('',sm('Şu an ne oluyor')+'<p>'+esc(it.cols.now)+'</p>')+div('',sm('Riskler')+'<p>'+esc(it.cols.risk)+'</p>'))):'')
