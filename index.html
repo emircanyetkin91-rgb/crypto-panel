@@ -75,6 +75,7 @@ header .wrap>.sidefoot{display:flex;align-items:center;gap:10px}
 .clist{max-height:330px;overflow:auto;margin-top:8px;display:grid;gap:2px}.clist a{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:10px;gap:12px}.clist a[hidden]{display:none}.clist a:hover,.clist a:focus-visible{background:#F3F6F5;outline:0}.clist a.on{background:#E6F6EF}.clist .right{display:flex;flex-direction:column;align-items:flex-end;font-size:14px}.cnone{padding:14px 10px}
 .facts{margin-top:14px}.subh{font-size:14px;margin:18px 0 0}.radrow{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:13px 0;border-bottom:1px solid #e7ece9}.radrow:last-child{border-bottom:0}.radrow:hover b{color:#067657}
 @media(max-width:700px){.cpick{max-width:none}}
+.witem{padding:16px 0;border-bottom:1px solid #e7ece9}.witem b small{display:block;font-weight:400}.witem b a:hover{color:#067657;text-decoration:underline}.wstats{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:12px 0 4px}.wstats>span:not(.sparkw){display:flex;flex-direction:column;gap:2px}.wstats .sparkw{margin-left:auto}.witem .why{margin:8px 0 0}
 .burger{display:none}
 @media(max-width:1280px){.rgrid{columns:2}.rgrid.teaser{columns:3}}
 @media(max-width:1040px){
@@ -427,7 +428,7 @@ function radar(id){
  const f=ui.rf||'',L=f?A.filter(x=>x.kind===f):A
  return div('pair rhead','<p class="lead">Kripto gündemini ve sektörleri öğrenmek için günlük derleme. Botların kararını etkilemez.</p>'+div('tabs',map([['','Tümü'],['gundem','Gündem'],['sektor','Sektörler'],['kavram','Kavramlar']],([k,t])=>'<a href="#radar" data-rf="'+k+'" class="'+(f===k?'on':'')+'">'+t+'</a>')))
   +(f?'':visionBlock())+(L.length?'<div class="rgrid">'+map(L.slice(0,60),rcard)+'</div>':box(empty('Bu türde henüz içerik yok.')))
-  +((R.watch||[]).length?box(pair(h('İzleme listesi'),tag(R.watch.length+' proje','gray'))+div('wgrid',map(R.watch.slice(0,8),w=>div('',line('<b>'+esc(w.symbol)+'</b>'+sm(esc(w.name)+' · '+esc(w.sector||'')),w.in_bots?tag('Botlarda'):tag('Yalnızca izleniyor','gray'))+(w.note?'<p class="why">'+esc(w.note)+'</p>':''))))
+  +((R.watch||[]).length?box(pair(h('İzleme listesi'),tag(R.watch.length+' proje','gray'))+div('wgrid',map(R.watch.slice(0,8),w=>{const I=cinfo(w.symbol),hasPage=!!D.candles?.[w.symbol];return div('witem',pair(row(cdot(w.symbol)+'<b>'+(hasPage?'<a href="#piyasa/'+esc(w.symbol)+'">'+esc(w.symbol)+'</a>':esc(w.symbol))+sm(esc(w.name)+' · '+esc(w.sector||''))+'</b>'),w.in_bots?tag('Botlarda'):tag('Yalnızca izleniyor','gray'))+'<div class="wstats">'+(I&&I.price?'<span><small>Fiyat</small><b>'+price(I.price)+' $</b></span><span><small>Piyasa değeri</small><b>'+big(I.cap)+' $</b></span><span><small>30 gün</small><b class="'+cls(I.ch30||0)+'">'+(I.ch30!=null?pct(I.ch30):'–')+'</b></span>':'')+spark(w.symbol)+'</div>'+(w.note?'<p class="why">'+esc(w.note)+'</p>':''))}))
     +'<p class="note">Bir projenin botlara girmesi için en az bir yıllık fiyat geçmişi, yeterli işlem hacmi ve geçmiş test gerekir. Bu liste karar değildir.</p>'):'')
   +(f?'':sourceBox())+'<p class="note">Bu sayfa öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Yatırım tavsiyesi değildir.</p>'}
 // Fiyat grafiği: günlük kapanışlar, zaman çizelgesindeki olaylar numarayla işaretlenir.
