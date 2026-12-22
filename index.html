@@ -548,7 +548,7 @@ function rules(id) {
     id === 'dipk' ? p(kw('VE', 'if'), 'piyasada aşırı korku yoksa (Korku ve Açgözlülük endeksi çok düşük değilse)') : '',
     p(kw('AL', 'buy'), 'portföyün küçük bir payı kadar (en fazla beş coine ayrı ayrı).'),
     p(kw('SAT', 'sell'), 'fiyat toparlayıp aşırı alıma yaklaşınca (tepeden satış), ', kw('YA DA', 'if'), 'fiyat girişin belirgin altına inerse (zarar kes), ', kw('YA DA', 'if'), 'bekleme süresi dolarsa.'),
-    p(kw('KONTROL', 'if'), 'günde bir, kapanmış günlük mumlarla.')];
+    p(kw('KONTROL', 'if'), 'günde bir, kapanmış günlük mumlarla. Zarar kes ayrıca dört saatte bir kontrol edilir.')];
   const k = id === 'kisa' || id === 'pkisa', u = id === 'puzun', avg = k ? '30 günlük' : u ? '200 günlük' : '100 günlük', mom = k ? '7 günlük' : u ? '90 günlük' : '30 günlük', tmp = k ? 3 : u ? 5 : 0;
   const out = [p(kw('EĞER', 'if'), `bir coinin fiyatı ${avg} ortalamasının ${tmp ? 'en az %' + tmp + ' ' : ''}üstündeyse `, kw('VE', 'if'), `${mom} değişimi artıdaysa`)];
   if (id === 'teyit') out.push(p(kw('BEKLE', 'wait'), 'bu durum üç gün üst üste sürsün.'));
