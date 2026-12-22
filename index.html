@@ -29,9 +29,36 @@ header .wrap>.sidefoot{display:flex;align-items:center;gap:10px}
 .wrapt{flex-wrap:wrap;width:auto}.wrapl{flex-wrap:wrap;gap:8px 18px;justify-content:center}
 .chartbox{position:relative}
 .split>.stack{align-content:start}
-.srcs{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #e7ece9}.srcs small{margin-right:2px}.srcs .link svg{display:none}
-.note{font-size:13px;color:#61756F;margin-top:12px}.learn{margin-top:18px;gap:26px}.learn p{margin-top:4px;font-size:14px}.coinsrow{margin-top:20px}
-.hero .number{max-width:60%}
+.srcs{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.srcs small{margin-right:2px}.srcs .link svg{display:none}
+.note{font-size:13px;color:#61756F;margin-top:12px}.learn{gap:26px}.learn p{margin-top:4px;font-size:14px}
+.rhead{align-items:center;gap:16px}.lead{max-width:520px;color:#536862;font-size:14px}
+.rgrid{columns:3;column-gap:20px}.rcard{display:block;break-inside:avoid;margin:0 0 26px;gap:0}.rcard .cover{display:block;width:100%;height:auto;border-radius:16px}
+.rmeta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px}.rmeta b{font-size:16px;line-height:1.3;color:#0B2924}.rmeta small{white-space:nowrap}
+.rcard p{font-size:14px;color:#3d544d;margin:4px 0 2px}.rcard:hover .rmeta b{color:#067657}.rcard:focus-visible{outline:2px solid #0A9A75;outline-offset:4px;border-radius:16px}
+.rgrid.teaser{margin-top:16px}.rgrid.teaser .rcard{margin-bottom:0}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.rhero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;background:white;border:1px solid #dfe6e3;border-radius:20px;padding:26px}.rhero .cover{width:100%;height:auto;border-radius:14px;display:block}
+.rtitle{font-size:30px;line-height:1.15;margin:14px 0 10px;letter-spacing:-.02em}.rhero p{color:#3d544d;margin-bottom:12px}
+.para{max-width:72ch;margin-bottom:12px;line-height:1.65}.learnbox{background:#E6F6EF;border-radius:14px;padding:16px 18px;margin-top:6px;max-width:72ch}.learnbox p{margin-top:4px;color:#0B2924}
+.flow{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:26px;margin:18px 0 0;padding:0}.flow li{position:relative;background:#F3F6F5;border-radius:14px;padding:16px}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:10px;height:10px;border-top:2px solid #0B2924;border-right:2px solid #0B2924;transform:translateY(-50%) rotate(45deg)}
+.flow span,.tl span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0B2924;color:white;font-size:12px;font-weight:700;flex-shrink:0}.flow b{display:block;margin:10px 0 4px}.flow p,.tl p{font-size:13.5px;color:#3d544d}
+.evgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:start;margin-top:14px}.evgrid .chartbox{margin-top:0}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:16px}.tl li{display:flex;gap:12px}.tl b{display:block;margin:1px 0 2px}
+.hbars{margin-top:8px;max-width:760px}.hbars h3{font-size:14px;font-weight:700;margin:8px 0 12px}.hb{display:grid;grid-template-columns:minmax(120px,210px) 1fr 96px;gap:14px;align-items:center;padding:7px 0;font-size:14px}.hb b{text-align:right;white-space:nowrap}
+.track{position:relative;height:22px}.track i{position:absolute;top:0;bottom:0}.track u{position:absolute;top:-4px;bottom:-4px;width:1px;background:#9fb1ab}
+.views{margin-top:14px;gap:18px}.view{background:#F3F6F5;border-radius:14px;padding:16px}.view p{margin-top:6px;font-size:14px}
+.sparkw{display:inline-flex;align-items:center;gap:10px}.rback{margin-bottom:-6px}.rnav{gap:18px}.rcard.mini{background:white;border:1px solid #dfe6e3;border-radius:16px;padding:16px 18px;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.rcard.mini.right{align-items:flex-end;text-align:right}
+.burger{display:none}
+@media(max-width:1280px){.rgrid{columns:2}.rgrid.teaser{columns:3}}
+@media(max-width:1040px){
+ header{position:sticky;top:0;z-index:6}header .wrap>.sidefoot{margin-left:auto}.burger{order:3}
+ .burger{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;border:1px solid #dfe6e3;background:white;color:#0B2924;cursor:pointer;padding:0}
+ nav{position:fixed;top:61px;bottom:auto;left:0;right:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;padding:10px 4% 16px;border-top:0;border-bottom:1px solid #dbe5df;box-shadow:0 22px 30px #0b29241f;display:none}
+ body.menu nav{display:flex}nav a{flex-direction:row;gap:12px;font-size:15px;padding:14px}
+ .rhero{grid-template-columns:100%;padding:18px}.rtitle{font-size:24px}.evgrid{grid-template-columns:100%}
+}
+@media(max-width:700px){.rgrid,.rgrid.teaser{columns:1}.rgrid.teaser .rcard{margin-bottom:18px}.wgrid{grid-template-columns:100%}.flow{grid-auto-flow:row;gap:22px}.flow li:not(:last-child)::after{right:auto;left:22px;top:auto;bottom:-15px;transform:rotate(135deg)}.hb{grid-template-columns:1fr 112px}.hb span{grid-column:1/-1;margin-bottom:-8px}.rhead{flex-direction:column;align-items:flex-start}}
 .slim{padding-top:18px;padding-bottom:18px}.seg{display:flex;gap:5px}.seg .bar{flex:1;margin:12px 0 9px}
 .box[data-fit]{display:flex;flex-direction:column}.box[data-fit]>.chartbox{margin-top:auto}
 .tip{position:absolute;top:6px;display:none;pointer-events:none;z-index:2;background:#0B2924;color:#fff;border-radius:10px;padding:9px 11px;font-size:12px;white-space:nowrap}
@@ -54,7 +81,6 @@ summary>.pair{display:inline-flex;width:calc(100% - 22px);vertical-align:middle}
 }
 @media(max-width:1040px){
  header .sidefoot small{display:none}
- .hero .number{max-width:100%}.learn{gap:16px}
  .hold{grid-template-columns:1fr auto}
  nav a.on{border-radius:12px}
  footer{padding-bottom:96px}
@@ -69,6 +95,8 @@ summary>.pair{display:inline-flex;width:calc(100% - 22px);vertical-align:middle}
 <script>
 const logo='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 213 52"><path d="M0 44 22 5h12L12 44zm18 0 10-18 6 10-5 8zm23 0L30 24l6-11 18 31z"/><path d="M40 5h13l-7 12h-6l-3-6z"/><path transform="translate(64 40) scale(0.02099609375 -0.02099609375)" d="M49 0 558 1490H958L1480 0H1141L902 719Q859 858 814.5 1023.5Q770 1189 721 1385H788Q740 1188 698.5 1021.5Q657 855 616 719L386 0ZM367 346V585H1162V346Z"/><path transform="translate(93.80302734375 40) scale(0.02099609375 -0.02099609375)" d="M625 -442Q485 -442 381.0 -406.5Q277 -371 212.0 -309.0Q147 -247 122 -168L380 -96Q394 -127 423.5 -156.5Q453 -186 502.0 -205.0Q551 -224 623 -224Q738 -224 803.5 -171.5Q869 -119 869 -8V198H846Q826 153 788.0 111.0Q750 69 688.5 42.5Q627 16 536 16Q410 16 307.0 75.0Q204 134 142.5 255.0Q81 376 81 561Q81 750 143.5 877.0Q206 1004 309.5 1068.0Q413 1132 537 1132Q631 1132 695.0 1100.5Q759 1069 798.5 1021.5Q838 974 858 930H871V1118H1166V9Q1166 -142 1096.5 -242.0Q1027 -342 905.0 -392.0Q783 -442 625 -442ZM630 244Q707 244 760.5 282.0Q814 320 842.0 391.5Q870 463 870 563Q870 662 842.0 736.0Q814 810 760.5 851.0Q707 892 630 892Q551 892 497.5 849.5Q444 807 416.5 733.0Q389 659 389 563Q389 465 416.5 393.5Q444 322 498.0 283.0Q552 244 630 244Z"/><path transform="translate(118.67197265625 40) scale(0.02099609375 -0.02099609375)" d="M633 -22Q462 -22 338.0 48.0Q214 118 147.5 247.0Q81 376 81 553Q81 726 147.0 856.0Q213 986 334.0 1059.0Q455 1132 618 1132Q728 1132 823.0 1097.0Q918 1062 990.0 991.5Q1062 921 1102.5 815.0Q1143 709 1143 565V481H204V669H996L856 619Q856 706 829.5 770.5Q803 835 750.5 870.5Q698 906 621 906Q543 906 488.5 870.0Q434 834 406.0 772.5Q378 711 378 632V499Q378 402 410.5 336.0Q443 270 501.5 237.0Q560 204 638 204Q691 204 734.0 219.0Q777 234 807.5 263.5Q838 293 854 336L1126 285Q1099 193 1032.0 123.5Q965 54 864.5 16.0Q764 -22 633 -22Z"/><path transform="translate(141.98720703125 40) scale(0.02099609375 -0.02099609375)" d="M428 647V0H128V1118H411L416 839H398Q442 979 531.5 1055.5Q621 1132 763 1132Q879 1132 965.5 1081.5Q1052 1031 1099.5 936.5Q1147 842 1147 711V0H847V659Q847 763 793.5 822.0Q740 881 645 881Q582 881 532.5 853.5Q483 826 455.5 774.0Q428 722 428 647Z"/><path transform="translate(166.4572265625 40) scale(0.02099609375 -0.02099609375)" d="M683 1118V889H20V1118ZM174 1384H474V327Q474 274 497.5 248.5Q521 223 576 223Q593 223 624.0 227.5Q655 232 671 236L714 11Q664 -4 614.5 -10.0Q565 -16 520 -16Q352 -16 263.0 66.0Q174 148 174 301Z"/><path transform="translate(179.904296875 40) scale(0.02099609375 -0.02099609375)" d="M51 0 666 875V643L99 1490H453L616 1240Q662 1169 691.5 1112.5Q721 1056 745.5 1003.5Q770 951 800 895H719Q749 951 774.0 1003.0Q799 1055 829.0 1112.0Q859 1169 905 1240L1071 1490H1417L860 660V881L1461 0H1099L892 312Q851 375 825.5 419.0Q800 463 779.5 502.5Q759 542 732 591H780Q754 543 733.0 503.5Q712 464 686.0 419.5Q660 375 618 312L404 0Z"/></svg>',mark='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 52"><path d="M0 44 22 5h12L12 44zm18 0 10-18 6 10-5 8zm23 0L30 24l6-11 18 31z"/><path d="M40 5h13l-7 12h-6l-3-6z"/></svg>',mobile=()=>innerWidth<=1040
 const paths=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M12 3v4M7 7h10q3 0 3 3v7q0 3-3 3H7q-3 0-3-3v-7q0-3 3-3M9 12v3m6-3v3M1 12v3m22-3v3','M5 4v4m0 9v3M3 8h4v9H3z M12 2v3m0 8v7M10 5h4v8h-4z M19 6v5m0 7v4M17 11h4v7h-4z','M3 7h17l-4-4M21 17H4l4 4','M3 4q4-2 9 1 5-3 9-1v15q-5-2-9 1-5-3-9-1zM12 5v15','M4 12h16m-6-6 6 6-6 6','M9 5l7 7-7 7','M4 16l6-7 4 4 7-9m-7 0h7v7','M4 6l6 7 4-4 7 9m-7 0h7v-7','M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6','M3 12h5l3-8 4 16 3-8h4','M12 3v18M3 12h18','M3 5h18v15H3zM7 3v4m10-4v4M3 10h18']
+paths.push('M12 3a9 9 0 1 0 9 9M12 7.5a4.5 4.5 0 1 0 4.5 4.5M12 12l7-7M19 5h-3.5M19 5v3.5','M4 7h16M4 12h16M4 17h16')
+const RI=paths.length-2
 const icon=(i,s=19)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[i]+'"/></svg>'
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const map=(arr,fn)=>arr.map(fn).join(''),box=(t,c='',a='')=>'<section class="box '+c+'" '+a+'>'+t+'</section>',div=(c,t)=>'<div class="'+c+'">'+t+'</div>',row=t=>div('row',t),pair=(a,b,c='')=>div('pair '+c,a+b)
@@ -143,6 +171,7 @@ const CH={};let chartN=0
 function lineChart(series,opt={}){const id='ch'+(++chartN);CH[id]={series:series.filter(s=>s.pts.length),opt};return '<div class="chartbox" id="'+id+'">'+lineSvg(id)+'</div>'}
 function lineSvg(id){
  const c=CH[id];if(c.candle){c.geo={w:mobile()?320:730};return candleSvg(c.candle[0],c.candle[1],c.extra||0)}
+ if(c.ev)return evSvg(id)
  const S=c.series,w=mobile()?320:730,H=(mobile()?180:235)+(c.extra||0),L=w-46
  if(!S.length)return empty('Grafik bir sonraki güncellemede burada görünecek.')
  const all=S.flatMap(s=>s.pts),t0=Math.min(...all.map(p=>p[0])),t1=Math.max(...all.map(p=>p[0])),vs=all.map(p=>p[1])
@@ -164,7 +193,7 @@ function bindCharts(){
    const t=Math.min(g.t1,Math.max(g.t0,g.t0+(px-3)/(g.L-8)*Math.max(g.t1-g.t0,36e5)))
    cross.setAttribute('transform','translate('+g.x(t).toFixed(1)+' 0)');cross.setAttribute('visibility','visible')
    const rows=c.series.map(s=>({s,p:s.pts.filter(p=>p[0]<=t).pop()})).filter(o=>o.p).sort((a,b)=>b.p[1]-a.p[1])
-   tip.innerHTML='<small>'+fmtDT(t)+'</small>'+map(rows,o=>'<div>'+dot(o.s.color)+'<span>'+esc(o.s.name)+'</span><b>'+pct(o.p[1]/100,2)+'</b></div>')
+   const O=c.opt||{};tip.innerHTML='<small>'+(O.day?fmtD(rows[0]?rows[0].p[0]:t):fmtDT(t))+'</small>'+map(rows,o=>'<div>'+dot(o.s.color)+'<span>'+esc(o.s.name)+'</span><b>'+(O.fmt?O.fmt(o.p[1]):pct(o.p[1]/100,2))+'</b></div>')
    tip.style.display='block';const left=g.x(t)/g.w*r.width;tip.style.left=(left+14+tip.offsetWidth>host.clientWidth?Math.max(left-tip.offsetWidth-14,0):left+14)+'px'}
   const leave=()=>{tip.style.display='none';host.querySelector('.cross')?.setAttribute('visibility','hidden')}
   host.addEventListener('mousemove',move);host.addEventListener('touchstart',move,{passive:true});host.addEventListener('touchmove',move,{passive:true});host.addEventListener('mouseleave',leave);host.addEventListener('touchend',leave)}}
@@ -213,7 +242,7 @@ function ready(){
  return box(pair(row('<b>Gerçek paraya hazırlık</b>'),tag(done+' / 3 koşul',done===3?'':'gray'))
   +div('seg',bar(Math.min(100,n/READY.closed*100))+bar(okD?100:0)+bar(READY.infra?100:0))
   +sm('Ana portföy '+n+' / '+READY.closed+' işlem kapattı · Düşüş sınırı '+pct(READY.maxdd,0)+(okN?(okD?' içinde':' aşıldı'):'')+' · Emir altyapısı '+(READY.infra?'kuruldu':'kurulmadı')),'slim')}
-const botnav=n=>tabs([['botlar','Karşılaştırma'],['varliklar','Varlıklar']],n),marketnav=n=>tabs([['piyasa','Fiyat grafiği'],['sinyaller','Sinyal takibi'],['radar','Sektör radarı']],n),guidenav=n=>tabs([['rehber','Temel bilgiler'],['stratejiler','Stratejiler ve maliyet']],n)
+const botnav=n=>tabs([['botlar','Karşılaştırma'],['varliklar','Varlıklar']],n),marketnav=n=>tabs([['piyasa','Fiyat grafiği'],['sinyaller','Sinyal takibi']],n),guidenav=n=>tabs([['rehber','Temel bilgiler'],['stratejiler','Stratejiler ve maliyet']],n)
 const status=p=>busy(p)?tag(p.positions.length+' varlık'):tag('Nakitte','gray')
 function botsPage(){
  const S=strat(),m=mobile()
@@ -260,22 +289,72 @@ function signals(){
  const blk=(t,d)=>{const k=(d.trend?1:0)+(d.mom?1:0);return '<div class="cond">'+h(t)+line(sm('Ortalamaya göre'),(d.gap<0?'−':'+')+'%'+nf(Math.abs(d.gap)*100))+line(sm('Momentum'),'<b class="'+cls(d.ret)+'">'+pct(d.ret)+'</b>')+bar(k*50)+sm(k+' / 2 koşul sağlandı')+'</div>'}
  return box(pair(h('Alıma en yakın varlıklar'),'<a class="tag gray" data-sig href="#sinyaller">'+(ui.sigAll?'İlk 3':'Tümü · '+L.length)+'</a>')+'<p>'+(open?open+' varlıkta alım sinyali açık.':pos?'Kısa vadede en yakın üç varlığın '+(pos===3?'üçünün de':pos+' tanesinin')+' momentumu pozitif. Fiyatlar hâlâ alım eşiğinin altında.':'Hiçbir varlıkta alım koşulu oluşmadı. Fiyatlar alım eşiğinin altında.')+'</p>')
   +div('three',map(top,s=>box(pair('<a href="#piyasa/'+s.coin+'">'+coin(s.coin,true)+'</a>',sigOn(s)?tag('Sinyal açık'):tag('Bekliyor','gray'))+blk('4 saatlik',s.short)+blk('Günlük',s.daily))))}
-// Sektör radarı: öğrenme amaçlı günlük derleme. Botların kararına girmez.
+// Sektör radarı: öğrenme amaçlı günlük akış. Botların kararına girmez.
 let R=null
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u||'')?u:null
-const srcs=L=>{const A=(L||[]).filter(x=>safeUrl(x.url)).slice(0,4);return A.length?'<div class="srcs"><small>Kaynaklar</small>'+map(A,x=>'<a class="link" target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">'+esc(x.title||x.url)+'</a>')+'</div>':''}
-function radar(){
+const srcs=L=>{const A=(L||[]).filter(x=>safeUrl(x.url)).slice(0,5);return A.length?'<div class="srcs"><small>Kaynaklar</small>'+map(A,x=>'<a class="link" target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">'+esc(x.title||x.url)+'</a>')+'</div>':''}
+const KIND={gundem:'Gündem',sektor:'Sektör',kavram:'Kavram'}
+const TONE={koyu:['#0B2924','#75F5BF','#1F5246'],nane:['#CFF5E4','#0B2924','#86D9B6'],turuncu:['#FFF1DA','#AE6708','#F2C585'],mor:['#ECEBFE','#5347C4','#BDB6F1'],mavi:['#E5F0FF','#2F6CB0','#A9CAEC'],kum:['#E9EFEC','#0B2924','#BFCDC7']}
+function rng(s){let a=2166136261;for(const c of String(s))a=Math.imul(a^c.charCodeAt(0),16777619);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const MOTIF={
+ dalga(w,h,r,[,ink]){let o='';const n=16,a=h*(.12+r()*.1),f=1.2+r()*1.2,p=r()*6;for(let i=0;i<n;i++){let d='';for(let x=-10;x<=w+10;x+=10)d+=(x<0?'M':'L')+x+' '+(h*.2+i*h*.045+Math.sin(x/w*Math.PI*f+p+i*.16)*a*(1-i/n*.5)).toFixed(1);o+='<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="1.6" opacity="'+(.25+i/n*.7).toFixed(2)+'"/>'}return o},
+ ag(w,h,r,[bg,ink,soft]){const N=[];for(let i=0;i<11;i++)N.push([w*(.1+r()*.8),h*(.1+r()*.8),5+r()*9]);let o='';N.forEach((a,i)=>N.forEach((b,j)=>{if(j>i&&Math.hypot(a[0]-b[0],a[1]-b[1])<w*.36)o+='<path d="M'+a[0].toFixed(0)+' '+a[1].toFixed(0)+'L'+b[0].toFixed(0)+' '+b[1].toFixed(0)+'" stroke="'+soft+'" stroke-width="1.6"/>'}));return o+map(N,(n,i)=>'<circle cx="'+n[0].toFixed(0)+'" cy="'+n[1].toFixed(0)+'" r="'+n[2].toFixed(0)+'" fill="'+(i%3?bg:ink)+'" stroke="'+ink+'" stroke-width="2"/>')},
+ halka(w,h,r,[bg,ink,soft]){const cx=w*(.4+r()*.2),cy=h*(.42+r()*.16);let o='';for(let i=0;i<5;i++){const rx=w*(.12+i*.09),ang=(r()*60-30).toFixed(0),t=r()*6.28,ry=rx*(.45+r()*.3);o+='<g transform="rotate('+ang+' '+cx.toFixed(0)+' '+cy.toFixed(0)+')"><ellipse cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" rx="'+rx.toFixed(0)+'" ry="'+ry.toFixed(0)+'" fill="none" stroke="'+(i%2?soft:ink)+'" stroke-width="1.8"/><circle cx="'+(cx+Math.cos(t)*rx).toFixed(0)+'" cy="'+(cy+Math.sin(t)*ry).toFixed(0)+'" r="6" fill="'+ink+'"/></g>'}return o+'<circle cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" r="'+(w*.045).toFixed(0)+'" fill="'+ink+'"/>'},
+ blok(w,h,r,[bg,ink,soft]){const s=w*.2,n=4,x0=w*.12,y0=h*.5-s/2-(n-1)*h*.07;let o='',py=0;for(let i=0;i<n;i++){const x=x0+i*(w*.76-s)/(n-1),y=y0+i*h*.14*(r()>.5?1:.8);if(i)o+='<path d="M'+(x0+(i-1)*(w*.76-s)/(n-1)+s).toFixed(0)+' '+(py+s/2).toFixed(0)+'L'+x.toFixed(0)+' '+(y+s/2).toFixed(0)+'" stroke="'+ink+'" stroke-width="2" stroke-dasharray="5 5"/>';o+='<rect x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" width="'+s.toFixed(0)+'" height="'+s.toFixed(0)+'" rx="14" fill="'+(i===n-1?ink:bg)+'" stroke="'+ink+'" stroke-width="2"/><path d="M'+(x+s*.25).toFixed(0)+' '+(y+s*.38).toFixed(0)+'h'+(s*.5).toFixed(0)+'M'+(x+s*.25).toFixed(0)+' '+(y+s*.6).toFixed(0)+'h'+(s*.32).toFixed(0)+'" stroke="'+(i===n-1?bg:soft)+'" stroke-width="3" stroke-linecap="round"/>';py=y}return o},
+ sutun(w,h,r,[bg,ink,soft],cv){const n=9,bw=w*.058,g=(w*.8-n*bw)/(n-1),q=r(),dir=cv?.dir==='asagi'?-1:cv?.dir==='yukari'?1:q>.5?1:-1;let o='',d='';for(let i=0;i<n;i++){const k=dir>0?i:n-1-i,bh=h*(.14+k/n*.42+r()*.12),x=w*.1+i*(bw+g),y=h*.84-bh;o+='<rect x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" width="'+bw.toFixed(0)+'" height="'+bh.toFixed(0)+'" rx="5" fill="'+(i===n-1?ink:soft)+'"/>';d+=(i?'L':'M')+(x+bw/2).toFixed(0)+' '+(y-h*.08).toFixed(0)}return o+'<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M'+(w*.08).toFixed(0)+' '+(h*.84).toFixed(0)+'H'+(w*.92).toFixed(0)+'" stroke="'+ink+'" stroke-width="1.5"/>'},
+ izgara(w,h,r,[bg,ink,soft]){const c=9,s=w*.8/(c-1),rows=Math.floor(h*.8/s);let o='';for(let j=0;j<=rows;j++)for(let i=0;i<c;i++){const on=r()>.72;o+='<circle cx="'+(w*.1+i*s).toFixed(0)+'" cy="'+(h*.1+j*s).toFixed(0)+'" r="'+(on?s*.3:s*.12).toFixed(1)+'" fill="'+(on?ink:soft)+'"/>'}return o},
+ katman(w,h,r,[bg,ink,soft]){const n=4,rx=w*.34,ry=rx*.42,cx=w/2;let o='';for(let i=n-1;i>=0;i--){const cy=h*.3+i*h*.15;o+='<path d="M'+(cx-rx)+' '+cy.toFixed(0)+'L'+cx+' '+(cy-ry).toFixed(0)+'L'+(cx+rx)+' '+cy.toFixed(0)+'L'+cx+' '+(cy+ry).toFixed(0)+'Z" fill="'+(i===0?ink:i%2?soft:bg)+'" stroke="'+ink+'" stroke-width="2" stroke-linejoin="round"/>'}return o},
+ para(w,h,r,[bg,ink,soft]){let o='';for(let i=0;i<5;i++){const cx=w*(.2+i*.15),cy=h*(.6-i*.06+r()*.08),R=w*(.1+r()*.05);o+='<circle cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" r="'+R.toFixed(0)+'" fill="'+(i===4?ink:bg)+'" stroke="'+ink+'" stroke-width="2"/><circle cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" r="'+(R*.62).toFixed(0)+'" fill="none" stroke="'+(i===4?bg:soft)+'" stroke-width="2"/>'}return o}}
+function cover(it,ratio){const r=rng(it.id),T=TONE[it.cover?.tone]||TONE[Object.keys(TONE)[Math.floor(r()*6)]],names=Object.keys(MOTIF),m=MOTIF[it.cover?.motif]||MOTIF[names[Math.floor(r()*names.length)]]
+ const w=400,auto=[1,1.22,.8][Math.floor(r()*3)],hh=Math.round(w*(ratio||auto))
+ return '<svg class="cover" viewBox="0 0 '+w+' '+hh+'" role="img" aria-label="'+esc(KIND[it.kind]||'')+' görseli"><rect width="'+w+'" height="'+hh+'" fill="'+T[0]+'"/>'+m(w,hh,r,T,it.cover)+'</svg>'}
+const ritems=()=>(R?.items||[]).filter(x=>x&&x.id&&x.title)
+const rcard=it=>'<a class="rcard" href="#radar/'+encodeURIComponent(it.id)+'">'+cover(it)+'<div class="rmeta"><b>'+esc(it.title)+'</b>'+sm(fmtD(ts(it.date)))+'</div><p>'+esc(it.sub||it.summary||'')+'</p>'+sm(KIND[it.kind]||'')+'</a>'
+function radarTeaser(){const A=ritems().slice(0,3);if(!A.length)return '';return box(pair(h('Sektör radarı'),link('radar','Tümünü gör'))+'<div class="rgrid teaser">'+map(A,it=>'<a class="rcard" href="#radar/'+encodeURIComponent(it.id)+'">'+cover(it,.62)+'<div class="rmeta"><b>'+esc(it.title)+'</b></div>'+sm((KIND[it.kind]||'')+' · '+fmtD(ts(it.date)))+'</a>')+'</div>')}
+function radar(id){
  if(!R)return box(h('Sektör radarı')+empty('İlk sayı hazırlanıyor. Radar her gün güncellenir.'))
- const day=R.date?fmtD(ts(R.date),{day:'numeric',month:'long',year:'numeric'}):''
- return div('hero',tag(day||'Sektör radarı')+num(esc(R.headline||''))+'<p>'+esc(R.summary||'')+'</p>')
-  +((R.agenda||[]).length?div((R.agenda.length>1?'grid':'stack'),map(R.agenda.slice(0,4),a=>box(pair(h(esc(a.title)),tag('Gündem','gray'))+'<p>'+esc(a.text)+'</p>'+(a.why?'<p class="note">'+esc(a.why)+'</p>':'')+srcs(a.sources)))):'')
-  +map((R.sectors||[]).slice(0,3),x=>box(pair(row(tile(2,1)+h(esc(x.name))),tag('Günün sektörü'))+div('three learn',div('',sm('Ne yapar')+'<p>'+esc(x.what)+'</p>')+div('',sm('Şu an ne oluyor')+'<p>'+esc(x.now)+'</p>')+div('',sm('Riskler')+'<p>'+esc(x.risk)+'</p>'))
-    +((x.coins||[]).length?'<div class="coinsrow">'+sm('Bu alandaki örnek projeler')+map(x.coins.slice(0,6),c=>line('<b>'+esc(c.symbol)+'</b>'+sm(esc(c.name)),sm(esc(c.note||''))))+'</div>':'')+srcs(x.sources)))
-  +div('grid',(R.term?box(pair(h('Günün kavramı'),tag(esc(R.term.name),'gray'))+'<p>'+esc(R.term.text)+'</p>'):'')
-   +box(pair(h('İzleme listesi'),tag((R.watch||[]).length+' proje','gray'))+((R.watch||[]).length?map(R.watch.slice(0,8),w=>line('<b>'+esc(w.symbol)+'</b>'+sm(esc(w.name)+' · '+esc(w.sector||'')),w.in_bots?tag('Botlarda'):tag('Yalnızca izleniyor','gray'))+(w.note?'<p class="why">'+esc(w.note)+'</p>':'')):empty('Henüz izlenen proje yok.'))
-    +'<p class="note">Bir projenin botlara girmesi için en az bir yıllık fiyat geçmişi, yeterli işlem hacmi ve geçmiş test gerekir. Bu liste karar değildir.</p>'))
-  +((R.history||[]).length?box(h('Önceki sayılar')+map(R.history.slice(0,10),x=>line(sm(fmtD(ts(x.date)))+'<span>'+esc(x.headline)+'</span>',x.term?tag(esc(x.term),'gray'):''))):'')
-  +'<p class="note">Bu sayfa öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Botların kararlarını etkilemez ve yatırım tavsiyesi değildir.</p>'}
+ const A=ritems();if(id){const it=A.find(x=>x.id===decodeURIComponent(id));if(it)return radarDetail(it,A)}
+ const f=ui.rf||'',L=f?A.filter(x=>x.kind===f):A
+ return div('pair rhead','<p class="lead">Kripto gündemini ve sektörleri öğrenmek için günlük derleme. Botların kararını etkilemez.</p>'+div('tabs',map([['','Tümü'],['gundem','Gündem'],['sektor','Sektörler'],['kavram','Kavramlar']],([k,t])=>'<a href="#radar" data-rf="'+k+'" class="'+(f===k?'on':'')+'">'+t+'</a>')))
+  +(L.length?'<div class="rgrid">'+map(L.slice(0,60),rcard)+'</div>':box(empty('Bu türde henüz içerik yok.')))
+  +((R.watch||[]).length?box(pair(h('İzleme listesi'),tag(R.watch.length+' proje','gray'))+div('wgrid',map(R.watch.slice(0,8),w=>div('',line('<b>'+esc(w.symbol)+'</b>'+sm(esc(w.name)+' · '+esc(w.sector||'')),w.in_bots?tag('Botlarda'):tag('Yalnızca izleniyor','gray'))+(w.note?'<p class="why">'+esc(w.note)+'</p>':''))))
+    +'<p class="note">Bir projenin botlara girmesi için en az bir yıllık fiyat geçmişi, yeterli işlem hacmi ve geçmiş test gerekir. Bu liste karar değildir.</p>'):'')
+  +'<p class="note">Bu sayfa öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Görseller çizimdir. Yatırım tavsiyesi değildir.</p>'}
+// Fiyat grafiği: günlük kapanışlar, zaman çizelgesindeki olaylar numarayla işaretlenir.
+function evChart(coinId,days,marks){const K=(D.candles?.[coinId]?.['1d']||[]).slice(-(days||60));if(K.length<5)return ''
+ const id='ch'+(++chartN);CH[id]={ev:{marks:marks||[]},series:[{name:coinId,color:'#0A9A75',pts:K.map(k=>[k[0]*1000,k[4]])}],opt:{fmt:v=>price(v)+' $',day:1}};return '<div class="chartbox" id="'+id+'">'+lineSvg(id)+'</div>'}
+function evSvg(id){const c=CH[id],P=c.series[0].pts,w=mobile()?320:730,H=mobile()?170:230,L=w-54,t0=P[0][0],t1=P[P.length-1][0],vs=P.map(p=>p[1])
+ let lo=Math.min(...vs),hi=Math.max(...vs);const raw=(hi-lo)/4||1,mag=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].map(q=>q*mag).find(q=>(hi-lo)/q<=4.5)||raw;lo-=(hi-lo)*.08;const top=hi+(hi-lo)*.16
+ const x=t=>3+(t-t0)/Math.max(t1-t0,36e5)*(L-8),y=v=>16+H*(top-v)/(top-lo)
+ let out='<svg class=chart viewBox="0 0 '+w+' '+(H+52)+'" font-size="11" fill="#657974" role="img" aria-label="'+esc(c.series[0].name)+' fiyat grafiği"><defs><linearGradient id="g'+id+'" x2="0" y2="1"><stop stop-color="#0A9A75" stop-opacity=".16"/><stop offset="1" stop-color="#0A9A75" stop-opacity="0"/></linearGradient></defs>'
+ for(let t=Math.ceil(lo/step)*step;t<=hi+1e-9;t+=step)out+='<path d="M3 '+y(t).toFixed(1)+'h'+(L-5)+'" stroke="#dee7e3" stroke-dasharray="4 4"/><text x="'+w+'" y="'+(y(t)+4).toFixed(1)+'" text-anchor="end">'+price(t)+'</text>'
+ out+=map([0,1,2,3],i=>{const t=t0+(t1-t0)*i/3;return '<text x="'+x(t).toFixed(1)+'" y="'+(H+46)+'" text-anchor="'+['start','middle','middle','end'][i]+'">'+fmtD(t)+'</text>'})
+ const d='M'+map(P,p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)+' '),e=P[P.length-1]
+ out+='<path d="'+d+'L'+x(e[0]).toFixed(1)+' '+(H+18)+'H'+x(t0).toFixed(1)+'Z" fill="url(#g'+id+')"/><path d="'+d+'" fill="none" stroke="#0A9A75" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+x(e[0]).toFixed(1)+'" cy="'+y(e[1]).toFixed(1)+'" r="4" fill="#0A9A75" stroke="white"/>'
+ let lastX=-99;c.ev.marks.forEach((m,i)=>{const t=ts(m.date);if(t<t0||t>t1)return;const p=P.filter(q=>q[0]<=t+864e5-1).pop()||P[0],X=x(p[0]).toFixed(1),LX=Math.max(+X,lastX+23).toFixed(1);lastX=+LX;out+='<path d="M'+X+' 26V'+(H+18)+'" stroke="#0B2924" stroke-dasharray="3 4" opacity=".55"/><circle cx="'+X+'" cy="'+y(p[1]).toFixed(1)+'" r="4.5" fill="white" stroke="#0B2924" stroke-width="2"/><circle cx="'+LX+'" cy="16" r="10" fill="#0B2924"/><text x="'+LX+'" y="20" text-anchor="middle" fill="white" font-weight="700">'+(i+1)+'</text>'})
+ c.geo={w,H,L,t0,t1,x}
+ return out+'<path class="cross" d="M0 30V'+(H+18)+'" stroke="#9fb1ab" visibility="hidden"/></svg><div class="tip"></div>'}
+function hbars(ch){const B=(ch.bars||[]).filter(b=>typeof b.value==='number').slice(0,8);if(!B.length)return ''
+ const neg=Math.max(0,...B.map(b=>-b.value)),posm=Math.max(0,...B.map(b=>b.value)),tot=(neg+posm)||1,z=neg/tot*100
+ return '<div class="hbars">'+(ch.title?'<h3>'+esc(ch.title)+'</h3>':'')+map(B,b=>{const wd=Math.abs(b.value)/tot*100;return '<div class="hb"><span>'+esc(b.label)+'</span><div class="track"><i style="left:'+(b.value<0?z-wd:z).toFixed(1)+'%;width:'+Math.max(wd,.6).toFixed(1)+'%;background:'+(b.value<0?'#C23D50':'#0A9A75')+';border-radius:'+(b.value<0?'4px 0 0 4px':'0 4px 4px 0')+'"></i>'+(neg?'<u style="left:'+z.toFixed(1)+'%"></u>':'')+'</div><b>'+(b.value<0?'−':neg?'+':'')+Math.abs(b.value).toLocaleString('tr-TR',{maximumFractionDigits:2})+(ch.unit?' '+esc(ch.unit):'')+'</b></div>'})+(ch.note?'<p class="note">'+esc(ch.note)+'</p>':'')+'</div>'}
+const flowBox=F=>'<ol class="flow">'+map(F.slice(0,5),(s,i)=>'<li><span>'+(i+1)+'</span><b>'+esc(s.title)+'</b><p>'+esc(s.text||'')+'</p></li>')+'</ol>'
+function spark(c){const K=(D.candles?.[c]?.['1d']||[]).slice(-30);if(K.length<5)return sm('Panelde fiyat verisi yok');const v=K.map(k=>k[4]),lo=Math.min(...v),hi=Math.max(...v),ch=v[v.length-1]/v[0]-1
+ return '<span class="sparkw"><svg width="92" height="28" viewBox="0 0 92 28" aria-hidden="true"><path d="M'+map(v,(q,i)=>(2+i*88/(v.length-1)).toFixed(1)+','+(25-(q-lo)/((hi-lo)||1)*22).toFixed(1)+' ')+'" fill="none" stroke="'+(ch<0?'#C23D50':'#0A9A75')+'" stroke-width="1.8" stroke-linejoin="round"/></svg><b class="'+cls(ch)+'">'+pct(ch)+'</b>'+sm('30 gün')+'</span>'}
+function radarDetail(it,A){const i=A.indexOf(it),prev=A[i+1],next=A[i-1],T=(it.timeline||[]).slice(0,6),ch=it.price&&D.candles?.[it.price.coin]?evChart(it.price.coin,it.price.days,T):''
+ const sec=(t,c,k='')=>c?box(h(t)+c,k):''
+ return div('rback',link('radar','Tüm radar içerikleri'))
+  +div('rhero',div('',tag(KIND[it.kind]||'Radar')+'<h2 class="rtitle">'+esc(it.title)+'</h2><p>'+esc(it.summary||it.sub||'')+'</p>'+sm(fmtD(ts(it.date),{day:'numeric',month:'long',year:'numeric'})))+cover(it,.62))
+  +((it.body||[]).length||it.why?box(map((it.body||[]).slice(0,6),p=>'<p class="para">'+esc(p)+'</p>')+(it.why?'<div class="learnbox">'+sm('Öğrenilecek şey')+'<p>'+esc(it.why)+'</p></div>':'')):'')
+  +(it.cols?box(div('three learn',div('',sm('Ne yapar')+'<p>'+esc(it.cols.what)+'</p>')+div('',sm('Şu an ne oluyor')+'<p>'+esc(it.cols.now)+'</p>')+div('',sm('Riskler')+'<p>'+esc(it.cols.risk)+'</p>'))):'')
+  +sec('Nasıl çalışır?',(it.flow||[]).length?flowBox(it.flow):'')
+  +(ch||T.length?box(h(ch?esc(it.price.coin)+' fiyatı ve olaylar':'Zaman çizelgesi')+div(ch&&T.length?'evgrid':'',ch+(T.length?'<ol class="tl">'+map(T,(t,j)=>'<li><span>'+(j+1)+'</span><div>'+sm(fmtD(ts(t.date)))+'<b>'+esc(t.title)+'</b><p>'+esc(t.text||'')+'</p></div></li>')+'</ol>':''))):'')
+  +sec('Rakamlarla',it.chart?hbars(it.chart):'')
+  +((it.views||[]).length?box(h('Kim ne diyor?')+div('grid views',map(it.views.slice(0,4),v=>div('view',sm(esc(v.who))+'<p>'+esc(v.text)+'</p>')))):'')
+  +((it.metrics||[]).length?box(h('Hangi göstergelere bakılır?')+map(it.metrics.slice(0,5),m=>line('<b>'+esc(m.name)+'</b>','')+'<p class="why">'+esc(m.text)+'</p>')):'')
+  +((it.coins||[]).length?box(h('Bu alandaki örnek projeler')+map(it.coins.slice(0,6),c=>line('<b>'+esc(c.symbol)+'</b>'+sm(esc(c.name)),spark(c.symbol))+(c.note?'<p class="why">'+esc(c.note)+'</p>':''))+'<p class="note">Örnekler konuyu anlatmak içindir, öneri değildir.</p>'):'')
+  +(srcs(it.sources)?box(srcs(it.sources),'srcbox'):'')
+  +(prev||next?div('grid rnav',(next?'<a class="rcard mini" href="#radar/'+encodeURIComponent(next.id)+'">'+sm('Daha yeni')+'<b>'+esc(next.title)+'</b></a>':'<span></span>')+(prev?'<a class="rcard mini right" href="#radar/'+encodeURIComponent(prev.id)+'">'+sm('Daha eski')+'<b>'+esc(prev.title)+'</b></a>':'')):'')
+  +'<p class="note">Bu içerik öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Yatırım tavsiyesi değildir.</p>'}
 function transactions(f){
  const all=D.trades.filter(t=>BOTS[t.pid]),L=all.filter(t=>!f||(f==='al'?t.side==='AL':t.side!=='AL')),cl=D.closed.filter(c=>BOTS[c.pid]),wins=cl.filter(c=>c.pnl>0).length,net=cl.reduce((a,c)=>a+c.pnl,0),cost=all.reduce((a,t)=>a+(t.cost||0),0)
  return box(div('four',metric('Toplam işlem',nf(all.length))+metric('Kapanan işlem',nf(cl.length),cl.length?wins+' kârlı':'')+metric('Kapananların sonucu',cl.length?money(net):'–','',cl.length?cls(net):'')+metric('Komisyon ve kayma',usd(cost,2))))
@@ -292,21 +371,21 @@ function library(){
    +(dec.length?box(h('Son ajan kararları')+map(dec.slice(0,6),d=>line(coin(d.coin)+sm(when(d.t)),tag({onay:'Onay',yarim:'Yarıya indirdi',ret:'Ret'}[d.decision]||esc(d.decision),d.decision==='onay'?'':d.decision==='ret'?'red':'gray'))+(d.why?'<p class="why">'+esc(d.why)+'</p>':''))):'')))}
 
 /* ---------- yönlendirme ---------- */
-const NAV=[['','Panel',0],['botlar','Botlar',1],['piyasa','Piyasa',2],['islemler','İşlemler',3],['rehber','Rehber',4]]
-const GROUP={'':'',botlar:'botlar',varliklar:'botlar',bot:'botlar',piyasa:'piyasa',sinyaller:'piyasa',radar:'piyasa',islemler:'islemler',rehber:'rehber',stratejiler:'rehber',nasil:'rehber'}
+const NAV=[['','Panel',0],['radar','Sektör radarı',RI],['botlar','Botlar',1],['piyasa','Piyasa',2],['islemler','İşlemler',3],['rehber','Rehber',4]]
+const GROUP={'':'',botlar:'botlar',varliklar:'botlar',bot:'botlar',piyasa:'piyasa',sinyaller:'piyasa',radar:'radar',islemler:'islemler',rehber:'rehber',stratejiler:'rehber',nasil:'rehber'}
 let lastPage=null
 function render(){
  if(!D)return
  let [pg='',arg]=location.hash.slice(1).split('/');if(pg==='nasil')pg='rehber';if(!(pg in GROUP))pg=''
  const age=(Date.now()-Date.parse(D.updated))/36e5,upd=fmtDT(Date.parse(D.updated))
- document.querySelector('header').innerHTML=div('wrap','<a class=brand href="#" aria-label="AgentX ana sayfa">'+logo+'</a><nav aria-label="Ana menü">'+map(NAV,([hh,t,i])=>'<a class="'+(GROUP[pg]===hh?'on':'')+'" href="#'+hh+'"'+(GROUP[pg]===hh?' aria-current="page"':'')+'>'+icon(i)+t+'</a>')+'</nav>'
+ document.querySelector('header').innerHTML=div('wrap','<a class=brand href="#" aria-label="AgentX ana sayfa">'+logo+'</a><nav aria-label="Ana menü">'+map(NAV,([hh,t,i])=>'<a class="'+(GROUP[pg]===hh?'on':'')+'" href="#'+hh+'"'+(GROUP[pg]===hh?' aria-current="page"':'')+'>'+icon(i)+t+'</a>')+'</nav><button class="burger" type="button" aria-label="Menü" aria-expanded="'+document.body.classList.contains('menu')+'">'+icon(RI+1,22)+'</button>'
   +div('sidefoot',(age>9?tag(dot('#C23D50')+'Veri gecikti','red'):tag(dot('#00a675')+'Sanal portföy'))+sm('Güncelleme · '+upd)))
  const p=pg==='bot'?byId(arg):null
  const title={'':'Genel bakış',botlar:'Botlar',varliklar:'Varlık dağılımı',bot:'Bot detayı',piyasa:'Piyasa',sinyaller:'Sinyal takibi',radar:'Sektör radarı',islemler:'İşlemler',rehber:'Nasıl çalışır?',stratejiler:'Strateji rehberi'}[pg]
  const nT=D.trades.filter(t=>BOTS[t.pid]),nB=new Set(nT.map(t=>t.pid)).size
- const action={'':row(icon(12,16)+sm(fmtD(Date.parse(D.updated),{day:'numeric',month:'short',year:'numeric'})+' · '+fmtD(Date.parse(D.updated),{hour:'2-digit',minute:'2-digit'}))),botlar:botnav('botlar'),varliklar:botnav('varliklar'),bot:link('botlar','Botlar'),piyasa:marketnav('piyasa'),sinyaller:marketnav('sinyaller'),radar:marketnav('radar'),islemler:sm(nf(nT.length)+' işlem · '+nB+' bot'),rehber:guidenav('rehber'),stratejiler:guidenav('stratejiler')}[pg]
+ const action={'':row(icon(12,16)+sm(fmtD(Date.parse(D.updated),{day:'numeric',month:'short',year:'numeric'})+' · '+fmtD(Date.parse(D.updated),{hour:'2-digit',minute:'2-digit'}))),botlar:botnav('botlar'),varliklar:botnav('varliklar'),bot:link('botlar','Botlar'),piyasa:marketnav('piyasa'),sinyaller:marketnav('sinyaller'),radar:'',islemler:sm(nf(nT.length)+' işlem · '+nB+' bot'),rehber:guidenav('rehber'),stratejiler:guidenav('stratejiler')}[pg]
  chartN=0
- const content={'':panel,botlar:botsPage,varliklar:assets,bot:()=>botDetail(arg),piyasa:()=>market(arg),sinyaller:signals,radar,islemler:()=>transactions(arg==='al'||arg==='sat'?arg:''),rehber:learn,stratejiler:library}[pg]()
+ const content={'':()=>panel()+radarTeaser(),botlar:botsPage,varliklar:assets,bot:()=>botDetail(arg),piyasa:()=>market(arg),sinyaller:signals,radar:()=>radar(arg),islemler:()=>transactions(arg==='al'||arg==='sat'?arg:''),rehber:learn,stratejiler:library}[pg]()
  document.title=(pg===''?'':(p&&BOTS[arg]?BOTS[arg][0]:title)+' · ')+'AgentX · Sanal portföy'
  document.querySelector('main').innerHTML=pair('<h1>'+title+'</h1>',action,'title '+(['botlar','varliklar','piyasa','sinyaller','radar','rehber','stratejiler'].includes(pg)?'mobileStack':''))+div('stack',content)
   +'<footer>Sanal portföy · Son güncelleme '+upd+' · Fiyatlar Binance\'ten alınır. Gerçek emir gönderilmez; sonuçlar yatırım tavsiyesi değildir.</footer>'
@@ -316,13 +395,15 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a');if(!a)return
  if(a.dataset.iv){e.preventDefault();ui.iv=a.dataset.iv;render()}
  else if('sig' in a.dataset){e.preventDefault();ui.sigAll=!ui.sigAll;render()}
+ else if('rf' in a.dataset){e.preventDefault();ui.rf=a.dataset.rf;document.body.classList.remove('menu');if(location.hash!=='#radar')location.hash='radar';else render()}
  else if('more' in a.dataset){e.preventDefault();ui.shown+=60;render()}})
-onhashchange=render
+onhashchange=()=>{document.body.classList.remove('menu');render()}
+document.addEventListener('click',e=>{const b=e.target.closest('.burger');if(b){const on=document.body.classList.toggle('menu');b.setAttribute('aria-expanded',on)}else if(!e.target.closest('nav')||e.target.closest('nav a'))document.body.classList.remove('menu')})
 let rz,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(render,150)})
 document.fonts?.ready.then(()=>D&&render())
 const SRC=new URLSearchParams(location.search).get('veri')
 async function load(){
- fetch('radar.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){R=j;if(D&&location.hash.slice(1)==='radar')render()}}).catch(()=>{})
+ fetch('radar.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){R=j;if(D&&(location.hash.slice(1).split('/')[0]==='radar'||location.hash.length<2))render()}}).catch(()=>{})
  try{const r=await fetch((SRC&&/^[\w.-]+\.json$/.test(SRC)?SRC:'data.json')+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();render()}
  catch(e){if(!D)document.querySelector('main').innerHTML=pair('<h1>Genel bakış</h1>','','title')+box(empty('Veri yüklenemedi. Sayfayı birkaç dakika sonra yenile.'))}}
 load();setInterval(load,10*60*1000)

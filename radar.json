@@ -1,13 +1,54 @@
 {
- "updated": "2026-12-22T01:45:00Z",
- "date": "2026-12-22",
- "headline": "Kuantum korkusu ve fon çıkışları: piyasa neden düştü?",
- "summary": "Aralık başındaki sert düşüşün arkasında iki şey var: Bitcoin'in şifrelemesine yönelik kuantum bilgisayar korkusu ve ABD'deki Bitcoin fonlarından süren para çıkışı. Aynı dönemde gerçek varlıkların blokzincire taşınması (RWA) büyümeye devam etti.",
- "agenda": [
+ "updated": "2026-12-22T01:50:00Z",
+ "items": [
   {
-   "title": "Kuantum paniği",
-   "text": "2 Aralık'ta ABD kurumları, şifreleme sistemlerinin kuantum bilgisayarlara dayanıklı yöntemlere daha hızlı geçmesini istedi. Çağrı Bitcoin'e özel değildi, ama ertesi gün Bitcoin tek günde yüzde 10'dan fazla düşüp 50 bin dolar civarına indi. Bugün Bitcoin'in şifrelemesini kırabilecek bir kuantum bilgisayar yok. Uzmanların ortak görüşü, bunun acil değil ama şimdiden hazırlık isteyen uzun vadeli bir risk olduğu.",
-   "why": "Öğrenilecek şey: piyasa, gerçekleşmemiş bir riski de fiyatlar. Korku tek başına sert düşüş yaratabilir.",
+   "id": "2026-12-22-kuantum-panigi",
+   "date": "2026-12-22",
+   "kind": "gundem",
+   "title": "Kuantum paniği: Bitcoin neden bir günde çöktü?",
+   "sub": "Gerçekleşmemiş bir risk fiyatı nasıl düşürür",
+   "cover": {
+    "motif": "halka",
+    "tone": "koyu"
+   },
+   "summary": "Aralık başında Bitcoin'in şifrelemesine yönelik kuantum bilgisayar korkusu sert bir satış dalgası yarattı. Ortada bir saldırı yoktu; düşüşü yaratan korkunun kendisiydi.",
+   "body": [
+    "Bitcoin'de paranın sahibi olduğunu kanıtlayan şey bir şifreleme anahtarıdır. Yeterince güçlü bir kuantum bilgisayar, kuramsal olarak açık anahtardan gizli anahtarı hesaplayabilir. Bugün bunu yapabilecek bir makine yok.",
+    "2 Aralık'ta ABD kurumları, bütün kuruluşların kuantuma dayanıklı şifreleme yöntemlerine daha hızlı geçmesini istedi. Çağrı Bitcoin'e özel değildi, ama piyasa bunu Bitcoin için bir tehdit olarak okudu.",
+    "Düşüşün bu kadar sert olmasının ikinci nedeni zamanlamaydı: Bitcoin fonlarından günlerdir para çıkıyordu ve piyasada kaldıraçlı işlem çoktu. Alıcı azken gelen kötü haber, zincirleme zorunlu satışlara yol açtı."
+   ],
+   "why": "Piyasa, gerçekleşmemiş bir riski de fiyatlar. Bir haberin etkisi, haberin kendisi kadar piyasanın o andaki durumuna (alıcı var mı, kaldıraç yüksek mi) bağlıdır.",
+   "price": {
+    "coin": "BTC",
+    "days": 45
+   },
+   "timeline": [
+    {
+     "date": "2026-12-02",
+     "title": "ABD kurumlarından çağrı",
+     "text": "Kuantuma dayanıklı şifrelemeye geçişin hızlandırılması istendi. Bitcoin 59 bin dolar civarındaydı."
+    },
+    {
+     "date": "2026-12-03",
+     "title": "Sert satış",
+     "text": "Bitcoin tek günde yüzde 10'dan fazla düşüp 50 bin dolar civarına indi. Bir saat içinde yaklaşık 1 milyar dolarlık kaldıraçlı pozisyon zorla kapatıldı."
+    },
+    {
+     "date": "2026-12-13",
+     "title": "Kısmi toparlanma",
+     "text": "Fiyat dipten bir miktar toparlandı, ama Bitcoin yıl başına göre hâlâ yüzde 45'ten fazla aşağıda."
+    }
+   ],
+   "views": [
+    {
+     "who": "Sakin olun diyenler",
+     "text": "Bitwise ve Strategy yöneticilerine göre bu bir panik. Kripto sektörü yeni şifrelemeye geleneksel finanstan daha hızlı geçebilir; aceleyle yapılan değişiklik ise yeni açıklar doğurabilir."
+    },
+    {
+     "who": "Ciddiye alın diyenler",
+     "text": "Glassnode'un Mayıs 2026 araştırmasına göre Bitcoin arzının yaklaşık yüzde 30'unda açık anahtar zincirde görünür durumda. Bu adresler, kuantum riski gerçekleşirse ilk hedef olur; hazırlık yıllar sürebilir."
+    }
+   ],
    "sources": [
     {
      "title": "Bleap: Kuantum korkusu nedir?",
@@ -20,13 +61,46 @@
     {
      "title": "Cryptopolitan: Bitwise ve Strategy sakinlik çağrısı",
      "url": "https://cryptopolitan.com/bitwise-strategy-bitcoin-quantum-sell-off"
+    },
+    {
+     "title": "Beinsure: 3 Aralık düşüşü",
+     "url": "https://beinsure.com/news/why-is-bitcoin-crashing-today-could-quantum-computers-hack-btc/"
     }
    ]
   },
   {
+   "id": "2026-12-22-etf-cikislari",
+   "date": "2026-12-22",
+   "kind": "gundem",
    "title": "Bitcoin fonlarından para çıkışı",
-   "text": "ABD'deki spot Bitcoin ETF'lerinden 2026'da net 7,55 milyar dolar çıktı; bunun 6,2 milyar doları yalnızca Kasım ayında gerçekleşti. Fonların toplam varlığı yarıdan fazla küçüldü. Yine de fonlar, zirvede topladıkları paranın büyük kısmını hâlâ elinde tutuyor.",
-   "why": "Öğrenilecek şey: bu fonlar kurumsal ilginin göstergesi sayılır. Çıkış sürerken piyasada alıcı az olur ve düşüşler derinleşir.",
+   "sub": "Kurumsal para neden önemli",
+   "cover": {
+    "motif": "sutun",
+    "tone": "turuncu",
+    "dir": "asagi"
+   },
+   "summary": "ABD'deki spot Bitcoin fonlarından 2026'da net 7,55 milyar dolar çıktı. Çıkışın çok büyük kısmı tek bir ayda, Kasım'da gerçekleşti.",
+   "body": [
+    "Spot Bitcoin ETF'i, borsada hisse gibi alınıp satılan ve arkasında gerçek Bitcoin tutan bir fondur. Kurumlar ve bireysel yatırımcılar Bitcoin'i doğrudan almak yerine bu fonların payını alır.",
+    "Fona para girdiğinde fon Bitcoin satın alır; para çıktığında Bitcoin satar. Bu yüzden fon akışları, büyük yatırımcıların ne yaptığını gösteren en açık verilerden biridir.",
+    "2026'da yön tersine döndü. Yine de fonlar, önceki yıllarda topladıkları paranın büyük kısmını hâlâ elinde tutuyor; yani çıkış var ama toplu bir kaçış yok."
+   ],
+   "why": "Fon çıkışı sürerken piyasada doğal alıcı azalır ve kötü haberler fiyatı daha sert düşürür. Tek günlük rakama değil, haftalık ve aylık eğilime bakılır.",
+   "chart": {
+    "title": "2026 net çıkışın dağılımı",
+    "unit": "milyar $",
+    "bars": [
+     {
+      "label": "Kasım ayı",
+      "value": 6.2
+     },
+     {
+      "label": "Yılın geri kalanı",
+      "value": 1.35
+     }
+    ],
+    "note": "Aralık başı itibarıyla toplam 7,55 milyar dolar net çıkış. Kaynak: Crypto Briefing."
+   },
    "sources": [
     {
      "title": "Crypto Briefing: 2026'da 7,55 milyar dolar net çıkış",
@@ -37,14 +111,70 @@
      "url": "https://cryptobriefing.com/spot-bitcoin-etfs-inflows-despite-price-drop/"
     }
    ]
-  }
- ],
- "sectors": [
+  },
   {
-   "name": "Gerçek dünya varlıkları (RWA)",
-   "what": "Tahvil, fon, altın ya da hisse gibi geleneksel varlıkların blokzincir üzerinde token olarak temsil edilmesi. Tokenı tutan kişi varlığın payını tutmuş olur; alım satım günün her saati ve daha az aracıyla yapılabilir.",
-   "now": "Piyasa düşerken bu alan büyüdü. Birdeye'ın yıl sonu raporuna göre stablecoin hariç tokenlaştırılmış varlıklar 2026'da yüzde 42 artarak 50,4 milyar dolara ulaştı; tokenlaştırılmış hisse arzı yaklaşık yedi katına çıktı. RedStone farklı bir ölçümle yıllık büyümeyi yüzde 66 olarak veriyor. Rakamlar kaynağa göre değişiyor, ama yön aynı.",
-   "risk": "Sektörün büyümesi, sektör coinlerinin yükseleceği anlamına gelmez. Kazancın bir kısmı varlığı çıkaran büyük finans kurumlarında ve altyapı şirketlerinde kalıyor. RedStone'a göre tokenlaştırılmış varlıkların yalnızca yüzde 6,3'ü kripto finans uygulamalarında teminat olarak kullanılıyor. Düzenleme değişiklikleri de ayrı bir risk.",
+   "id": "2026-12-22-rwa",
+   "date": "2026-12-22",
+   "kind": "sektor",
+   "title": "Gerçek dünya varlıkları (RWA)",
+   "sub": "Tahvil, fon ve hisseler blokzincire taşınıyor",
+   "cover": {
+    "motif": "katman",
+    "tone": "nane"
+   },
+   "summary": "Geleneksel varlıkların token olarak blokzincirde temsil edilmesi. Piyasa düşerken büyüyen ender alanlardan biri.",
+   "cols": {
+    "what": "Tahvil, fon, altın ya da hisse gibi varlıklar blokzincir üzerinde token olarak temsil edilir. Tokenı tutan kişi varlığın payını tutmuş olur; alım satım günün her saati ve daha az aracıyla yapılabilir.",
+    "now": "Birdeye'ın yıl sonu raporuna göre stablecoin hariç tokenlaştırılmış varlıklar 2026'da yüzde 42 artarak 50,4 milyar dolara ulaştı; tokenlaştırılmış hisse arzı yaklaşık yedi katına çıktı. RedStone farklı bir ölçümle büyümeyi yüzde 66 olarak veriyor.",
+    "risk": "Sektörün büyümesi, sektör coinlerinin yükseleceği anlamına gelmez. Kazancın bir kısmı varlığı çıkaran büyük finans kurumlarında kalıyor. Düzenleme değişiklikleri ve varlığı saklayan kuruma güven ayrı risklerdir."
+   },
+   "flow": [
+    {
+     "title": "Varlık saklanır",
+     "text": "Tahvil ya da fon payı, lisanslı bir saklama kuruluşunda tutulur."
+    },
+    {
+     "title": "Token çıkarılır",
+     "text": "İhraççı, bu varlığı temsil eden tokenı blokzincirde oluşturur."
+    },
+    {
+     "title": "Fiyat zincire taşınır",
+     "text": "Oracle adı verilen veri sağlayıcılar varlığın güncel değerini zincire yazar."
+    },
+    {
+     "title": "Yatırımcı kullanır",
+     "text": "Token cüzdanda tutulur, alınıp satılır ya da kripto finans uygulamalarında teminat gösterilir."
+    }
+   ],
+   "chart": {
+    "title": "2026'da değişim",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Tokenlaştırılmış varlıklar",
+      "value": 66
+     },
+     {
+      "label": "Bitcoin",
+      "value": -32
+     }
+    ],
+    "note": "RedStone raporundaki karşılaştırma. Ölçüm dönemi ve yöntemi kaynağa göre değişir; Birdeye aynı büyümeyi yüzde 42 olarak veriyor."
+   },
+   "metrics": [
+    {
+     "name": "Zincirdeki toplam değer",
+     "text": "Tokenlaştırılmış varlıkların dolar karşılığı. Sektörün büyüyüp büyümediğini gösteren ana ölçü."
+    },
+    {
+     "name": "Varlık türü dağılımı",
+     "text": "Büyümenin fonlardan mı, emtiadan mı, hisselerden mi geldiği. Tek bir türe bağımlılık kırılganlık demektir."
+    },
+    {
+     "name": "Teminat olarak kullanım",
+     "text": "RedStone'a göre bu varlıkların yalnızca yüzde 6,3'ü kripto finans uygulamalarında teminat. Oran düşükse varlık zincirde duruyor ama kullanılmıyor demektir."
+    }
+   ],
    "coins": [
     {
      "symbol": "ONDO",
@@ -54,7 +184,7 @@
     {
      "symbol": "LINK",
      "name": "Chainlink",
-     "note": "bu ürünlere fiyat verisi sağlayan altyapı"
+     "note": "fiyat verisi sağlayan oracle altyapısı"
     }
    ],
    "sources": [
@@ -71,12 +201,40 @@
      "url": "https://www.fxstreet.com/cryptocurrencies/news/rwa-tokenization-who-is-making-money-and-which-crypto-projects-stand-to-gain-202612151217"
     }
    ]
+  },
+  {
+   "id": "2026-12-22-etf-net-akisi",
+   "date": "2026-12-22",
+   "kind": "kavram",
+   "title": "ETF net akışı nedir?",
+   "sub": "Bir fona giren ve çıkan paranın farkı",
+   "cover": {
+    "motif": "dalga",
+    "tone": "mavi"
+   },
+   "summary": "Bir fona bir günde giren para ile çıkan paranın farkı. Kurumsal ilginin yönünü gösterir.",
+   "body": [
+    "Net akış pozitifse fona giren para çıkandan fazladır; negatifse tersidir. Spot Bitcoin fonlarında bu fark doğrudan Bitcoin alımına ya da satımına dönüşür.",
+    "Tek günlük rakam yanıltıcı olabilir: büyük bir yatırımcının tek işlemi günü tek başına belirleyebilir. Bu yüzden haftalık ve aylık toplamlara bakmak daha sağlıklıdır."
+   ],
+   "flow": [
+    {
+     "title": "Yatırımcı fon payı alır",
+     "text": "Fona yeni para girer."
+    },
+    {
+     "title": "Fon Bitcoin satın alır",
+     "text": "Payların arkasında gerçek Bitcoin tutulması gerekir."
+    },
+    {
+     "title": "Piyasada alım baskısı oluşur",
+     "text": "Çıkışta zincir tersine işler ve satış baskısı doğar."
+    }
+   ],
+   "why": "Net akış bir sonuç göstergesidir: neyin olduğunu söyler, neyin olacağını söylemez.",
+   "sources": []
   }
  ],
- "term": {
-  "name": "ETF net akışı",
-  "text": "Bir fona bir günde giren para ile çıkan paranın farkı. Net giriş varsa fon yeni Bitcoin almak zorundadır, bu da alım baskısı yaratır. Net çıkış varsa fon Bitcoin satar. Tek günlük rakam yanıltıcı olabilir; haftalık ve aylık eğilime bakmak daha sağlıklıdır."
- },
  "watch": [
   {
    "symbol": "ONDO",
@@ -92,6 +250,5 @@
    "in_bots": true,
    "note": "Popüler coin botları zaten izliyor."
   }
- ],
- "history": []
+ ]
 }
