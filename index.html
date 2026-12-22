@@ -28,6 +28,7 @@ header .wrap>.sidefoot{display:flex;align-items:center;gap:10px}
 .wrapt{flex-wrap:wrap;width:auto}.wrapl{flex-wrap:wrap;gap:8px 18px;justify-content:center}
 .chartbox{position:relative}
 .split>.stack{align-content:start}
+.ready{margin-top:22px}.ready .number{font-size:24px}.ready .bar{margin:10px 0 9px}
 .box[data-fit]{display:flex;flex-direction:column}.box[data-fit]>.chartbox{margin-top:auto}
 .tip{position:absolute;top:6px;display:none;pointer-events:none;z-index:2;background:#0B2924;color:#fff;border-radius:10px;padding:9px 11px;font-size:12px;white-space:nowrap}
 .tip small{color:#c0d9d0;margin-bottom:4px}.tip div{display:flex;align-items:center;gap:7px;line-height:1.7}.tip b{margin-left:auto;padding-left:14px}
@@ -48,6 +49,7 @@ summary>.pair{display:inline-flex;width:calc(100% - 22px);vertical-align:middle}
 }
 @media(max-width:1040px){
  header .sidefoot small{display:none}
+ .ready .metric+.metric{border-left:0;padding-left:0;border-top:1px solid #e4eae7;padding-top:14px}
  .hold{grid-template-columns:1fr auto}
  nav a.on{border-radius:12px}
  footer{padding-bottom:96px}
@@ -197,7 +199,17 @@ function panel(){
    +box(pair(h('Bot durumu'),link('botlar','Botlar'))+num(nb+' / '+S.length)+sm(nb?nb+' bot pozisyonda, '+(S.length-nb)+' bot nakitte':'Tüm botlar nakitte bekliyor')+bar(nb/S.length*100)))
   +div('split',box(pair(h('Getiri karşılaştırması'),sm(range(agg)))+legend([['#009873',S.length+' bot'],['#E99936','Bitcoin'],['#9583D9','5 varlık']])+lineChart(ser,{label:'Botların, Bitcoin\'in ve beş varlığın getirisi'}),'','data-fit="pOpen"')
    +box(pair(h('Açık pozisyonlar'),link('varliklar','Dağılım'))+(L.length?map(L.slice(0,5),o=>line(coin(o.coin,true),'<b>'+usd(o.value)+'</b>'+div(cls(o.ret),pct(o.ret))))+(L.length>5?sm('ve '+(L.length-5)+' varlık daha'):''):empty('Açık pozisyon yok. Bir bot alım yaptığında varlık burada görünür.')),'','id="pOpen"'))
-  +box(div('four',metric('Bitcoin al-tut',b?pct(b.ret):'–','',b?cls(b.ret):'')+metric('5 varlık al-tut',f?pct(f.ret):'–','',f?cls(f.ret):'')+metric('Açık pozisyonlar',usd(open))+metric('Toplam işlem',nf(trades))))}
+  +box(div('four',metric('Bitcoin al-tut',b?pct(b.ret):'–','',b?cls(b.ret):'')+metric('5 varlık al-tut',f?pct(f.ret):'–','',f?cls(f.ret):'')+metric('Açık pozisyonlar',usd(open))+metric('Toplam işlem',nf(trades))))
+  +ready()}
+// Gerçek paraya geçiş koşulları: ana bot 10 işlem kapatmalı, canlı düşüş test sınırını aşmamalı, emir altyapısı kurulmalı.
+const READY={closed:10,maxdd:-0.33,infra:false}
+function ready(){
+ const k=byId('kurallar'),n=D.closed.filter(c=>c.pid==='kurallar').length,dd=k?Math.min(k.maxdd,0):0,okN=n>=READY.closed,okD=okN&&dd>READY.maxdd,all=okN&&okD&&READY.infra,done=(okN?1:0)+(okD?1:0)+(READY.infra?1:0)
+ const item=(l,v,w,d,ok)=>div('metric',sm(l)+num(v)+bar(w,ok?'#0aaa80':'#9fb1ab')+sm(d))
+ return box(pair(h('Gerçek paraya hazırlık'),all?tag('Koşullar sağlandı'):tag(done+' / 3 koşul','gray'))+'<p>Bu panel sanal parayla çalışır. Üç koşul da sağlanmadan gerçek para kullanılmaz.</p>'
+  +div('three ready',item('Ana portföyün kapanan işlemi',n+' / '+READY.closed,n/READY.closed*100,'Strateji en az '+READY.closed+' işlem kapatmalı',okN)
+   +item('Ana portföyün en büyük düşüşü',pct(dd),Math.min(100,dd/READY.maxdd*100),'Sınır '+pct(READY.maxdd,0)+' · 10 işlem dolunca değerlendirilir',false)
+   +item('Emir altyapısı',READY.infra?'Kuruldu':'Kurulmadı',READY.infra?100:0,'Gerçek emir, günlük zarar sınırı, çift emir koruması',READY.infra)))}
 const botnav=n=>tabs([['botlar','Karşılaştırma'],['varliklar','Varlıklar']],n),marketnav=n=>tabs([['piyasa','Fiyat grafiği'],['sinyaller','Sinyal takibi']],n),guidenav=n=>tabs([['rehber','Temel bilgiler'],['stratejiler','Stratejiler ve maliyet']],n)
 const status=p=>busy(p)?tag(p.positions.length+' varlık'):tag('Nakitte','gray')
 function botsPage(){
