@@ -179,12 +179,14 @@
     {
      "symbol": "ONDO",
      "name": "Ondo Finance",
-     "note": "tokenlaştırılmış tahvil ve hisse ürünleri"
+     "note": "tokenlaştırılmış tahvil ve hisse ürünleri",
+     "cg": "ondo-finance"
     },
     {
      "symbol": "LINK",
      "name": "Chainlink",
-     "note": "fiyat verisi sağlayan oracle altyapısı"
+     "note": "fiyat verisi sağlayan oracle altyapısı",
+     "cg": "chainlink"
     }
    ],
    "sources": [
@@ -241,14 +243,16 @@
    "name": "Ondo Finance",
    "sector": "RWA",
    "in_bots": false,
-   "note": "Fiyat geçmişi ve işlem hacmi henüz kontrol edilmedi."
+   "note": "Fiyat geçmişi ve işlem hacmi henüz kontrol edilmedi.",
+   "cg": "ondo-finance"
   },
   {
    "symbol": "LINK",
    "name": "Chainlink",
    "sector": "RWA altyapısı",
    "in_bots": true,
-   "note": "Popüler coin botları zaten izliyor."
+   "note": "Popüler coin botları zaten izliyor.",
+   "cg": "chainlink"
   }
  ],
  "vision": {
