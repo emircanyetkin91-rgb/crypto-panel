@@ -86,7 +86,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cb.mid{display:flex;flex-direction:column;justify-content:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0;display:flex;flex-direction:column;box-shadow:var(--shadow);position:relative}
-.ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:13px 18px;border-bottom:1px solid var(--line2);min-height:54px}
+.ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:8px 18px;border-bottom:1px solid var(--line2);min-height:60px;box-sizing:border-box}
 .ch h2{font-size:14.5px;font-weight:700;margin:0;display:flex;align-items:center;gap:8px}
 .ch h2 .ico{width:16px;height:16px;color:var(--label)}
 .cb{padding:16px 18px;flex:1;min-width:0}
@@ -132,6 +132,8 @@ select{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);background
 .botr .nm{font-weight:700;display:flex;align-items:center;gap:8px;min-width:0}
 .botr .nm span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .botr .vv{text-align:right;font-weight:800}
+.botr{min-height:46px;box-sizing:border-box}
+.botr .st{font-size:12px;font-weight:700;color:var(--pos);white-space:nowrap}
 .botr .meta{grid-column:1;display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ink2)}
 .botr .rr{text-align:right;font-size:12.5px;font-weight:700}
 
@@ -738,7 +740,7 @@ function renderActiveBots() {
   const S = strat();
   $('botCount').textContent = `${S.length} bot · ${S.filter(busy).length} pozisyonda`;
   $('activeBots').replaceChildren(...S.map(p => el('a', {class: 'botr', href: '#bot/' + p.id},
-    el('div', {class: 'nm'}, dot(p.id), el('span', {}, p.label.replace(/ \((günlük|4 saatlik)\)$/, ''))), busy(p) ? chip(true, `${p.positions.length} coinde`) : el('span'), el('div', {class: 'vv n'}, usd(p.value)),
+    el('div', {class: 'nm'}, dot(p.id), el('span', {}, p.label.replace(/ \((günlük|4 saatlik)\)$/, ''))), el('span', {class: 'st'}, busy(p) ? `${p.positions.length} coinde` : ''), el('div', {class: 'vv n'}, usd(p.value)),
     el('div', {class: 'rr n ' + cls(p.ret)}, pct(p.ret)))));
 }
 
@@ -819,7 +821,13 @@ function renderRecent() {
 function lineChart(o = {}) {
   const host = $(o.host || 'chart'), tip = $(o.tip || 'tip'), legendEl = $(o.legend || 'legend'), only = o.ids, hid = only ? new Set() : hidden;
   host.querySelector('svg')?.remove();
-  const cw = Math.max(300, host.clientWidth - 20), W = cw, H = Math.round(Math.min(340, Math.max(250, cw * 0.42))), m = {l: 52, r: 14, t: 10, b: 28};
+  const cw = Math.max(300, host.clientWidth - 20), W = cw, m = {l: 52, r: 14, t: 10, b: 28};
+  let H = Math.round(Math.min(340, Math.max(250, cw * 0.42)));
+  const side = !only && innerWidth > 1060 && $('activeBots').closest('.card');
+  if (side) {            // yan yana düzen: grafik, bot listesinin doğal yüksekliğini doldurur
+    const natural = [...side.children].reduce((a, c) => a + c.offsetHeight, 0), head = host.closest('.card').querySelector('.ch').offsetHeight;
+    H = Math.round(Math.max(250, Math.min(620, o._H || natural - head - 76)));
+  }
   const all = D.portfolios.filter(p => !only || only.includes(p.id)).map(p => ({id: p.id, label: p.label, pts: p.series.map(([t, v]) => [ts(t), v * 100])}));
   if (only && only[0] !== 'altut_btc') {                 // bot sayfası: Bitcoin çizgisi botun başlangıcından ölçülür
     const t0 = startOf(byId(only[0]));
@@ -883,6 +891,10 @@ function lineChart(o = {}) {
     b.onclick = () => { if (hidden.has(q.id)) hidden.delete(q.id); else if (hidden.size < all.length - 1) hidden.add(q.id); lineChart(); };
     return b;
   }), rest ? moreL : '');
+  if (side && !o._adj) {        // açıklama satır sayısına göre son ayar: iki kartın altı tam aynı hizada
+    const sum = c => [...c.children].reduce((a, x) => a + x.offsetHeight, 0), diff = sum(side) - sum(host.closest('.card'));
+    if (Math.abs(diff) > 1) lineChart({...o, _H: H + diff, _adj: 1});
+  }
 }
 
 /* ---------- mum grafiği ---------- */
