@@ -49,6 +49,15 @@ header .wrap>.sidefoot{display:flex;align-items:center;gap:10px}
 .track{position:relative;height:22px}.track i{position:absolute;top:0;bottom:0}.track u{position:absolute;top:-4px;bottom:-4px;width:1px;background:#9fb1ab}
 .views{margin-top:14px;gap:18px}.view{background:#F3F6F5;border-radius:14px;padding:16px}.view p{margin-top:6px;font-size:14px}
 .sparkw{display:inline-flex;align-items:center;gap:10px}.rback{margin-bottom:-6px}.rnav{gap:18px}.rcard.mini{background:white;border:1px solid #dfe6e3;border-radius:16px;padding:16px 18px;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.rcard.mini.right{align-items:flex-end;text-align:right}
+.rdetail{display:contents}.rdetail .box h2{font-size:23px;color:var(--acc);letter-spacing:-.01em}
+.rcard.tc{border-radius:18px;padding:22px 22px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0 0 20px}.rcard.tc b{line-height:1.12;letter-spacing:-.025em;margin:34px 0 10px;font-weight:700}.rcard.tc p{font-size:14.5px;margin:0;opacity:.92}
+.tk{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:12.5px;font-weight:700}.tk i{font-style:normal;font-weight:400;opacity:.8}
+.rcard.tc:hover{filter:brightness(.97)}.rcard.tc:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}.tgrid .rcard.tc{margin:0}.tgrid .rcard.tc b{margin-top:22px}
+.rhero{display:block;border:0;padding:34px 36px 38px}.rhero .rtitle{font-size:48px;line-height:1.05;letter-spacing:-.035em;margin:44px 0 14px;max-width:18ch}.rhero p{font-size:18px;line-height:1.5;max-width:60ch;margin:0}
+.bodygrid{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:start}.bodygrid .learnbox{margin:0;position:sticky;top:20px}.bodyone .paras{columns:2;column-gap:40px}.bodyone .para{break-inside:avoid}.para{max-width:none;font-size:15.5px;color:#22382F}.learnbox{max-width:none}.learnbox small{color:var(--acc);font-weight:700}.learnbox p{font-size:17px;line-height:1.45;font-weight:700}
+@media(max-width:1040px){.rhero{padding:22px}.rhero .rtitle{font-size:32px;margin-top:28px}.rhero p{font-size:16px}.bodygrid{grid-template-columns:100%;gap:18px}.bodygrid .learnbox{position:static}.bodyone .paras{columns:1}}
+@media(max-width:700px){.tgrid{grid-template-columns:100%}.rcard.tc b{font-size:26px!important}}
 .burger{display:none}
 @media(max-width:1280px){.rgrid{columns:2}.rgrid.teaser{columns:3}}
 @media(max-width:1040px){
@@ -296,21 +305,14 @@ const srcs=L=>{const A=(L||[]).filter(x=>safeUrl(x.url)).slice(0,5);return A.len
 const KIND={gundem:'Gündem',sektor:'Sektör',kavram:'Kavram'}
 const TONE={koyu:['#0B2924','#75F5BF','#1F5246'],nane:['#CFF5E4','#0B2924','#86D9B6'],turuncu:['#FFF1DA','#AE6708','#F2C585'],mor:['#ECEBFE','#5347C4','#BDB6F1'],mavi:['#E5F0FF','#2F6CB0','#A9CAEC'],kum:['#E9EFEC','#0B2924','#BFCDC7']}
 function rng(s){let a=2166136261;for(const c of String(s))a=Math.imul(a^c.charCodeAt(0),16777619);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const MOTIF={
- dalga(w,h,r,[,ink]){let o='';const n=16,a=h*(.12+r()*.1),f=1.2+r()*1.2,p=r()*6;for(let i=0;i<n;i++){let d='';for(let x=-10;x<=w+10;x+=10)d+=(x<0?'M':'L')+x+' '+(h*.2+i*h*.045+Math.sin(x/w*Math.PI*f+p+i*.16)*a*(1-i/n*.5)).toFixed(1);o+='<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="1.6" opacity="'+(.25+i/n*.7).toFixed(2)+'"/>'}return o},
- ag(w,h,r,[bg,ink,soft]){const N=[];for(let i=0;i<11;i++)N.push([w*(.1+r()*.8),h*(.1+r()*.8),5+r()*9]);let o='';N.forEach((a,i)=>N.forEach((b,j)=>{if(j>i&&Math.hypot(a[0]-b[0],a[1]-b[1])<w*.36)o+='<path d="M'+a[0].toFixed(0)+' '+a[1].toFixed(0)+'L'+b[0].toFixed(0)+' '+b[1].toFixed(0)+'" stroke="'+soft+'" stroke-width="1.6"/>'}));return o+map(N,(n,i)=>'<circle cx="'+n[0].toFixed(0)+'" cy="'+n[1].toFixed(0)+'" r="'+n[2].toFixed(0)+'" fill="'+(i%3?bg:ink)+'" stroke="'+ink+'" stroke-width="2"/>')},
- halka(w,h,r,[bg,ink,soft]){const cx=w*(.4+r()*.2),cy=h*(.42+r()*.16);let o='';for(let i=0;i<5;i++){const rx=w*(.12+i*.09),ang=(r()*60-30).toFixed(0),t=r()*6.28,ry=rx*(.45+r()*.3);o+='<g transform="rotate('+ang+' '+cx.toFixed(0)+' '+cy.toFixed(0)+')"><ellipse cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" rx="'+rx.toFixed(0)+'" ry="'+ry.toFixed(0)+'" fill="none" stroke="'+(i%2?soft:ink)+'" stroke-width="1.8"/><circle cx="'+(cx+Math.cos(t)*rx).toFixed(0)+'" cy="'+(cy+Math.sin(t)*ry).toFixed(0)+'" r="6" fill="'+ink+'"/></g>'}return o+'<circle cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" r="'+(w*.045).toFixed(0)+'" fill="'+ink+'"/>'},
- blok(w,h,r,[bg,ink,soft]){const s=w*.2,n=4,x0=w*.12,y0=h*.5-s/2-(n-1)*h*.07;let o='',py=0;for(let i=0;i<n;i++){const x=x0+i*(w*.76-s)/(n-1),y=y0+i*h*.14*(r()>.5?1:.8);if(i)o+='<path d="M'+(x0+(i-1)*(w*.76-s)/(n-1)+s).toFixed(0)+' '+(py+s/2).toFixed(0)+'L'+x.toFixed(0)+' '+(y+s/2).toFixed(0)+'" stroke="'+ink+'" stroke-width="2" stroke-dasharray="5 5"/>';o+='<rect x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" width="'+s.toFixed(0)+'" height="'+s.toFixed(0)+'" rx="14" fill="'+(i===n-1?ink:bg)+'" stroke="'+ink+'" stroke-width="2"/><path d="M'+(x+s*.25).toFixed(0)+' '+(y+s*.38).toFixed(0)+'h'+(s*.5).toFixed(0)+'M'+(x+s*.25).toFixed(0)+' '+(y+s*.6).toFixed(0)+'h'+(s*.32).toFixed(0)+'" stroke="'+(i===n-1?bg:soft)+'" stroke-width="3" stroke-linecap="round"/>';py=y}return o},
- sutun(w,h,r,[bg,ink,soft],cv){const n=9,bw=w*.058,g=(w*.8-n*bw)/(n-1),q=r(),dir=cv?.dir==='asagi'?-1:cv?.dir==='yukari'?1:q>.5?1:-1;let o='',d='';for(let i=0;i<n;i++){const k=dir>0?i:n-1-i,bh=h*(.14+k/n*.42+r()*.12),x=w*.1+i*(bw+g),y=h*.84-bh;o+='<rect x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" width="'+bw.toFixed(0)+'" height="'+bh.toFixed(0)+'" rx="5" fill="'+(i===n-1?ink:soft)+'"/>';d+=(i?'L':'M')+(x+bw/2).toFixed(0)+' '+(y-h*.08).toFixed(0)}return o+'<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M'+(w*.08).toFixed(0)+' '+(h*.84).toFixed(0)+'H'+(w*.92).toFixed(0)+'" stroke="'+ink+'" stroke-width="1.5"/>'},
- izgara(w,h,r,[bg,ink,soft]){const c=9,s=w*.8/(c-1),rows=Math.floor(h*.8/s);let o='';for(let j=0;j<=rows;j++)for(let i=0;i<c;i++){const on=r()>.72;o+='<circle cx="'+(w*.1+i*s).toFixed(0)+'" cy="'+(h*.1+j*s).toFixed(0)+'" r="'+(on?s*.3:s*.12).toFixed(1)+'" fill="'+(on?ink:soft)+'"/>'}return o},
- katman(w,h,r,[bg,ink,soft]){const n=4,rx=w*.34,ry=rx*.42,cx=w/2;let o='';for(let i=n-1;i>=0;i--){const cy=h*.3+i*h*.15;o+='<path d="M'+(cx-rx)+' '+cy.toFixed(0)+'L'+cx+' '+(cy-ry).toFixed(0)+'L'+(cx+rx)+' '+cy.toFixed(0)+'L'+cx+' '+(cy+ry).toFixed(0)+'Z" fill="'+(i===0?ink:i%2?soft:bg)+'" stroke="'+ink+'" stroke-width="2" stroke-linejoin="round"/>'}return o},
- para(w,h,r,[bg,ink,soft]){let o='';for(let i=0;i<5;i++){const cx=w*(.2+i*.15),cy=h*(.6-i*.06+r()*.08),R=w*(.1+r()*.05);o+='<circle cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" r="'+R.toFixed(0)+'" fill="'+(i===4?ink:bg)+'" stroke="'+ink+'" stroke-width="2"/><circle cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" r="'+(R*.62).toFixed(0)+'" fill="none" stroke="'+(i===4?bg:soft)+'" stroke-width="2"/>'}return o}}
-function cover(it,ratio){const r=rng(it.id),T=TONE[it.cover?.tone]||TONE[Object.keys(TONE)[Math.floor(r()*6)]],names=Object.keys(MOTIF),m=MOTIF[it.cover?.motif]||MOTIF[names[Math.floor(r()*names.length)]]
- const w=400,auto=[1,1.22,.8][Math.floor(r()*3)],hh=Math.round(w*(ratio||auto))
- return '<svg class="cover" viewBox="0 0 '+w+' '+hh+'" role="img" aria-label="'+esc(KIND[it.kind]||'')+' görseli"><rect width="'+w+'" height="'+hh+'" fill="'+T[0]+'"/>'+m(w,hh,r,T,it.cover)+'</svg>'}
+const ACC={koyu:'#067657',nane:'#067657',turuncu:'#AE6708',mor:'#5347C4',mavi:'#2F6CB0',kum:'#0B2924'}
+const tone=it=>{const k=TONE[it.cover?.tone]?it.cover.tone:Object.keys(TONE)[Math.floor(rng(it.id)()*6)];return [k,...TONE[k]]}
+// Kart: görsel yerine renkli zemin üzerinde büyük başlık.
+function tcard(it,flat){const [k,bg,ink]=tone(it),n=it.title.length,fs=flat?22:n<26?38:n<42?31:26,pad=flat?0:[0,26,54][Math.floor(rng(it.id+'p')()*3)]
+ return '<a class="rcard tc" href="#radar/'+encodeURIComponent(it.id)+'" style="background:'+bg+';color:'+ink+';padding-bottom:'+(24+pad)+'px"><span class="tk">'+esc(KIND[it.kind]||'')+'<i>'+fmtD(ts(it.date))+'</i></span><b style="font-size:'+fs+'px;color:'+(k==='koyu'?'#75F5BF':ink)+'">'+esc(it.title)+'</b><p style="color:'+(k==='koyu'?'#D5EAE2':ink)+'">'+esc(it.sub||it.summary||'')+'</p></a>'}
 const ritems=()=>(R?.items||[]).filter(x=>x&&x.id&&x.title)
-const rcard=it=>'<a class="rcard" href="#radar/'+encodeURIComponent(it.id)+'">'+cover(it)+'<div class="rmeta"><b>'+esc(it.title)+'</b>'+sm(fmtD(ts(it.date)))+'</div><p>'+esc(it.sub||it.summary||'')+'</p>'+sm(KIND[it.kind]||'')+'</a>'
-function radarTeaser(){const A=ritems().slice(0,3);if(!A.length)return '';return box(pair(h('Sektör radarı'),link('radar','Tümünü gör'))+'<div class="rgrid teaser">'+map(A,it=>'<a class="rcard" href="#radar/'+encodeURIComponent(it.id)+'">'+cover(it,.62)+'<div class="rmeta"><b>'+esc(it.title)+'</b></div>'+sm((KIND[it.kind]||'')+' · '+fmtD(ts(it.date)))+'</a>')+'</div>')}
+const rcard=it=>tcard(it)
+function radarTeaser(){const A=ritems().slice(0,3);if(!A.length)return '';return box(pair(h('Sektör radarı'),link('radar','Tümünü gör'))+'<div class="tgrid">'+map(A,it=>tcard(it,1))+'</div>')}
 function radar(id){
  if(!R)return box(h('Sektör radarı')+empty('İlk sayı hazırlanıyor. Radar her gün güncellenir.'))
  const A=ritems();if(id){const it=A.find(x=>x.id===decodeURIComponent(id));if(it)return radarDetail(it,A)}
@@ -319,7 +321,7 @@ function radar(id){
   +(L.length?'<div class="rgrid">'+map(L.slice(0,60),rcard)+'</div>':box(empty('Bu türde henüz içerik yok.')))
   +((R.watch||[]).length?box(pair(h('İzleme listesi'),tag(R.watch.length+' proje','gray'))+div('wgrid',map(R.watch.slice(0,8),w=>div('',line('<b>'+esc(w.symbol)+'</b>'+sm(esc(w.name)+' · '+esc(w.sector||'')),w.in_bots?tag('Botlarda'):tag('Yalnızca izleniyor','gray'))+(w.note?'<p class="why">'+esc(w.note)+'</p>':''))))
     +'<p class="note">Bir projenin botlara girmesi için en az bir yıllık fiyat geçmişi, yeterli işlem hacmi ve geçmiş test gerekir. Bu liste karar değildir.</p>'):'')
-  +'<p class="note">Bu sayfa öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Görseller çizimdir. Yatırım tavsiyesi değildir.</p>'}
+  +'<p class="note">Bu sayfa öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Yatırım tavsiyesi değildir.</p>'}
 // Fiyat grafiği: günlük kapanışlar, zaman çizelgesindeki olaylar numarayla işaretlenir.
 function evChart(coinId,days,marks){const K=(D.candles?.[coinId]?.['1d']||[]).slice(-(days||60));if(K.length<5)return ''
  const id='ch'+(++chartN);CH[id]={ev:{marks:marks||[]},series:[{name:coinId,color:'#0A9A75',pts:K.map(k=>[k[0]*1000,k[4]])}],opt:{fmt:v=>price(v)+' $',day:1}};return '<div class="chartbox" id="'+id+'">'+lineSvg(id)+'</div>'}
@@ -341,10 +343,10 @@ const flowBox=F=>'<ol class="flow">'+map(F.slice(0,5),(s,i)=>'<li><span>'+(i+1)+
 function spark(c){const K=(D.candles?.[c]?.['1d']||[]).slice(-30);if(K.length<5)return sm('Panelde fiyat verisi yok');const v=K.map(k=>k[4]),lo=Math.min(...v),hi=Math.max(...v),ch=v[v.length-1]/v[0]-1
  return '<span class="sparkw"><svg width="92" height="28" viewBox="0 0 92 28" aria-hidden="true"><path d="M'+map(v,(q,i)=>(2+i*88/(v.length-1)).toFixed(1)+','+(25-(q-lo)/((hi-lo)||1)*22).toFixed(1)+' ')+'" fill="none" stroke="'+(ch<0?'#C23D50':'#0A9A75')+'" stroke-width="1.8" stroke-linejoin="round"/></svg><b class="'+cls(ch)+'">'+pct(ch)+'</b>'+sm('30 gün')+'</span>'}
 function radarDetail(it,A){const i=A.indexOf(it),prev=A[i+1],next=A[i-1],T=(it.timeline||[]).slice(0,6),ch=it.price&&D.candles?.[it.price.coin]?evChart(it.price.coin,it.price.days,T):''
- const sec=(t,c,k='')=>c?box(h(t)+c,k):''
- return div('rback',link('radar','Tüm radar içerikleri'))
-  +div('rhero',div('',tag(KIND[it.kind]||'Radar')+'<h2 class="rtitle">'+esc(it.title)+'</h2><p>'+esc(it.summary||it.sub||'')+'</p>'+sm(fmtD(ts(it.date),{day:'numeric',month:'long',year:'numeric'})))+cover(it,.62))
-  +((it.body||[]).length||it.why?box(map((it.body||[]).slice(0,6),p=>'<p class="para">'+esc(p)+'</p>')+(it.why?'<div class="learnbox">'+sm('Öğrenilecek şey')+'<p>'+esc(it.why)+'</p></div>':'')):'')
+ const sec=(t,c,k='')=>c?box(h(t)+c,k):'',[k,bg,ink]=tone(it)
+ return '<div class="rdetail" style="--acc:'+ACC[k]+'">'+div('rback',link('radar','Tüm radar içerikleri'))
+  +'<div class="rhero" style="background:'+bg+';color:'+ink+'"><span class="tk">'+esc(KIND[it.kind]||'Radar')+'<i>'+fmtD(ts(it.date),{day:'numeric',month:'long',year:'numeric'})+'</i></span><h2 class="rtitle" style="color:'+(k==='koyu'?'#75F5BF':ink)+'">'+esc(it.title)+'</h2><p style="color:'+(k==='koyu'?'#D5EAE2':ink)+'">'+esc(it.summary||it.sub||'')+'</p></div>'
+  +((it.body||[]).length||it.why?box(div(it.why&&(it.body||[]).length?'bodygrid':'bodyone',((it.body||[]).length?div('paras',map(it.body.slice(0,6),p=>'<p class="para">'+esc(p)+'</p>')):'')+(it.why?'<div class="learnbox">'+sm('Öğrenilecek şey')+'<p>'+esc(it.why)+'</p></div>':''))):'')
   +(it.cols?box(div('three learn',div('',sm('Ne yapar')+'<p>'+esc(it.cols.what)+'</p>')+div('',sm('Şu an ne oluyor')+'<p>'+esc(it.cols.now)+'</p>')+div('',sm('Riskler')+'<p>'+esc(it.cols.risk)+'</p>'))):'')
   +sec('Nasıl çalışır?',(it.flow||[]).length?flowBox(it.flow):'')
   +(ch||T.length?box(h(ch?esc(it.price.coin)+' fiyatı ve olaylar':'Zaman çizelgesi')+div(ch&&T.length?'evgrid':'',ch+(T.length?'<ol class="tl">'+map(T,(t,j)=>'<li><span>'+(j+1)+'</span><div>'+sm(fmtD(ts(t.date)))+'<b>'+esc(t.title)+'</b><p>'+esc(t.text||'')+'</p></div></li>')+'</ol>':''))):'')
@@ -354,7 +356,7 @@ function radarDetail(it,A){const i=A.indexOf(it),prev=A[i+1],next=A[i-1],T=(it.t
   +((it.coins||[]).length?box(h('Bu alandaki örnek projeler')+map(it.coins.slice(0,6),c=>line('<b>'+esc(c.symbol)+'</b>'+sm(esc(c.name)),spark(c.symbol))+(c.note?'<p class="why">'+esc(c.note)+'</p>':''))+'<p class="note">Örnekler konuyu anlatmak içindir, öneri değildir.</p>'):'')
   +(srcs(it.sources)?box(srcs(it.sources),'srcbox'):'')
   +(prev||next?div('grid rnav',(next?'<a class="rcard mini" href="#radar/'+encodeURIComponent(next.id)+'">'+sm('Daha yeni')+'<b>'+esc(next.title)+'</b></a>':'<span></span>')+(prev?'<a class="rcard mini right" href="#radar/'+encodeURIComponent(prev.id)+'">'+sm('Daha eski')+'<b>'+esc(prev.title)+'</b></a>':'')):'')
-  +'<p class="note">Bu içerik öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Yatırım tavsiyesi değildir.</p>'}
+  +'<p class="note">Bu içerik öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Yatırım tavsiyesi değildir.</p></div>'}
 function transactions(f){
  const all=D.trades.filter(t=>BOTS[t.pid]),L=all.filter(t=>!f||(f==='al'?t.side==='AL':t.side!=='AL')),cl=D.closed.filter(c=>BOTS[c.pid]),wins=cl.filter(c=>c.pnl>0).length,net=cl.reduce((a,c)=>a+c.pnl,0),cost=all.reduce((a,t)=>a+(t.cost||0),0)
  return box(div('four',metric('Toplam işlem',nf(all.length))+metric('Kapanan işlem',nf(cl.length),cl.length?wins+' kârlı':'')+metric('Kapananların sonucu',cl.length?money(net):'–','',cl.length?cls(net):'')+metric('Komisyon ve kayma',usd(cost,2))))
