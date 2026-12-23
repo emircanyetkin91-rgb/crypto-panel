@@ -1,6 +1,315 @@
 {
- "updated": "2026-12-22T05:56:34Z",
+ "updated": "2026-12-23T05:59:37Z",
  "items": [
+  {
+   "id": "2026-12-23-kuantum-takvimi",
+   "date": "2026-12-23",
+   "kind": "gundem",
+   "title": "Kuantumda yeni perde: korku yerini takvime bıraktı",
+   "sub": "Bitcoin bir günde %6,6 yükseldi, ağlar tarih verdi",
+   "cover": {
+    "tone": "mor"
+   },
+   "summary": "22 Aralık'ta Anthropic'in yayımladığı şifreleme notları, Bitcoin'in kuantuma hazırlık önerisini ciddiye alıp tartışınca fiyat gün içinde 49.500 doları gördü. Aynı günlerde Solana kuantuma dayanıklı imza için Şubat 2027 hedefini açıkladı; ama ortada henüz devreye girmiş bir çözüm yok.",
+   "body": [
+    "Aralık başındaki sert düşüşün nedeni bir saldırı değil, bir korkuydu: yeterince güçlü bir kuantum bilgisayar bir gün bugünkü dijital imzaları kırabilir. Böyle bir korkuyu gideren şey 'tehlike yok' demek değil, 'geçiş planı hazır' diyebilmektir. Bu yüzden piyasa artık ağların ne zaman ve nasıl yeni imza türlerine geçeceğine bakıyor.",
+    "22 Aralık'ta Anthropic, yapay zekâ modeli Claude'un yazdığı şifreleme araştırma notlarını herkese açık bir depoda yayımladı; The Block'a göre depoda 200'den fazla not var ve şirket bunları 'ham notlar ve çalışma fikirleri' diye tanımlıyor. Notlardan biri, Bitcoin geliştiricisi Antoine Poinsot ve arkadaşlarının bu ay sunduğu öneriyi inceliyor: günlük ödemelerde bugünkü imza kullanılmaya devam edecek, kuantuma dayanıklı yedek anahtarlar ise ihtiyaç anı için hazır bekleyecek. Not öneriyi övmekle kalmıyor; eski imzaların kaldırılması gereken tarihten sonra da kullanılmasına izin veren bir açığı gösteriyor ve çözüm öneriyor.",
+    "Piyasanın tepkisi hızlı oldu. CoinDesk'e göre Bitcoin yaklaşık iki saatte %5 yükseldi. Panelin günlük verisine göre gün 45.048 dolardan açıldı, 49.588 doları gördü ve 48.034 dolardan kapandı; kapanışa göre artış %6,6. Notlarda şifrelemesi övülen Zcash aynı gün %20-25 arasında yükseldi. 23 Aralık sabahı Bitcoin yeniden 47 bin dolar civarına geriledi; fiyat hâlâ 2 Aralık'taki 58.900 dolarlık kapanışın çok altında.",
+    "Haber tek başına gelmedi. TheStreet'in aktardığına göre Solana Vakfı geçen hafta takvimini öne çekti: kuantuma dayanıklı ML-DSA-44 imzasının Şubat 2027'de ana ağa eklenmesi hedefleniyor; daha önceki hedef 31 Mart'tı. Yeni imzalar çok daha büyük olduğu için işlem boyutu sınırı Ocak'ta 8, Şubat'ta 12 kilobayta çıkarılacak. Ethereum tarafında ise 24/7 Wall St.'e göre ilgili değişikliklerin gireceği güncellemenin henüz kesin bir tarihi yok. Yani üç büyük ağda da durum aynı: plan var, tarih hedefi var, çalışan çözüm henüz yok."
+   ],
+   "why": "Belirsizlikten doğan bir düşüşü tersine çeviren şey çoğu zaman iyi haber değil, somut bir plandır. Ama açıklanan takvim ile ana ağda çalışan kod aynı şey değildir; hedef tarihleri değil, teslim edilenleri izlemek gerekir.",
+   "price": {
+    "coin": "BTC",
+    "days": 30
+   },
+   "timeline": [
+    {
+     "date": "2026-12-03",
+     "title": "Kuantum paniği",
+     "text": "Bitcoin gün içinde yaklaşık 50.860 dolara indi; düşüş 5 Aralık'a kadar sürdü."
+    },
+    {
+     "date": "2026-12-09",
+     "title": "Solana çalışma grubu",
+     "text": "Solana'da kuantum sonrası çalışma grubu kuruldu; ilk hedef 31 Mart 2027'ydi (TheStreet)."
+    },
+    {
+     "date": "2026-12-17",
+     "title": "Takvim öne çekildi",
+     "text": "24/7 Wall St.'e göre Solana Vakfı bu tarihte hedefi Şubat 2027'ye aldığını duyurdu; TheStreet yalnızca 'geçen hafta' diyor."
+    },
+    {
+     "date": "2026-12-22",
+     "title": "Notlar yayımlandı, fiyat sıçradı",
+     "text": "Anthropic şifreleme notlarını yayımladı. Bitcoin 49.588 doları gördü, 48.034 dolardan kapandı."
+    }
+   ],
+   "views": [
+    {
+     "who": "Dönüm noktası diyenler",
+     "text": "Korkunun kaynağı belirsizlikti. Artık Bitcoin'de tartışılan somut bir öneri, Solana'da tarihli bir hedef var; bağımsız bir incelemenin öneriyi ciddiye alıp eksiğini göstermesi de sürecin işlediğine işaret ediyor."
+    },
+    {
+     "who": "Erken sevinç diyenler",
+     "text": "Yayımlananlar ham notlar; aynı notlar önerideki bir açığı da gösterdi. Bitcoin'de imza değişikliği geniş uzlaşı ister ve henüz kabul edilmiş bir tasarım yok. crypto.news'in aktardığı SoSoValue verisine göre fonlardan 22 Aralık'ta da 77,4 milyon dolar net çıkış oldu; yani yükseliş günü bile kurumsal alıcı dönmedi."
+    }
+   ],
+   "sources": [
+    {
+     "title": "CoinDesk: Bitcoin 48 bin doları aştı (22 Aralık)",
+     "url": "https://www.coindesk.com/markets/2026/12/22/bitcoin-jumps-to-usd48-000-as-anthropic-s-claude-has-good-things-to-say-on-cryptography-upgrades"
+    },
+    {
+     "title": "The Block: Zcash %25 yükseldi, Bitcoin toparlandı (22 Aralık)",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611"
+    },
+    {
+     "title": "TheStreet (Yahoo Finance): Solana takvimi öne çekti (21 Aralık)",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/solana-speeds-quantum-safety-timeline-234221175.html"
+    },
+    {
+     "title": "24/7 Wall St.: Solana Şubat diyor, Ethereum ne durumda? (21 Aralık)",
+     "url": "https://247wallst.com/investing/cryptocurrency/2026/12/21/solana-plans-a-quantum-safe-upgrade-for-february-how-far-behind-is-ethereum/"
+    }
+   ],
+   "check": "Fiyat hareketi CoinDesk ve The Block haberleriyle ve panelin günlük verisiyle karşılaştırıldı (ikisi de yaklaşık %5'lik ani yükseliş diyor; günlük kapanışa göre %6,6). Zcash için CoinDesk '%20'den fazla', The Block '%25' diyor. Solana takvimi TheStreet ve 24/7 Wall St.'te aynı; Solana Vakfı'nın kendi duyurusu açılmadı. Fon akışı rakamı tek kaynak (SoSoValue, crypto.news aktarımı)."
+  },
+  {
+   "id": "2026-12-23-sec-cftc-atamalari",
+   "date": "2026-12-23",
+   "kind": "gundem",
+   "title": "ABD'de kripto kurallarını yazacak koltuklar doldu",
+   "sub": "Senato, SEC ve CFTC'ye dört yeni üye onayladı",
+   "cover": {
+    "tone": "mavi"
+   },
+   "summary": "ABD Senatosu 20 Aralık'ta SEC'e iki, CFTC'ye iki yeni üyeyi onayladı. Kripto yasası Kongre'de takılmışken kuralları fiilen bu iki kurum yazıyor; artık her ikisinde de birer Demokrat üye var.",
+   "body": [
+    "ABD'de kripto piyasasını iki kurum denetler: menkul kıymetlere (hisse, tahvil ve bunlara benzeyen tokenlar) SEC, vadeli işlemler ve emtialara CFTC bakar. Her ikisi de beş üyeli bir kurul tarafından yönetilir ve yeni kurallar bu kurulun oyuyla çıkar. Kimin oturduğu, hangi kuralın çıkacağını belirler.",
+    "CoinDesk'e göre Senato 20 Aralık Pazar günü erken saatlerde, 2027'ye kadar tatile girmeden hemen önce 103 atamalık bir paketi parti çizgisinde 50'ye 47 oyla onayladı. Paketin içinde dört isim vardı: SEC'e Kristin Johnson (Demokrat) ve Steven Levine (Cumhuriyetçi), CFTC'ye Matthew Rowland (Demokrat) ve Nathan Anonick (Cumhuriyetçi). The Block'a göre bundan önce SEC'te yalnızca başkan Paul Atkins ile üye Mark Uyeda, CFTC'de ise tek başına başkan Michael Selig vardı; yani iki kurum da yalnızca Cumhuriyetçilerle çalışıyordu. Yeni üyelerin göreve başlaması için yemin etmeleri gerekiyor.",
+    "Bunun önemi, yasanın yokluğundan geliyor. Crypto Briefing'e göre piyasa yapısını düzenleyecek CLARITY yasası 15 Eylül'de Senato'da görüşmeyi sonlandırma oylamasında 49'a 50 ile bir oy farkla takıldı. Yasa çıkmayınca kuralları kurumlar yazmaya başladı: The Block'a göre SEC tokenlaştırılmış menkul kıymetler için beş yıllık bir 'yenilik muafiyeti' üzerinde çalışıyor; CFTC ise 4 Aralık'ta tahmin piyasalarındaki bahislerin ne zaman kamu yararına aykırı sayılacağına dair kuralı kesinleştirdi.",
+    "Tek kişilik ya da tek partili bir kurulun çıkardığı kural hem mahkemede hem de bir sonraki yönetimde daha kolay tartışmaya açılır. Kurulların dolması kuralları daha kalıcı kılabilir; öte yandan itiraz edecek üyelerin gelmesi süreci yavaşlatabilir. Sonuç kripto fiyatlarına bir günde yansıyan türden değil; tokenlaştırma, kaldıraçlı ürünler ve tahmin piyasaları için 2027'de hangi kuralların çıkacağını belirleyen bir zemin değişikliği."
+   ],
+   "why": "Düzenlemede yalnızca 'hangi kural çıktı' değil, 'kuralı kim, hangi çoğunlukla çıkardı' sorusu da önemlidir. Yasayla değil kurum kararıyla gelen kurallar, kurul ya da yönetim değişince geri alınabilir.",
+   "timeline": [
+    {
+     "date": "2026-09-15",
+     "title": "Yasa Senato'da takıldı",
+     "text": "CLARITY yasası görüşmeyi sonlandırma oylamasında 49'a 50 ile geçemedi (Crypto Briefing)."
+    },
+    {
+     "date": "2026-12-04",
+     "title": "CFTC'den tahmin piyasası kuralı",
+     "text": "CFTC, hangi bahislerin kamu yararına aykırı sayılacağına dair çerçeveyi kesinleştirdi (The Block)."
+    },
+    {
+     "date": "2026-12-20",
+     "title": "Dört üye onaylandı",
+     "text": "Senato, SEC ve CFTC'ye ikişer üyeyi 103 atamalık paket içinde 50'ye 47 oyla onayladı."
+    }
+   ],
+   "views": [
+    {
+     "who": "Olumlu bakanlar",
+     "text": "Eksik kurulla çıkan kurallar hukuken kırılgandı. İki partiden üyelerin katıldığı kurulların kararları daha uzun ömürlü olur ve sektöre aradığı öngörülebilirliği verir."
+    },
+    {
+     "who": "Temkinli bakanlar",
+     "text": "Çoğunluk iki kurumda da değişmedi, yani yön aynı kalacak; yeni üyeler en fazla karşı oy yazabilir. Asıl belirsizlik sürüyor: yasa çıkmadığı sürece bu kurallar bir sonraki yönetimde değiştirilebilir."
+    }
+   ],
+   "sources": [
+    {
+     "title": "CoinDesk: Senato SEC ve CFTC adaylarını onayladı (20 Aralık)",
+     "url": "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules"
+    },
+    {
+     "title": "The Block: Senato üyeleri onayladı, gözetim tartışması büyüyor (20 Aralık)",
+     "url": "https://www.theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179"
+    },
+    {
+     "title": "Crypto Briefing: Yasa takılınca kurumlar kural yazıyor (11 Aralık)",
+     "url": "https://cryptobriefing.com/sec-cftc-advance-crypto-rules-2027/"
+    }
+   ],
+   "check": "Onaylanan dört isim ve tarih CoinDesk ile The Block'ta aynı. Oy sayısı (50-47) yalnızca CoinDesk'te, parti bilgilerinin ikisi yalnızca The Block'ta var. CLARITY oylaması tek kaynak (Crypto Briefing); resmî Senato kaydından doğrulanmadı."
+  },
+  {
+   "id": "2026-12-23-rekor-hirsizlik",
+   "date": "2026-12-23",
+   "kind": "gundem",
+   "title": "2026'da çalınan kripto 10 milyar doları aştı",
+   "sub": "Rekorun üçte ikisi tek bir borsa saldırısından",
+   "cover": {
+    "tone": "turuncu"
+   },
+   "summary": "Chainalysis'e göre 2026'da 10 milyar dolardan fazla kripto çalındı; bu bir rekor ve yaklaşık 8 milyar doları Kuzey Kore bağlantılı gruplara atfediliyor. Büyük saldırıların ortak noktası kod hatası değil, kandırılan çalışanlar.",
+   "body": [
+    "Kripto hırsızlığı iki yoldan olur. Birincisi kod açığıdır: bir akıllı sözleşmedeki ya da köprüdeki hata kullanılarak para çekilir. İkincisi insan açığıdır: bir çalışan kandırılır, bilgisayarına kötü amaçlı yazılım yüklenir ve saldırgan cüzdanların anahtarlarına ulaşır. Borsaların 'sıcak cüzdan' dediği, internete bağlı ve günlük çekimler için kullanılan cüzdanlar bu ikinci türün en büyük hedefidir.",
+    "Blokzincir analiz şirketi Chainalysis 17 Aralık'ta yıllık suç raporunun çalınan fonlar bölümünü yayımladı. The Record'un aktardığına göre Ocak'tan Aralık başına kadar çalınan tutar 10 milyar doları aştı; şirketin araştırma başkanı önceki yıllarda kaybın genellikle 3-4 milyar dolar aralığında kaldığını söylüyor. Kripto hizmetlerine yönelik 350'den fazla saldırıda yaklaşık 9 milyar dolar, kişisel cüzdanlardan ise 1,3 milyar doların biraz üzeri çalındı. Kuzey Kore bağlantılı gruplara 41 saldırıda yaklaşık 8 milyar dolar atfediliyor.",
+    "Rakamı tek bir olay belirliyor: Ekim ayındaki Binance saldırısı. Chainalysis bunu 6,4 milyar dolar olarak değerliyor; yılın toplamının yaklaşık %65'i. The Record'a göre saldırı, bir çalışanın sahte bir iş teklifiyle kandırılıp aylar önce kötü amaçlı yazılım indirmesiyle başladı. Drift Protocol'den çalınan yaklaşık 280 milyon dolarda da saldırganlar altı ay boyunca gerçek bir alım satım şirketinin temsilcisi gibi davrandı. Yani en büyük kayıplar kodun değil, insanların kandırılmasıyla yaşandı.",
+    "İki not rakamı doğru okumak için gerekli. Birincisi, kaynaklar farklı ölçüyor: DefiLlama'nın 22 Aralık tarihli saldırı tablosu 2026 için 428 olayda 8,93 milyar dolar gösteriyor, çünkü kişisel cüzdan hırsızlıklarını aynı kapsamda saymıyor. İkincisi, Chainalysis'in toplamı dondurulan ya da geri alınan parayı düşmüyor; The Record'a göre Binance'ten çalınanın 2,7 milyar dolardan fazlası donduruldu. Küçük saldırılar ise durmadı: DefiLlama'ya göre yalnızca 19-22 Aralık arasında on ayrı olay kaydedildi; en büyükleri 5 milyon dolar civarındaki iki köprü saldırısıydı."
+   ],
+   "why": "Bir projenin ya da borsanın güvenliği yalnızca kodunun denetlenmiş olmasıyla ölçülmez; anahtarlara kimin, nasıl eriştiği en az o kadar önemlidir. Borsada tutulan para, borsanın çalışanları kadar güvendedir.",
+   "chart": {
+    "title": "2026'nın en büyük üç saldırısı",
+    "unit": "milyon $",
+    "bars": [
+     {
+      "label": "Binance",
+      "value": 6400
+     },
+     {
+      "label": "Bitget",
+      "value": 387
+     },
+     {
+      "label": "Drift",
+      "value": 280
+     }
+    ],
+    "note": "Chainalysis verisi, The Record aktarımı (18 Aralık 2026). DefiLlama Binance için 6,36 milyar dolar veriyor; ppc.land Drift için yaklaşık 285 milyon dolar yazıyor."
+   },
+   "timeline": [
+    {
+     "date": "2026-10-29",
+     "title": "Binance saldırısı",
+     "text": "Sıcak cüzdanlardan yaklaşık 6,4 milyar dolar çalındı (gün ppc.land'e göre; The Record yalnızca 'Ekim' diyor)."
+    },
+    {
+     "date": "2026-12-16",
+     "title": "Initia'da üçüncü saldırı",
+     "text": "İki aydan kısa sürede üçüncü olay: yaklaşık 3,5 milyon dolarlık USDC çalındı, ağ durduruldu (The Block)."
+    },
+    {
+     "date": "2026-12-17",
+     "title": "Chainalysis raporu",
+     "text": "Yılın toplamı 10 milyar doların üzerinde açıklandı."
+    },
+    {
+     "date": "2026-12-20",
+     "title": "Köprü saldırısı",
+     "text": "Bir Dogecoin köprüsünde karşılıksız token basıldı; kayıp yaklaşık 4,9 milyon dolar (DefiLlama)."
+    }
+   ],
+   "views": [
+    {
+     "who": "Tek olay etkisi diyenler",
+     "text": "Binance çıkarıldığında kalan tutar önceki yılların 3-4 milyar dolarlık aralığına yakın. Bu görüşe göre sektör genel olarak daha güvensiz hâle gelmedi; tek bir büyük hata yılın rakamını şişirdi."
+    },
+    {
+     "who": "Yeni normal diyenler",
+     "text": "Chainalysis araştırma başkanı, yapay zekâ araçlarının saldırı sıklığını artırdığını ve 10 milyar dolarlık düzeyin önümüzdeki yıllarda olağan hâle gelebileceğini söylüyor. Saldırı sayısı da 2021'den beri en yüksek düzeyde."
+    }
+   ],
+   "sources": [
+    {
+     "title": "The Record: Kripto hırsızlığı rekor 10 milyar doları aştı (18 Aralık)",
+     "url": "https://therecord.media/crypto-thefts-hit-record-ten-billion"
+    },
+    {
+     "title": "DefiLlama: Saldırılar tablosu (22 Aralık itibarıyla)",
+     "url": "https://defillama.com/hacks"
+    },
+    {
+     "title": "The Block: Initia'da 3,5 milyon dolarlık saldırı (16 Aralık)",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-16-initia-hit-with-3-5-million-exploit-third-attack-in-less-two-months-455821"
+    },
+    {
+     "title": "ppc.land: 10 milyar doların 8'i Kuzey Kore bağlantılı (20 Aralık)",
+     "url": "https://ppc.land/suspected-north-korean-hackers-took-8bn-of-2026s-record-10bn-crypto-haul"
+    }
+   ],
+   "check": "Chainalysis raporunun kendisi açılamadı; rakamlar raporu aktaran The Record ve ppc.land'de karşılaştırıldı (toplam, Binance ve Kuzey Kore rakamları aynı). Ayrışan yerler: Drift için 280 ve 285 milyon dolar, Bitget için Eylül ve Ekim. DefiLlama'nın 8,93 milyar dolarlık toplamı kapsam farkı nedeniyle daha düşük; ikisi de yazıldı."
+  },
+  {
+   "id": "2026-12-23-ingiltere-stablecoin",
+   "date": "2026-12-23",
+   "kind": "gundem",
+   "title": "İngiltere sterlin stablecoin kurallarını kesinleştirdi",
+   "sub": "Rezervin %30'u faizsiz, ürün başına 40 milyar sterlin sınır",
+   "cover": {
+    "tone": "kum"
+   },
+   "summary": "İngiltere Merkez Bankası 15 Aralık'ta büyük sterlin stablecoinleri için son kurallarını yayımladı. Rezervin en az %30'u merkez bankasında faizsiz duracak; sektör bunun İngiliz stablecoinlerini ABD'dekilere karşı dezavantajlı bıraktığını söylüyor.",
+   "body": [
+    "Stablecoin, değeri bir paraya (çoğunlukla dolara) sabitlenmiş tokendır. Çıkaran şirket, dolaşımdaki her token için karşılık tutar: nakit, banka mevduatı ya da kısa vadeli devlet tahvili. Şirketin kazancı da buradan gelir; kullanıcıya faiz ödemez ama rezervdeki tahvilin faizini kendisi alır. Bu yüzden 'rezerv nerede tutulacak' sorusu aynı anda hem güvenlik hem de iş modeli sorusudur.",
+    "İngiltere Merkez Bankası 15 Aralık'ta 'sistemik', yani ödemelerde yaygın kullanılacak kadar büyük sayılan sterlin stablecoinleri için son politika metnini ve uygulama kurallarını yayımladı. The Block'a göre rezervin en az %30'u merkez bankasında faiz getirmeyen mevduat olarak tutulacak; en çok %70'i vadesine altı ay ya da daha az kalmış İngiliz devlet borçlanma senetlerine yatırılabilecek. Yeni başlayan şirketler ilk aşamada %95'e kadar tahvil tutabilecek, büyüdükçe %70'e inecek. Kullanıcı tokenını 24 saat içinde tam değerinden paraya çevirebilmeli; token tutana faiz ödenemeyecek.",
+    "İkinci büyük kural bir üst sınır: her stablecoin ürünü için dolaşımdaki toplam tutar geçici olarak 40 milyar sterlini aşamayacak. Banka'nın gerekçesi, paranın banka mevduatından hızla stablecoinlere kaymasının bankaların kredi verme gücünü zayıflatabileceği. PaymentExpert'e göre kişi başına tutma sınırı fikri Haziran'da bırakılmış, yerine bu toplam sınır getirilmişti; merkez bankası payı da ilk öneride %40'tı.",
+    "Tartışma faizsiz %30'da düğümleniyor. Görüş bildiren şirketler bu şartın küresel rakiplerden 'esaslı biçimde farklı bir iş modeli' gerektirdiğini ve işlem ücretlerini yükseltebileceğini söyledi; Banka itirazı kabul etmedi. Karşılaştırma için: ABD'deki GENIUS yasası rezervin tamamının faiz getiren varlıklarda tutulmasına izin veriyor. Kurallar hemen yürürlüğe girmiyor; Hazine'nin ikincil mevzuatı çıkarması gerekiyor ve bunun için tarih açıklanmadı."
+   ],
+   "why": "Stablecoin kuralları okunurken iki şeye bakılır: rezerv ne kadar güvenli ve çıkaran şirket bu rezervden para kazanabiliyor mu. Güvenliği artıran kural, o para birimindeki stablecoinin yaygınlaşmasını da yavaşlatabilir.",
+   "views": [
+    {
+     "who": "Merkez Bankası'nın gerekçesi",
+     "text": "Yaygın kullanılacak bir ödeme aracı, panik anında herkese aynı gün ödeme yapabilmelidir; bunun en güvenli yolu rezervin bir kısmının doğrudan merkez bankasında durmasıdır. Sınır geçici ve yalnızca yukarı yönlü değiştirilecek."
+    },
+    {
+     "who": "Sektörün itirazı",
+     "text": "Aave'nin kurucusu Stani Kulechov, faizsiz %30 şartının İngiliz stablecoinlerini daha az rekabetçi kıldığını söyledi. Bu görüşe göre şirketler daha serbest kurallara sahip ülkelerde dolar stablecoini çıkarmayı tercih eder ve sterlin geride kalır."
+    }
+   ],
+   "sources": [
+    {
+     "title": "İngiltere Merkez Bankası: Son politika metni ve uygulama kuralları",
+     "url": "https://www.bankofengland.co.uk/paper/2026/ps/final-sterling-denominated-systemic-stablecoins-ps-and-code-of-practice"
+    },
+    {
+     "title": "The Block: 40 milyar sterlinlik sınır son çerçevede kaldı (15 Aralık)",
+     "url": "https://theblock.co/news/regulation/2026-12-15-bank-england-keeps-40-billion-cap-final-uk-stablecoin-framework-455499"
+    },
+    {
+     "title": "PaymentExpert: Rezervin %30'u faizsiz kalıyor (15 Aralık)",
+     "url": "https://paymentexpert.com/2026/12/15/bank-england-final-stablecoin-rules/"
+    },
+    {
+     "title": "Cointelegraph: Sterlin stablecoinleri için son şartlar (15 Aralık)",
+     "url": "https://cointelegraph.com/news/bank-of-england-final-rules-systemic-sterling-stablecoins"
+    }
+   ],
+   "check": "%30/%70 dağılımı, %95'lik geçiş payı ve 40 milyar sterlinlik sınır The Block, PaymentExpert ve Cointelegraph'ta aynı. Merkez Bankası'nın kendi belgesi doğrudan açılmadı; adresi aramada ve haberlerin bağlantısında görüldü. Haziran'daki değişiklikler tek kaynak (PaymentExpert)."
+  },
+  {
+   "id": "2026-12-23-kuantum-sonrasi-imza",
+   "date": "2026-12-23",
+   "kind": "kavram",
+   "title": "Kuantuma dayanıklı imza nedir?",
+   "sub": "Ağların geçmeye çalıştığı yeni kilit türü",
+   "cover": {
+    "tone": "nane"
+   },
+   "summary": "Kuantuma dayanıklı imza, güçlü bir kuantum bilgisayarın da kıramayacağı matematiğe dayanan dijital imzadır. Bedeli boyuttur: bugünkü imzalardan onlarca kat büyüktür.",
+   "body": [
+    "Blokzincirde bir işlemi gönderdiğinizde onu gizli anahtarınızla imzalarsınız; ağ da açık anahtarınıza bakarak imzanın gerçekten size ait olduğunu doğrular. Bugünkü imzalar (Bitcoin ve Ethereum'da ECDSA, Solana'da Ed25519) eliptik eğri denen bir matematiğe dayanır. Bu matematikte açık anahtardan gizli anahtarı bulmak sıradan bilgisayarlar için pratikte imkânsızdır, ama yeterince güçlü bir kuantum bilgisayar için kuramsal olarak mümkündür.",
+    "Kuantuma dayanıklı imzalar, kuantum bilgisayarların da hızlı çözemediği düşünülen başka problemlere dayanır. ABD standart kurumu NIST Ağustos 2024'te ilk standartları yayımladı; Solana'nın eklemeyi hedeflediği ML-DSA bunlardan biridir. Asıl güçlük boyuttur: bugünkü bir Ed25519 imzası 64 bayt tutarken ML-DSA-44 imzası yaklaşık 2,4 kilobayttır. Bloklara daha az işlem sığar, işlem ücreti ve düğümlerin saklaması gereken veri artar. Solana'nın işlem boyutu sınırını yükseltmesinin nedeni budur.",
+    "İkinci güçlük geçiştir. Yeni imza türünü ağa eklemek yetmez; herkesin parasını eski tür adresten yeni tür adrese taşıması gerekir. Taşınmayan, özellikle de sahibi kaybolmuş eski cüzdanlardaki paralara ne olacağı her ağda ayrı bir tartışmadır. Bitcoin'de tartışılan öneri bu yüzden kademeli: günlük kullanımda eski imza sürer, yeni tür anahtar yedekte bekler."
+   ],
+   "flow": [
+    {
+     "title": "Yeni imza türü eklenir",
+     "text": "Ağ, eski imzanın yanında kuantuma dayanıklı imzayı da kabul etmeye başlar. Bu bir ağ güncellemesi gerektirir."
+    },
+    {
+     "title": "Paralar taşınır",
+     "text": "Kullanıcılar ve borsalar varlıklarını yeni tür anahtarla korunan hesaplara geçirir. Cüzdan uygulamalarının bunu desteklemesi gerekir."
+    },
+    {
+     "title": "Eski imza kapatılır",
+     "text": "Yeterli geçiş sağlandığında eski imza türü devre dışı bırakılır. En çok tartışılan adım budur, çünkü taşınmamış paraları etkiler."
+    }
+   ],
+   "why": "'Kuantuma hazırız' diyen bir ağ için üç ayrı soru vardır: yeni imza ana ağda çalışıyor mu, paraların ne kadarı taşındı, eski imza ne zaman kapanacak. İlk adımın duyurulması, son adımın çözüldüğü anlamına gelmez.",
+   "sources": [
+    {
+     "title": "TheStreet (Yahoo Finance): Solana'nın ML-DSA-44 planı (21 Aralık)",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/solana-speeds-quantum-safety-timeline-234221175.html"
+    },
+    {
+     "title": "The Block: Anthropic'in notları ve Bitcoin önerisi (22 Aralık)",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611"
+    }
+   ]
+  },
   {
    "id": "2026-12-22-kuantum-panigi",
    "date": "2026-12-22",
@@ -419,6 +728,12 @@
     "tier": "haber",
     "use": "Protokol gelirleri ve tokenlaştırılmış varlık dağılımı",
     "note": "Doğrudan açılmadı; rakamı Crypto Briefing aktarımıyla kullanıldı."
+   },
+   {
+    "name": "The Record",
+    "domain": "therecord.media",
+    "tier": "haber",
+    "use": "Siber güvenlik ve kripto hırsızlığı haberleri"
    },
    {
     "name": "Cointelegraph",
