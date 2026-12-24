@@ -221,7 +221,15 @@
      "url": "https://247wallst.com/investing/cryptocurrency/2026/12/21/solana-plans-a-quantum-safe-upgrade-for-february-how-far-behind-is-ethereum/"
     }
    ],
-   "check": "Fiyat hareketi CoinDesk ve The Block haberleriyle ve panelin günlük verisiyle karşılaştırıldı (ikisi de yaklaşık %5'lik ani yükseliş diyor; günlük kapanışa göre %6,6). Zcash için CoinDesk '%20'den fazla', The Block '%25' diyor. Solana takvimi TheStreet ve 24/7 Wall St.'te aynı; Solana Vakfı'nın kendi duyurusu açılmadı. Fon akışı rakamı tek kaynak (SoSoValue, crypto.news aktarımı)."
+   "check": "Fiyat hareketi CoinDesk ve The Block haberleriyle ve panelin günlük verisiyle karşılaştırıldı (ikisi de yaklaşık %5'lik ani yükseliş diyor; günlük kapanışa göre %6,6). Zcash için CoinDesk '%20'den fazla', The Block '%25' diyor. Solana takvimi TheStreet ve 24/7 Wall St.'te aynı; Solana Vakfı'nın kendi duyurusu açılmadı. Fon akışı rakamı tek kaynak (SoSoValue, crypto.news aktarımı).",
+   "affects": [
+    {
+     "symbol": "BTC",
+     "name": "Bitcoin",
+     "cg": "bitcoin",
+     "why": "Geçiş takvimi Bitcoin ağının imza yöntemini değiştirmeyi konu alıyor."
+    }
+   ]
   },
   {
    "id": "2026-12-23-sec-cftc-atamalari",
@@ -532,7 +540,15 @@
      "url": "https://www.benzinga.com/crypto/cryptocurrency/26/12/64364064/bitcoin-ethereum-xrp-dogecoin-crypto-market-11"
     }
    ],
-   "check": "3 Aralık dip fiyatı The Nation haberi ve panelin kendi günlük fiyat verisiyle karşılaştırıldı (uyumlu); likidasyon rakamında The Nation (1,86 milyar dolar) ile IBTimes (2 milyar dolardan fazla) ayrışıyor, ikisi de yazıldı. Korku endeksi Alternative.me sayfasından açılamadı, Benzinga aktarımıdır."
+   "check": "3 Aralık dip fiyatı The Nation haberi ve panelin kendi günlük fiyat verisiyle karşılaştırıldı (uyumlu); likidasyon rakamında The Nation (1,86 milyar dolar) ile IBTimes (2 milyar dolardan fazla) ayrışıyor, ikisi de yazıldı. Korku endeksi Alternative.me sayfasından açılamadı, Benzinga aktarımıdır.",
+   "affects": [
+    {
+     "symbol": "BTC",
+     "name": "Bitcoin",
+     "cg": "bitcoin",
+     "why": "Haberin konusu doğrudan Bitcoin'in imza şifrelemesi; satış dalgası da Bitcoin'de başladı."
+    }
+   ]
   },
   {
    "id": "2026-12-22-etf-cikislari",
@@ -616,7 +632,15 @@
     "coin": "BTC",
     "days": 30
    },
-   "check": "Günlük rakamlar Farside sayfasından doğrudan açılamadı; Farside'ı kaynak gösteren btc-pulse ve HedgeCo karşılaştırıldı. 10, 11, 15 ve 16 Aralık rakamları ile haftalık 571,3 milyon dolar iki kaynakta aynı; 14 Aralık için HedgeCo yaklaşık 289, btc-pulse düzeltilmiş 293,2 milyon dolar çıkış veriyor."
+   "check": "Günlük rakamlar Farside sayfasından doğrudan açılamadı; Farside'ı kaynak gösteren btc-pulse ve HedgeCo karşılaştırıldı. 10, 11, 15 ve 16 Aralık rakamları ile haftalık 571,3 milyon dolar iki kaynakta aynı; 14 Aralık için HedgeCo yaklaşık 289, btc-pulse düzeltilmiş 293,2 milyon dolar çıkış veriyor.",
+   "affects": [
+    {
+     "symbol": "BTC",
+     "name": "Bitcoin",
+     "cg": "bitcoin",
+     "why": "Bu fonların arkasında gerçek Bitcoin tutuluyor; fondan çıkan para fonun Bitcoin satması demek."
+    }
+   ]
   },
   {
    "id": "2026-12-22-rwa",

@@ -76,6 +76,7 @@ header .wrap>.sidefoot{display:flex;align-items:center;gap:10px}
 .facts{margin-top:14px}.subh{font-size:14px;margin:18px 0 0}.radrow{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:13px 0;border-bottom:1px solid #e7ece9}.radrow:last-child{border-bottom:0}.radrow:hover b{color:#067657}
 @media(max-width:700px){.cpick{max-width:none}}
 .witem{padding:16px 0;border-bottom:1px solid #e7ece9}.witem b small{display:block;font-weight:400}.witem b a:hover{color:#067657;text-decoration:underline}.wstats{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:12px 0 4px}.wstats>span:not(.sparkw){display:flex;flex-direction:column;gap:2px}.wstats .sparkw{margin-left:auto}.witem .why{margin:8px 0 0}
+.aff{border-top:1px solid #e7ece9}.aff:first-of-type{border-top:0}.aff .line{border-bottom:0;padding-bottom:4px}.aff .why{margin:0 0 14px;max-width:90ch}.aff b a:hover{color:#067657;text-decoration:underline}.affs{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.affs i{font-style:normal;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;border:1.5px solid currentColor;opacity:.85}
 .burger{display:none}
 @media(max-width:1280px){.rgrid{columns:2}.rgrid.teaser{columns:3}}
 @media(max-width:1040px){
@@ -332,7 +333,7 @@ function market(c){
  const s=S.find(q=>q.coin===c),pop=POP.includes(c),I=cinfo(c),P=PROFILE[c],F=perfOf(c)
  const cond=(t,d,avg,mom,need,band)=>'<div class="cond"><h3>'+t+'</h3>'+line(sm(avg),'<b>'+dist(d.gap)+'</b>')+line(sm(mom),'<b class="'+cls(d.ret)+'">'+pct(d.ret)+'</b>')+'<p>'+(d.trend&&d.mom?'İki koşul da sağlandı; bot alıma hazır.':need)+'</p></div>'
  const isPop=id=>id==='pkisa'||id==='porta'||id==='puzun',bots=strat().filter(p=>isPop(p.id)===pop),held=bots.filter(p=>p.positions.some(q=>q.coin===c)),tr=D.trades.filter(x=>x.coin===c&&BOTS[x.pid]).slice(0,5)
- const rad=ritems().filter(it=>it.price?.coin===c||(it.coins||[]).some(q=>q.symbol===c)).slice(0,4)
+ const rad=ritems().filter(it=>it.price?.coin===c||(it.coins||[]).some(q=>q.symbol===c)||(it.affects||[]).some(q=>q.symbol===c)).slice(0,5)
  const perf=[['24 saat',s?s.chg24:F.ch(1)],['7 gün',F.ch(7)],['30 gün',F.ch(30)],['90 gün',F.ch(90)],['200 gün',F.ch(200)]].filter(x=>x[1]!=null)
  const buy=x=>/^(al|buy)/i.test(x.side||'')
  return cpicker(coins,c)
@@ -373,7 +374,7 @@ const ACC={koyu:'#067657',nane:'#067657',turuncu:'#AE6708',mor:'#5347C4',mavi:'#
 const tone=it=>{const k=TONE[it.cover?.tone]?it.cover.tone:Object.keys(TONE)[Math.floor(rng(it.id)()*6)];return [k,...TONE[k]]}
 // Kart: görsel yerine renkli zemin üzerinde büyük başlık.
 function tcard(it,flat){const [k,bg,ink]=tone(it),n=it.title.length,fs=flat?22:n<26?38:n<42?31:26,pad=flat?0:[0,26,54][Math.floor(rng(it.id+'p')()*3)]
- return '<a class="rcard tc" href="#radar/'+encodeURIComponent(it.id)+'" style="background:'+bg+';color:'+ink+';padding-bottom:'+(24+pad)+'px"><span class="tk">'+esc(KIND[it.kind]||'')+'<i>'+fmtD(ts(it.date))+'</i></span><b style="font-size:'+fs+'px;color:'+(k==='koyu'?'#75F5BF':ink)+'">'+esc(it.title)+'</b><p style="color:'+(k==='koyu'?'#D5EAE2':ink)+'">'+esc(it.sub||it.summary||'')+'</p></a>'}
+ return '<a class="rcard tc" href="#radar/'+encodeURIComponent(it.id)+'" style="background:'+bg+';color:'+ink+';padding-bottom:'+(24+pad)+'px"><span class="tk">'+esc(KIND[it.kind]||'')+'<i>'+fmtD(ts(it.date))+'</i></span><b style="font-size:'+fs+'px;color:'+(k==='koyu'?'#75F5BF':ink)+'">'+esc(it.title)+'</b><p style="color:'+(k==='koyu'?'#D5EAE2':ink)+'">'+esc(it.sub||it.summary||'')+'</p>'+(!flat&&(it.affects||[]).length?'<span class="affs">'+map(it.affects.slice(0,5),c=>'<i>'+esc(c.symbol)+'</i>')+'</span>':'')+'</a>'}
 let AR=null
 const ritems=()=>(R?.items||[]).filter(x=>x&&x.id&&x.title)
 const aitems=()=>{const have=new Set(ritems().map(x=>x.id));return (AR?.items||[]).filter(x=>x&&x.id&&x.title&&!have.has(x.id))}
@@ -463,6 +464,7 @@ function radarDetail(it,A){const i=A.indexOf(it),prev=A[i+1],next=A[i-1],T=(it.t
   +(ch||T.length?box(h(ch?esc(it.price.coin)+' fiyatı ve olaylar':'Zaman çizelgesi')+div(ch&&T.length?'evgrid':'',ch+(T.length?'<ol class="tl">'+map(T,(t,j)=>'<li><span>'+(j+1)+'</span><div>'+sm(fmtD(ts(t.date)))+'<b>'+esc(t.title)+'</b><p>'+esc(t.text||'')+'</p></div></li>')+'</ol>':''))):'')
   +sec('Rakamlarla',it.chart?hbars(it.chart):'')
   +((it.views||[]).length?box(h('Kim ne diyor?')+div('grid views',map(it.views.slice(0,4),v=>div('view',sm(esc(v.who))+'<p>'+esc(v.text)+'</p>')))):'')
+  +((it.affects||[]).length?box(h('Bu haber hangi coinleri ilgilendiriyor?')+map(it.affects.slice(0,8),c=>'<div class="aff">'+line(cdot(c.symbol)+'<b>'+(D.candles?.[c.symbol]?'<a href="#piyasa/'+esc(c.symbol)+'">'+esc(c.symbol)+'</a>':esc(c.symbol))+'</b>'+sm(esc(c.name||cname(c.symbol))),spark(c.symbol))+(c.why?'<p class="why">'+esc(c.why)+'</p>':'')+'</div>')+'<p class="note">İlgi, haberin bu coinle doğrudan bağı olduğunu gösterir; fiyatın yönü hakkında bir şey söylemez.</p>'):'')
   +((it.metrics||[]).length?box(h('Hangi göstergelere bakılır?')+map(it.metrics.slice(0,5),m=>line('<b>'+esc(m.name)+'</b>','')+'<p class="why">'+esc(m.text)+'</p>')):'')
   +((it.coins||[]).length?box(h('Bu alandaki örnek projeler')+map(it.coins.slice(0,6),c=>line(cdot(c.symbol)+'<b>'+esc(c.symbol)+'</b>'+sm(esc(c.name)+(cinfo(c.symbol)?.cap?' · '+big(cinfo(c.symbol).cap)+' $ piyasa değeri':'')),spark(c.symbol))+(c.note?'<p class="why">'+esc(c.note)+'</p>':''))+'<p class="note">Örnekler konuyu anlatmak içindir, öneri değildir.</p>'):'')
   +(srcs(it.sources)?box(srcs(it.sources)+(it.check?'<p class="note">Doğrulama: '+esc(it.check)+'</p>':''),'srcbox'):'')
