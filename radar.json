@@ -1,6 +1,155 @@
 {
- "updated": "2026-12-23T05:59:37Z",
+ "updated": "2026-12-24T05:57:29Z",
  "items": [
+  {
+   "id": "2026-12-24-genius-eyalet-kurali",
+   "date": "2026-12-24",
+   "kind": "gundem",
+   "title": "ABD'de stablecoin'e eyalet yolu: sınır 10 milyar dolar",
+   "sub": "Hazine son kuralı yayımladı; yasa 18 Ocak'ta başlıyor",
+   "cover": {
+    "tone": "koyu"
+   },
+   "summary": "ABD Hazinesi 23 Aralık'ta, bir eyaletin stablecoin kurallarının federal kurallara ne zaman 'esasen benzer' sayılacağını belirleyen son kuralı yayımladı. Dolaşımda 10 milyar dolara kadar tokenı olan şirketler eyalet denetiminde kalabilecek; ama eyaletlerin başvuracağı kurul henüz başvuru almıyor.",
+   "body": [
+    "ABD'de bir finans şirketi ya federal bir kurumdan ya da bulunduğu eyaletten lisans alır; bankacılıkta bu ikili yapı çok eskidir. Temmuz 2025'te imzalanan GENIUS yasası aynı düzeni ödeme amaçlı stablecoinlere, yani değeri dolara sabitlenmiş ve karşılığı rezervde tutulan tokenlara getirdi. Yasa 18 Ocak 2027'de yürürlüğe giriyor. Açık kalan soru şuydu: bir eyaletin kuralları hangi ölçüye göre 'yeterince iyi' sayılacak?",
+    "Hazine 23 Aralık'ta bu ölçüyü kesinleştirdi. TheStreet ve crypto.news'e göre eyalet yolu yalnızca dolaşımdaki tokenı 10 milyar doları aşmayan şirketlere açık; bu sınır yasanın kendisinden geliyor. Eyalet, kurallarını Hazine Bakanı'nın başkanlık ettiği, Fed ve FDIC başkanlarının da yer aldığı bir kurula onaylatmak zorunda. Rezerv, tokenı paraya çevirme hakkı ve aylık rezerv açıklaması gibi başlıklarda eyalet federal kuralın özünü korumalı, isterse daha sıkısını koyabilir; sermaye, likidite ve risk yönetiminde daha serbest, ama sonuç en az federal kural kadar koruyucu olmalı.",
+    "Kuralın en somut kısmı geçiş süresi. 1 Aralık 2026'dan önce eyalet onayı almış ve fiilen token çıkarmış şirketler, eyaletlerinin başvurusu sonuçlanana kadar en çok 12 ay, en geç 18 Ocak 2028'e kadar çalışmayı sürdürebilecek. Bu sürede yeni çıkaracakları token miktarı sınırlı: crypto.news'e göre 1 Aralık 2025 ile 30 Kasım 2026 arasında çıkardıklarının iki katını aşamayacak. 18 Temmuz 2028'den sonra ise borsalar ve benzeri hizmet sağlayıcılar, izinli olmayan bir şirketin stablecoinini ABD'deki kişilere sunamayacak.",
+    "Önemi iki yerden geliyor. Birincisi, sınır büyüyen şirketi federal denetime doğru iter: TheStreet'e göre 10 milyar doları aşan ve banka olmayan bir eyalet şirketi, muafiyet almadıkça federal banka denetçisi OCC'ye geçer. Yani küçükler eyalette kalabilir, en büyükler federal çatı altında toplanır. İkincisi, takvim sıkışık: yasanın başlamasına haftalar kaldı ama Hazine kurulun başvuruları ne zaman almaya başlayacağını açıklamadı. Geçiş süresi tam da bu boşluğu kapatmak için var. Bu kural bir günde fiyata yansıyan türden değil; ABD'de kimin, hangi denetim altında dolar tokenı çıkarabileceğini belirliyor."
+   ],
+   "why": "Bir yasanın çıkması işin yarısıdır; kimin, hangi eşikle, hangi tarihten itibaren kapsama girdiğini uygulama kuralları belirler. Düzenleme haberinde başlığa değil eşiklere ve tarihlere bakmak gerekir.",
+   "timeline": [
+    {
+     "date": "2026-12-10",
+     "title": "FDIC kuralı",
+     "text": "Crypto Times'a göre FDIC kurulu, bankaların stablecoin çıkaran iştirakleri için son kuralı onayladı."
+    },
+    {
+     "date": "2026-12-14",
+     "title": "OCC başvuruları açıldı",
+     "text": "crypto.news'e göre Ekim'de kurallarını kesinleştiren OCC federal lisans başvurularını almaya başladı."
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Hazine'nin son kuralı",
+     "text": "Eyalet kurallarının federal kurallara 'esasen benzer' sayılma ölçütü ve 12 aylık geçiş süresi yayımlandı."
+    },
+    {
+     "date": "2027-01-18",
+     "title": "Yasa yürürlüğe giriyor",
+     "text": "GENIUS yasası ve geçiş süresi bu tarihte başlıyor."
+    },
+    {
+     "date": "2028-07-18",
+     "title": "İzinsiz tokenlara kapı kapanıyor",
+     "text": "Hizmet sağlayıcılar izinli olmayan şirketlerin stablecoinlerini ABD'deki kişilere sunamayacak."
+    }
+   ],
+   "views": [
+    {
+     "who": "Belirsizlik azaldı diyenler",
+     "text": "Eyalet lisansıyla çalışan şirketler yasa başladığında bir gecede kural dışı kalmayacak; hangi başlıkta federal kurala birebir uymaları gerektiği artık yazılı. Küçük şirketler için federal lisansa göre daha erişilebilir bir yol açık kalıyor."
+    },
+    {
+     "who": "Soru işaretleri sürüyor diyenler",
+     "text": "Kurul henüz başvuru almıyor; bir eyaletin onay alıp alamayacağı belli olmadan şirketler geçiş süresine girecek. Geçiş süresindeki token sınırı büyümeyi kısıtlıyor. Crypto Times'a göre OCC de aynı gün kendi kuralındaki 12 aylık gider karşılığı şartını yeniden gözden geçirdiğini duyurdu; yani federal taraftaki kurallar da tam oturmuş değil."
+    }
+   ],
+   "sources": [
+    {
+     "title": "TheStreet: Hazine'nin son kuralında 10 milyar dolarlık sınır (23 Aralık)",
+     "url": "https://www.thestreet.com/crypto/policy/treasurys-finalized-genius-act-rule-has-a-10-billion-catch"
+    },
+    {
+     "title": "ABD Hazinesi: basın duyurusu",
+     "url": "https://home.treasury.gov/news/press-releases/sb0721/"
+    },
+    {
+     "title": "crypto.news: Hazine eyalet stablecoin kurallarını belirledi (23 Aralık)",
+     "url": "https://crypto.news/treasury-genius-act-state-stablecoin-rules/"
+    },
+    {
+     "title": "Crypto Times: Hazine eyalet kurallarını belirledi (24 Aralık)",
+     "url": "https://www.cryptotimes.io/2026/12/24/us-treasury-sets-state-rules-for-stablecoin-issuers-under-genius-act/"
+    }
+   ],
+   "check": "Kuralın tarihi, 10 milyar dolarlık sınır ve 12 aylık geçiş süresi TheStreet, crypto.news ve Crypto Times'ta aynı; 1 Aralık şartı ve iki kat sınırı ilk ikisinde var. Hazine'nin duyurusu doğrudan açılamadı, adresi üç haberin bağlantısında görüldü. OCC'ye geçiş ve muafiyet tek kaynak (TheStreet), OCC'nin gözden geçirme duyurusu tek kaynak (Crypto Times)."
+  },
+  {
+   "id": "2026-12-24-yaptirim-raporu",
+   "date": "2026-12-24",
+   "kind": "gundem",
+   "title": "Yaptırım rekoru: 73 karar, yasaklı akış %32 düştü",
+   "sub": "TRM Labs: düşüşün neredeyse tamamı tek bir tokendan",
+   "cover": {
+    "tone": "kum"
+   },
+   "summary": "TRM Labs'e göre ABD, İngiltere ve AB 2026'da kriptoyla bağlantılı 73 yaptırım kararı aldı; 2025'te sayı 43'tü. Yaptırımlı adreslere giden para %32 azalıp 59,9 milyar dolara indi, ama Rusya bağlantılı tek bir token çıkarılınca tablo değişiyor: geri kalan akış %3 arttı.",
+   "body": [
+    "Yaptırım, bir devletin belirli kişi ve kuruluşlarla iş yapmayı yasaklamasıdır. Kriptoda bu, listeye cüzdan adreslerinin ve borsaların eklenmesi demek: kurallara uyan borsalar bu adreslerle işlemi keser, token çıkaran şirketler bakiyeleri dondurabilir. Blokzincir herkese açık olduğu için analiz şirketleri listedeki adreslere ne kadar para gittiğini tahmin edebilir. Bu rakamlar kesin sayım değil, şirketin adres eşleştirmesine dayanan tahminlerdir.",
+    "Blokzincir analiz şirketi TRM Labs 23 Aralık'ta yıllık yaptırım değerlendirmesini yayımladı. Buna göre üç yargı bölgesi 2026'da kriptoyla bağlantılı 73 karar aldı; bu, 2025'teki 43'ün yaklaşık %70 üzerinde ve bir rekor. 15 Aralık'a kadar yaptırımlı kuruluşlara giden kripto 59,9 milyar dolar; bir önceki yılın aynı dönemine göre yaklaşık %32 az. Kararların ağırlığı Rusya ve İran'da. İngiltere 26 Mayıs'ta HTX borsasını listeye aldı; AB 17 Aralık'ta kabul ettiği 22. pakette KuCoin'le işlemi yasakladı. The Block'a göre bunun ardından Binance ve Bybit KuCoin kaynaklı işlemleri kısıtladı; KuCoin ise yaptırım delmeye bilerek yardım ettiği iddiasını reddediyor.",
+    "Düşüşü doğru okumak için rakamı ikiye ayırmak gerekiyor. Azalmanın neredeyse tamamı A7A5'ten, yani Rusya'daki A7 ödeme ağının kullandığı rubleye sabitli stablecoinden geliyor: bu tokena giden akış 47,0 milyar dolardan 17,2 milyar dolara indi. A7A5 dışarıda bırakıldığında yaptırımlı kuruluşlara giden para azalmadı, yaklaşık %3 artarak 42,7 milyar dolara çıktı. Bu akışın yaklaşık %89'u stablecoinlerle yapıldı; 2025'te oran %96 civarındaydı.",
+    "Raporun asıl mesajı, listeye almanın tek başına akışı durdurmadığı. TRM'ye göre A7A5 dışındaki paranın yaklaşık %62'si, alıcılar o yıl yaptırım listesine girdikten sonra gitti. HTX kararın ardından cüzdanlarını değiştirdi; kapatılan Garantex'in devamı sayılan Grinex'in başka bir platform üzerinden çalışmayı sürdürdüğü değerlendiriliyor. Kullanıcı açısından sonuç somut: büyük bir borsa yaptırım listesine girdiğinde diğer borsalar oradan gelen parayı kabul etmeyebilir. Bir borsanın hukuki durumu, içindeki paranın başka yere taşınabilmesini doğrudan etkiler."
+   ],
+   "why": "Toplam rakamdaki büyük bir değişim çoğu zaman tek bir kalemden gelir; o kalemi ayırmadan 'düştü' ya da 'arttı' demek yanıltır. Ayrıca yaptırımın etkisi, listeye girmeyen borsaların nasıl davrandığına bağlıdır.",
+   "chart": {
+    "title": "Yaptırımlı kuruluşlara giden kripto",
+    "unit": "milyar $",
+    "bars": [
+     {
+      "label": "A7A5 (2025)",
+      "value": 47.0
+     },
+     {
+      "label": "A7A5 (2026)",
+      "value": 17.2
+     },
+     {
+      "label": "A7A5 dışı (2026)",
+      "value": 42.7
+     }
+    ],
+    "note": "TRM Labs, 23 Aralık 2026; 2026 rakamları 15 Aralık'a kadar. 2026'nın iki çubuğu toplam 59,9 milyar doları verir. Rakamlar şirket tahminidir."
+   },
+   "timeline": [
+    {
+     "date": "2026-05-26",
+     "title": "İngiltere HTX'i listeye aldı",
+     "text": "TRM'ye göre aynı kararda Exmo, Bitpapa ve Rapira da yer aldı."
+    },
+    {
+     "date": "2026-12-17",
+     "title": "AB'nin 22. paketi",
+     "text": "İşlem yasağı KuCoin'i ve 16 başka kuruluşu kapsayacak şekilde genişledi."
+    },
+    {
+     "date": "2026-12-23",
+     "title": "TRM raporu",
+     "text": "73 karar ve 59,9 milyar dolarlık akış rakamları yayımlandı."
+    }
+   ],
+   "views": [
+    {
+     "who": "Yaptırımlar işe yarıyor diyenler",
+     "text": "Karar sayısı rekor kırdı ve en büyük kalem olan A7A5'e giden para yaklaşık üçte bire indi. Hedefin tek tek adresler yerine ağlar olması, büyük borsaları da karşı taraflarını seçmeye zorluyor."
+    },
+    {
+     "who": "Yer değiştiriyor diyenler",
+     "text": "A7A5 çıkarıldığında akış azalmadı, hafifçe arttı. Listeye alınan platformlar cüzdan değiştirip başka adlarla çalışmayı sürdürüyor; paranın çoğu da karar çıktıktan sonra gitti."
+    }
+   ],
+   "sources": [
+    {
+     "title": "The Block: Yaptırımlı kuruluşlara akış %32 düştü (23 Aralık)",
+     "url": "https://www.theblock.co/news/regulation/2026-12-23-crypto-inflows-to-sanctioned-entities-fell-32-to-nearly-60-billion-in-2026-trm-labs-456655"
+    },
+    {
+     "title": "TRM Labs: 2026'da yaptırım kararları %70 arttı (23 Aralık)",
+     "url": "https://www.trmlabs.com/resources/blog/us-uk-and-eu-crypto-sanctions-designations-rose-70-in-2026-as-enforcement-moved-to-networks"
+    }
+   ],
+   "check": "Rakamlar TRM Labs'in kendi yazısında ve onu aktaran The Block haberinde aynı; ancak asıl kaynak tek (TRM), bağımsız ikinci bir ölçüm bulunamadı. Stablecoin payını TRM A7A5 dışındaki akış için %89 veriyor, The Block 'yaklaşık %90' diye genel yazıyor. Rakamlar 15 Aralık'a kadar olan dönemi kapsıyor ve şirket tahminidir."
+  },
   {
    "id": "2026-12-23-kuantum-takvimi",
    "date": "2026-12-23",
@@ -734,6 +883,20 @@
     "domain": "therecord.media",
     "tier": "haber",
     "use": "Siber güvenlik ve kripto hırsızlığı haberleri"
+   },
+   {
+    "name": "TheStreet",
+    "domain": "thestreet.com",
+    "tier": "haber",
+    "use": "ABD düzenleme ve ağ güncellemesi haberleri",
+    "note": "Kripto bölümü; rakamlar ikinci kaynakla karşılaştırılır."
+   },
+   {
+    "name": "TRM Labs",
+    "domain": "trmlabs.com",
+    "tier": "haber",
+    "use": "Yaptırım ve yasa dışı akış raporları",
+    "note": "Şirket raporu: rakamlar tahmindir, şirket uyum yazılımı satar; kaynağın adıyla verilir."
    },
    {
     "name": "Cointelegraph",
