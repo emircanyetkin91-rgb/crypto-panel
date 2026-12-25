@@ -1,6 +1,208 @@
 {
- "updated": "2026-12-24T05:57:29Z",
+ "updated": "2026-12-25T06:00:13Z",
  "items": [
+  {
+   "id": "2026-12-25-noel-opsiyon-vadesi",
+   "date": "2026-12-25",
+   "kind": "gundem",
+   "title": "Noel sabahı 9 milyar dolarlık Bitcoin opsiyonu doluyor",
+   "sub": "Alım opsiyonlarının çoğu fiyatın çok üstünde kaldı",
+   "cover": {
+    "tone": "turuncu"
+   },
+   "summary": "25 Aralık 08:00 UTC'de Deribit borsasında yaklaşık 9 milyar dolarlık Bitcoin opsiyonunun vadesi doluyor. TheStreet'in derlediği veriye göre yükseliş bekleyen sözleşmelerin büyük bölümü 60 bin dolar ve üstüne yazılmıştı; fiyat ise 49 bin dolar dolayında.",
+   "body": [
+    "Opsiyon, bir varlığı ileride belli bir fiyattan alma (alım opsiyonu) ya da satma (satım opsiyonu) hakkı veren sözleşmedir; hak belli bir tarihte sona erer, buna vade denir. Vade günü fiyat, sözleşmedeki fiyatın yanlış tarafında kalırsa sözleşme değersiz kapanır ve alıcı ödediği primi kaybeder. Kripto opsiyonlarının büyük bölümü Deribit borsasında işlem görür ve en büyük vadeler çeyrek sonlarının son cuma günlerine denk gelir. Bu yıl o gün Noel'e rastladı.",
+    "TheStreet'in 23 Aralık'ta Deribit verisinden derlediğine göre bugün yaklaşık 195.800 BTC'lik, 9 milyar doları aşan sözleşme sona eriyor: bunun yaklaşık 123.100 BTC'si alım, 72.700 BTC'si satım opsiyonu. Rakam kaynağa ve güne göre değişiyor: 24/7 Wall St 19 Aralık verisiyle 209.588 BTC (yaklaşık 9,9 milyar dolar) demişti; FinanceFeeds ise Deribit, OKX, Bybit ve Binance'i birlikte sayarak toplamı yaklaşık 12,1 milyar dolar olarak hesaplıyor. Fark, fiyatın ve açık sözleşme sayısının her gün değişmesinden ve hangi borsaların sayıldığından geliyor.",
+    "Asıl dikkat çeken, sözleşmelerin dağılımı. TheStreet'e göre alım opsiyonlarının yaklaşık yüzde 84,5'i 60 bin dolar ve üstüne yazılmış; o günkü fiyatla yalnızca yüzde 2,5 kadarı kazançta, satım opsiyonlarının ise kabaca yarısı kazançtaydı. Yani yıl sonu için yükselişe oynayanların büyük çoğunluğu primini kaybediyor. Glassnode'a dayandırılan 'azami acı' seviyesi 60 bin dolar ve fiyat Kasım başından beri bu seviyenin altında. Bitcoin 24 Aralık'ta 49 bin dolar dolayındaydı (FinanceFeeds 14:56 UTC'de 48.974, CoinMarketCap 49.154 dolar yazdı).",
+    "Bu neden önemli? Büyük bir vade dolduğunda, opsiyon satan kurumların kendini korumak için tuttuğu alım-satım pozisyonları da kapanır; fiyatı belli seviyelere çeken ya da orada tutan bir etken ortadan kalkar. Üstelik bugün ABD borsaları kapalı, işlem hacmi düşük: Glassnode'a göre son haftanın spot hacmi önceki aya göre yaklaşık yüzde 18 daha azdı. Hacim düşükken aynı büyüklükte bir emir fiyatı daha çok oynatır. Yine de ölçüyü kaçırmamak gerek: TheStreet'e göre yılın en büyük vadesi yaklaşık 15,9 milyar dolarla 25 Eylül'deydi; bugünkü vade büyük ama rekor değil. Vadenin fiyatı hangi yöne iteceğini önceden bilmenin de bir yolu yok."
+   ],
+   "why": "Opsiyon vadesi haberlerinde tek bir dolar rakamına değil, sözleşmelerin hangi fiyatlara yazıldığına ve kaçının kazançta olduğuna bakmak gerekir. Aynı vade için farklı rakamlar görmek normaldir: fiyat, tarih ve sayılan borsalar değişir.",
+   "timeline": [
+    {
+     "date": "2026-12-09",
+     "title": "Fed faiz artırdı",
+     "text": "FinanceFeeds ve BBN Times'a göre Fed politika faizini yüzde 4,00-4,25 aralığına çıkardı; piyasa Ocak'ta yeni bir artış ihtimalini fiyatlıyor."
+    },
+    {
+     "date": "2026-12-22",
+     "title": "49.500 dolara sıçrama",
+     "text": "Açığa satış yapanların pozisyonları kapanırken fiyat 9 Aralık'tan beri en yüksek seviyeye çıktı."
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Fonlara küçük giriş",
+     "text": "ABD'deki spot Bitcoin fonlarına iki günlük çıkışın ardından net 19,8 milyon dolar girdi (FinanceFeeds ve CoinMarketCap)."
+    },
+    {
+     "date": "2026-12-24",
+     "title": "CME'de Aralık vadesi kapandı",
+     "text": "24/7 Wall St'e göre CME'nin Aralık vadeli Bitcoin sözleşmelerinde son işlem günüydü."
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Deribit vadesi",
+     "text": "Sözleşmeler 08:00 UTC'de, son yarım saatin ortalama fiyatı üzerinden kapanıyor."
+    }
+   ],
+   "price": {
+    "coin": "BTC",
+    "days": 30
+   },
+   "views": [
+    {
+     "who": "Vade sonrası hareket alanı açılır diyenler",
+     "text": "Açık sözleşmelerin büyük bölümü silinince fiyatı belli seviyelerde tutan korunma işlemleri de biter. Tatil haftasında hacim düşük olduğu için, vade sonrasında fiyat her iki yönde de alışılmıştan sert oynayabilir."
+    },
+    {
+     "who": "Abartılıyor diyenler",
+     "text": "Alım opsiyonlarının çoğu fiyatın çok uzağında olduğu için zaten değersizdi; bunların kapanması piyasada gerçek bir alım ya da satım doğurmaz. 'Azami acı' bir fiyat hedefi değildir: fiyat Kasım başından beri o seviyenin altında kaldı ve oraya çekilmedi."
+    }
+   ],
+   "chart": {
+    "title": "25 Aralık'ta dolan Bitcoin opsiyonları (Deribit)",
+    "unit": "BTC",
+    "bars": [
+     {
+      "label": "Alım opsiyonları",
+      "value": 123100
+     },
+     {
+      "label": "Satım opsiyonları",
+      "value": 72700
+     }
+    ],
+    "note": "Kaynak: TheStreet'in Deribit verisinden derlemesi, 23 Aralık 2026. Rakamlar yaklaşıktır."
+   },
+   "affects": [
+    {
+     "symbol": "BTC",
+     "name": "Bitcoin",
+     "cg": "bitcoin",
+     "why": "Vadesi dolan sözleşmeler doğrudan Bitcoin fiyatı üzerine yazılmış opsiyonlar."
+    }
+   ],
+   "sources": [
+    {
+     "title": "TheStreet (AOL üzerinden): Noel günü 9 milyar dolarlık vade (23 Aralık)",
+     "url": "https://www.aol.com/articles/bitcoin-bulls-face-9-billion-181000000.html"
+    },
+    {
+     "title": "FinanceFeeds: Bitcoin Noel arifesinde 49 bin dolar yakınında (24 Aralık)",
+     "url": "https://financefeeds.com/bitcoin-price-today-near-49000-on-christmas-eve-with-19-8-million-back-into-etfs/"
+    },
+    {
+     "title": "24/7 Wall St (Yahoo Finance üzerinden): Noel'de iki büyük vade (20 Aralık)",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-faces-two-major-options-154825857.html"
+    },
+    {
+     "title": "CoinMarketCap: 24 Aralık günlük özet",
+     "url": "https://coinmarketcap.com/academy/article/crypto-news-today-dec-24-2026"
+    }
+   ],
+   "check": "Vadenin yaklaşık 9 milyar dolar olduğu TheStreet (23 Aralık) ve FinanceFeeds'in Bloomberg'e dayandırdığı rakamla uyumlu; 24/7 Wall St'in 19 Aralık rakamı (9,9 milyar) ve FinanceFeeds'in dört borsa toplamı (12,1 milyar) ayrıca yazıldı. Sözleşme dağılımı tek kaynak (TheStreet); Deribit sayfası doğrudan açılamadı ve vadenin nasıl sonuçlandığı yazım sırasında bilinmiyordu."
+  },
+  {
+   "id": "2026-12-25-cin-madencilik-taslagi",
+   "date": "2026-12-25",
+   "kind": "gundem",
+   "title": "Çin madencilik yasağını cihaz üretimine genişletiyor",
+   "sub": "Taslak, üretimi, satışı ve tamiri de madencilik sayıyor",
+   "cover": {
+    "tone": "mavi"
+   },
+   "summary": "Çin'in planlama kurumu NDRC 22 Aralık'ta, 'sanal para madenciliği' tanımını madencilik cihazlarının üretimi, satışı, ithalatı ve tamirini de kapsayacak biçimde genişleten bir taslak yayımladı. Görüşler 21 Ocak'a kadar toplanıyor; taslakta ceza ya da yürürlük tarihi yok.",
+   "body": [
+    "Bitcoin ağında işlemleri onaylayan ve yeni blokları üreten bilgisayarlara madenci denir. Bu iş için yalnızca madenciliğe yarayan özel cihazlar kullanılır; ağın toplam işlem gücüne 'hash oranı' adı verilir. Çin 2021'de madenciliği yasakladı ama iki şey değişmedi: cihazların büyük bölümü hâlâ Çinli şirketlerce üretiliyor ve ülkede madencilik tümüyle bitmedi.",
+    "Bitcoin Magazine'in aktardığına göre Ulusal Kalkınma ve Reform Komisyonu (NDRC) 22 Aralık'ta bir taslak bildirim yayımladı. Taslak, madencilik cihazlarının ithalatını, devrini, üretimini, satışını, kullanımını, depolanmasını, tamirini ve değiştirilmesini 'madencilik faaliyeti' sayıyor; madencilik havuzlarını ve yazılımlarını da kapsama alıyor. Metindeki 'bunlarla sınırlı olmamak üzere' ifadesi, kapsamın ileride daha da genişletilmesine kapı bırakıyor. Görüş verme süresi 21 Ocak 2027'de bitiyor. Taslak bir ceza ya da uygulama takvimi içermiyor; son hâlinin ne zaman çıkacağı da açıklanmadı.",
+    "Önemi, cihaz üretiminin nerede toplandığından geliyor. Bitcoin Magazine'in Reuters'ın Haziran 2025 tarihli haberine dayandırdığı rakama göre Bitmain, Canaan ve MicroBT dünyadaki madencilik cihazlarının yüzde 90'ından fazlasını üretiyor; üçü de Çin kökenli. Şimdiye kadar yasak madencilik yapmayı hedefliyordu; bu taslak ise üretim ve satış zincirini de aynı tanımın içine alıyor. Aynı habere göre Şubat 2026'da merkez bankasının öncülüğünde sekiz kurum mevcut tesislerin kapatılmasını ve cihazların yurt içinde satışının yasaklanmasını istemişti; taslak bu çizginin devamı.",
+    "İki noktayı karıştırmamak gerekir. Birincisi, bu henüz bir taslak: yürürlükte değil ve metin değişebilir. Bazı başlıklar 'Çin Bitcoin madenciliğini yeniden yasaklıyor' dese de belge bir tanım değişikliği öneriyor. İkincisi, yasağa rağmen Hashrate Index'in 2026 son çeyrek tahminine göre dünya hash oranının yüzde 11,7'si hâlâ Çin'de; yani kâğıt üzerindeki kural ile sahadaki durum aynı değil. İzlenecek olan, son metnin ihracat için yapılan üretimi de kapsayıp kapsamayacağı: kapsarsa üreticilerin üretimi yurt dışına taşıması gerekebilir, bu da dünyadaki madencilerin cihaz bulmasını ve maliyetini etkiler."
+   ],
+   "why": "Bir ağın güvenliği yalnızca madencilere değil, cihazı üreten birkaç şirkete de bağlıdır; üretim tek ülkede toplandığında o ülkenin kuralı herkesi ilgilendirir. Düzenleme haberinde 'taslak' ile 'yürürlükteki kural' ayrımına bakmak gerekir.",
+   "timeline": [
+    {
+     "date": "2021-09-24",
+     "title": "İlk yasak",
+     "text": "NDRC ve on kurum madenciliğin sonlandırılmasını isteyen bildirimi yayımladı."
+    },
+    {
+     "date": "2026-12-22",
+     "title": "Tanım taslağı",
+     "text": "NDRC, madencilik tanımını cihaz üretimi, satışı ve tamirine genişleten taslağı görüşe açtı."
+    },
+    {
+     "date": "2027-01-21",
+     "title": "Görüş süresi bitiyor",
+     "text": "Son metnin tarihi belli değil."
+    }
+   ],
+   "views": [
+    {
+     "who": "Kapsam ciddi biçimde genişliyor diyenler",
+     "text": "Üretim, satış ve tamir de tanıma girerse yasak ilk kez cihaz üreticilerinin ana işine dokunur. Ucu açık ifade, düzenleyiciye kapsamı sonradan büyütme alanı bırakıyor."
+    },
+    {
+     "who": "Henüz erken diyenler",
+     "text": "Taslakta ceza ve takvim yok; 2021'deki yasak da madenciliği tümüyle bitirmedi. Üreticiler zaten zor bir dönemde: Bitcoin Magazine'e göre Canaan'ın cihaz satış geliri Kasım'da bir yıl öncesine göre yüzde 96 düştü, yani sektörün asıl sorunu şimdilik talep."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Bitcoin Magazine: Çin madencilik tanımını genişletmeyi öneriyor (23 Aralık)",
+     "url": "https://bitcoinmagazine.com/news/china-proposes-wider-crypto-mining"
+    },
+    {
+     "title": "Cryptopolitan: Taslak cihaz üretimi, satışı ve tamirini kapsıyor",
+     "url": "https://www.cryptopolitan.com/china-widen-crypto-mining-to-cover-rigs/"
+    },
+    {
+     "title": "The Crypto Desk bülteni (24 Aralık)",
+     "url": "https://thecryptodesk.substack.com/p/the-crypto-desk-thursday-24-december"
+    }
+   ],
+   "check": "Taslağın tarihi, kapsamı ve 21 Ocak'taki görüş süresi Bitcoin Magazine ile The Crypto Desk bülteninde aynı; Bitcoin Magazine NDRC'nin taslak metnine bağlantı veriyor ama resmî sayfa doğrudan açılmadı. Yüzde 90 üretim payı (Reuters, Haziran 2025), yüzde 11,7 hash payı (Hashrate Index) ve Canaan rakamı yalnızca Bitcoin Magazine aktarımıyla; Şubat 2026 bildirimi de yalnızca bu kaynakta."
+  },
+  {
+   "id": "2026-12-25-azami-aci",
+   "date": "2026-12-25",
+   "kind": "kavram",
+   "title": "Opsiyonlarda 'azami acı' nedir?",
+   "sub": "Vade günü en çok sözleşmenin boşa çıktığı fiyat",
+   "cover": {
+    "tone": "nane"
+   },
+   "summary": "Azami acı (max pain), vade günü opsiyon alıcılarının toplamda en çok kaybettiği, satıcıların en az ödeme yaptığı fiyat seviyesidir. Sık anılır ama bir fiyat tahmini değildir.",
+   "body": [
+    "Bir opsiyonun vadesi dolduğunda her sözleşme için tek soru vardır: fiyat, sözleşmede yazan kullanım fiyatının hangi tarafında? Alım opsiyonu, fiyat kullanım fiyatının üstündeyse para kazandırır; satım opsiyonu altındaysa. Öbür durumda sözleşme değersiz kapanır. Farklı fiyat seviyeleri için tüm açık sözleşmelerin toplam değeri hesaplanabilir. Bu toplamın en küçük olduğu seviyeye azami acı denir: alıcıların en çok primi boşa giden, satıcıların en az ödeme yaptığı nokta.",
+    "Kavramın ünü bir iddiadan gelir: opsiyonları çoğunlukla büyük kurumlar satar, onlar da riskini dengelemek için vadeye doğru alım satım yapar; bu işlemler fiyatı azami acı seviyesine doğru çekebilir. Bazı vadelerde fiyat gerçekten o seviyeye yakın kapanır. Ama bu bir kural değildir. Bugünkü vade iyi bir örnek: Glassnode'a dayandırılan seviye 60 bin dolar, fiyat ise Kasım başından beri bunun altında ve vade yaklaşırken oraya yaklaşmadı.",
+    "Rakamı okurken iki şeye dikkat etmek gerekir. Seviye, kimin hangi borsaları saydığına ve hangi gün hesapladığına göre değişir: aynı vade için 58 bin, 60 bin ve 64 bin dolar diyen kaynaklar oldu. Ayrıca azami acı yalnızca açık sözleşmelerin dağılımını özetler; faiz kararı, fon akışı ya da beklenmedik bir haber gibi fiyatı asıl oynatan etkenleri içermez."
+   ],
+   "flow": [
+    {
+     "title": "Sözleşmeler dizilir",
+     "text": "Aynı gün dolan tüm alım ve satım opsiyonları kullanım fiyatlarına göre sıralanır."
+    },
+    {
+     "title": "Her fiyat için hesaplanır",
+     "text": "Fiyat o seviyede kapansaydı alıcılara toplam ne kadar ödenirdi, tek tek hesaplanır."
+    },
+    {
+     "title": "En küçük toplam bulunur",
+     "text": "Ödemenin en az olduğu seviye azami acıdır; yeni sözleşme açıldıkça yeri değişir."
+    }
+   ],
+   "why": "Haberlerde 'azami acı şu fiyatta' cümlesi çoğu zaman bir hedef gibi sunulur. Aslında yalnızca sözleşmelerin nereye yığıldığını gösteren bir özet rakamdır.",
+   "sources": [
+    {
+     "title": "TheStreet (AOL üzerinden): Noel günü 9 milyar dolarlık vade (23 Aralık)",
+     "url": "https://www.aol.com/articles/bitcoin-bulls-face-9-billion-181000000.html"
+    },
+    {
+     "title": "FinanceFeeds: Bitcoin Noel arifesinde 49 bin dolar yakınında (24 Aralık)",
+     "url": "https://financefeeds.com/bitcoin-price-today-near-49000-on-christmas-eve-with-19-8-million-back-into-etfs/"
+    }
+   ]
+  },
   {
    "id": "2026-12-24-genius-eyalet-kurali",
    "date": "2026-12-24",
@@ -780,6 +982,16 @@
  ],
  "watch": [
   {
+   "symbol": "BTC",
+   "name": "Bitcoin",
+   "sector": "Ana ağ",
+   "cg": "bitcoin",
+   "in_bots": true,
+   "note": "25 Aralık'ta Deribit'te yaklaşık 9 milyar dolarlık Bitcoin opsiyonunun vadesi doldu; ilgili kart vadenin yapısını anlatıyor.",
+   "since": "2026-12-25",
+   "item": "2026-12-25-noel-opsiyon-vadesi"
+  },
+  {
    "symbol": "ONDO",
    "name": "Ondo Finance",
    "sector": "RWA",
@@ -921,6 +1133,20 @@
     "tier": "haber",
     "use": "Yaptırım ve yasa dışı akış raporları",
     "note": "Şirket raporu: rakamlar tahmindir, şirket uyum yazılımı satar; kaynağın adıyla verilir."
+   },
+   {
+    "name": "FinanceFeeds",
+    "domain": "financefeeds.com",
+    "tier": "haber",
+    "use": "Günlük fon akışı ve piyasa özeti",
+    "note": "Farside ve Bloomberg rakamlarını adıyla aktarıyor; asıl kaynak açılabiliyorsa o tercih edilir."
+   },
+   {
+    "name": "Bitcoin Magazine",
+    "domain": "bitcoinmagazine.com",
+    "tier": "haber",
+    "use": "Madencilik ve düzenleme haberleri; resmî belgelere bağlantı verir",
+    "note": "Sahibi Bitcoin tutan bir şirket; haber bölümü kullanılır, yorum ve başlık tonu dikkatle okunur."
    },
    {
     "name": "Cointelegraph",
