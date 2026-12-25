@@ -89,6 +89,7 @@ h1,h2,h3,.rtitle,.rcard.tc b,.vband>b,.rmeta b{font-family:D,Georgia,"Times New 
 h1{letter-spacing:-.6px}h2{letter-spacing:-.2px}.box>h2,.pair>h2{letter-spacing:-.2px}.rdetail .box h2{letter-spacing:0}.rtitle,.rhero .rtitle{letter-spacing:-.015em}.rcard.tc b{letter-spacing:-.01em;line-height:1.16}.vband b{letter-spacing:-.012em;line-height:1.14}.thesis h3 span,.flow span{font-family:I,sans-serif}
 .cn{min-width:0}
 @media(max-width:700px){.line:has(.cn){flex-wrap:wrap;row-gap:4px}.line:has(.cn)>.right{margin-left:46px}}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 0;font-size:13px}.pager .muted{opacity:.5;font-weight:700}.table+.pager{margin-top:25px;border-top:1px solid var(--line)}
 .sbtn{display:none}
 @media(min-width:1041px){
  header .wrap{position:relative}.sbtn{display:grid;position:absolute;right:14px;top:22px;width:32px;height:32px;border-radius:9px}
@@ -500,9 +501,11 @@ function radarDetail(it,A){const i=A.indexOf(it),prev=A[i+1],next=A[i-1],T=(it.t
   +(prev||next?div('grid rnav',(next?'<a class="rcard mini" href="#radar/'+encodeURIComponent(next.id)+'">'+sm('Daha yeni')+'<b>'+esc(next.title)+'</b></a>':'<span></span>')+(prev?'<a class="rcard mini right" href="#radar/'+encodeURIComponent(prev.id)+'">'+sm('Daha eski')+'<b>'+esc(prev.title)+'</b></a>':'')):'')
   +'<p class="note">Bu içerik öğrenme amaçlıdır. Yapay zekâ tarafından haber kaynaklarından derlenir, hata içerebilir. Yatırım tavsiyesi değildir.</p></div>'}
 function transactions(f){
- const all=D.trades.filter(t=>BOTS[t.pid]),L=all.filter(t=>!f||(f==='al'?t.side==='AL':t.side!=='AL')),cl=D.closed.filter(c=>BOTS[c.pid]),wins=cl.filter(c=>c.pnl>0).length,net=cl.reduce((a,c)=>a+c.pnl,0),cost=all.reduce((a,t)=>a+(t.cost||0),0)
+ const all=D.trades.filter(t=>BOTS[t.pid]),L=all.filter(t=>!f||(f==='al'?t.side==='AL':t.side!=='AL')),cl=D.closed.filter(c=>BOTS[c.pid]),wins=cl.filter(c=>c.pnl>0).length,net=cl.reduce((a,c)=>a+c.pnl,0),cost=all.reduce((a,t)=>a+(t.cost||0),0),PER=10,np=Math.ceil(L.length/PER),hr='islemler'+(f?'/'+f:'')
+ if(ui.pf!==f){ui.pf=f;ui.pg=0}
+ const pi=Math.min(ui.pg||0,Math.max(0,np-1))
  return box(div('four',metric('Toplam işlem',nf(all.length))+metric('Kapanan işlem',nf(cl.length),cl.length?wins+' kârlı':'')+metric('Kapananların sonucu',cl.length?money(net):'–','',cl.length?cls(net):'')+metric('Komisyon ve kayma',usd(cost,2))))
-  +box(pair(h('İşlem geçmişi'),tabs([['islemler','Tümü'],['islemler/al','Alım'],['islemler/sat','Satım']],'islemler'+(f?'/'+f:'')))+(L.length?txRows(L.slice(0,ui.shown))+(L.length>ui.shown?'<a class="more" data-more href="#islemler'+(f?'/'+f:'')+'">'+(L.length-ui.shown)+' işlem daha göster</a>':''):empty('Henüz işlem yok. Bir bot alım ya da satım yaptığında zamanı, tutarı ve nedeniyle burada listelenir.')))}
+  +box(pair(h('İşlem geçmişi'),tabs([['islemler','Tümü'],['islemler/al','Alım'],['islemler/sat','Satım']],'islemler'+(f?'/'+f:'')))+(L.length?txRows(L.slice(pi*PER,pi*PER+PER))+(np>1?'<div class="pager">'+(pi>0?'<a class="link" data-pg="'+(pi-1)+'" href="#'+hr+'">← Önceki</a>':'<span class="muted">← Önceki</span>')+'<small>Sayfa '+(pi+1)+' / '+np+' · '+nf(L.length)+' işlem</small>'+(pi<np-1?'<a class="link" data-pg="'+(pi+1)+'" href="#'+hr+'">Sonraki →</a>':'<span class="muted">Sonraki →</span>')+'</div>':''):empty('Henüz işlem yok. Bir bot alım ya da satım yaptığında zamanı, tutarı ve nedeniyle burada listelenir.')))}
 function learn(){return div('hero',tag('Sanal portföy')+num('Botlar nasıl karar verir?')+'<p>AgentX stratejileri sanal bakiyeyle karşılaştırır. Gerçek emir göndermez. Sonuçlar yatırım tavsiyesi değildir.</p>')
  +div('three',map(['Fiyatı izle','Momentumu kontrol et','Kararı kaydet'],(t,i)=>box('<small style="margin-bottom:10px">0'+(i+1)+'</small>'+h(t)+'<p>'+['Ana portföy, kapanış fiyatını son 100 günün ortalamasıyla karşılaştırır.','Son 30 günlük değişim pozitifse ikinci koşul sağlanır.','İki koşul da sağlanırsa bot alır. Biri bozulduğunda nakde döner.'][i]+'</p>')))
  +div('grid',box(h('Göstergeleri okuma')+line('Ortalama',tag('Eşik altında','gray'))+line('Momentum',tag('Pozitif'))+'<p>Bu örnekte iki koşuldan yalnızca biri sağlandı. Bot yeni pozisyon açmak için ikisini de bekler.</p>')
@@ -540,7 +543,8 @@ document.addEventListener('click',e=>{
  if(a.dataset.iv){e.preventDefault();ui.iv=a.dataset.iv;render()}
  else if('sig' in a.dataset){e.preventDefault();ui.sigAll=!ui.sigAll;render()}
  else if('rf' in a.dataset){e.preventDefault();ui.rf=a.dataset.rf;document.body.classList.remove('menu');if(location.hash!=='#radar')location.hash='radar';else render()}
- else if('more' in a.dataset){e.preventDefault();ui.shown+=60;render()}})
+ else if('more' in a.dataset){e.preventDefault();ui.shown+=60;render()}
+ else if('pg' in a.dataset){e.preventDefault();ui.pg=+a.dataset.pg;render();document.querySelector('.pager')?.closest('.box').scrollIntoView({block:'nearest'})}})
 const closePick=()=>document.querySelectorAll('.cmenu').forEach(m=>{m.hidden=true;m.previousElementSibling?.setAttribute('aria-expanded','false')})
 document.addEventListener('click',e=>{const b=e.target.closest('.cbtn');if(b){const m=b.nextElementSibling,open=m.hidden;closePick();if(open){m.hidden=false;b.setAttribute('aria-expanded','true');const i=m.querySelector('input');i.value='';filterPick(i);if(!matchMedia('(pointer:coarse)').matches)i.focus()}}else if(!e.target.closest('.cmenu'))closePick()})
 function filterPick(i){const q=i.value.trim().toLocaleLowerCase('tr-TR'),m=i.closest('.cmenu');let n=0;m.querySelectorAll('.clist a').forEach(a=>{const ok=!q||a.dataset.q.includes(q);a.hidden=!ok;n+=ok});m.querySelector('.cnone').hidden=n>0}
