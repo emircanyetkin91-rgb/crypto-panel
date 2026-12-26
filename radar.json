@@ -1,6 +1,190 @@
 {
- "updated": "2026-12-25T06:00:13Z",
+ "updated": "2026-12-26T05:58:02Z",
  "items": [
+  {
+   "id": "2026-12-26-coinbase-noel-hirsizligi",
+   "date": "2026-12-26",
+   "kind": "gundem",
+   "title": "Coinbase'in kendi kasasından Noel günü para çalındı",
+   "sub": "Analistler 80-86 milyon dolar diyor; şirket rakam vermedi",
+   "cover": {
+    "tone": "koyu"
+   },
+   "summary": "ABD'nin en büyük kripto borsası Coinbase, 25 Aralık'ta para yatırma işlemlerindeki bir yazılım hatasının kullanılarak şirkete ait paranın çalındığını doğruladı. Müşteri varlıklarına dokunulmadığını söylüyor; zincir analistleri kaybı 80-86 milyon dolar olarak hesaplıyor, şirket ise yalnızca 'küçük bir miktar' diyor.",
+   "body": [
+    "Bir borsada iki ayrı kasa vardır: müşterilerin emanet ettiği varlıklar ve şirketin kendi parası. Borsa, gelen yatırımları kaydeden, bakiyeleri güncelleyen ve çekim taleplerini ödeyen yazılımlarla çalışır. Bu yazılımlardaki bir hata, hiç kimsenin şifresi çalınmadan da para kaybına yol açabilir: sistem, olmayan ya da eksik bir yatırımı gerçekmiş gibi sayarsa karşılığında gerçek para öder. Bu tür olaylara 'saldırı' denir ama aslında bir hesap kırma değil, bir muhasebe açığının kullanılmasıdır.",
+    "25 Aralık sabahı zincir üstü hareketleri izleyen analistler, Coinbase'den art arda çıkan büyük transferleri fark etti. MLM Onchain adlı analist tek bir tarafın birkaç saatte yaklaşık 80 milyon dolar çektiğini yazdı; paranın çoğu dolar sabitli USDC'ydi, küçük bir kısmı Coinbase'in Bitcoin karşılığı çıkardığı cbBTC. Lookonchain ise yaklaşık 40 cüzdanı aynı kişiye bağlayarak toplamı 86 milyon doların üstünde hesapladı. Birkaç saat sonra Coinbase'in güvenlik sorumlusu Jeff Lunglhofer X'te, o sabah bir 'yatırım işleme hatası' tespit ettiklerini ve bunun şirket parasından 'küçük bir miktar' almak için kullanıldığını yazdı. Şirkete göre hata kapatıldı, müşteri varlıkları ve hesaplar etkilenmedi, sorumluların peşine düşüldü.",
+    "Rakam konusunda dürüst olmak gerekir: 80 ve 86 milyon dolar analist tahminidir. Coinbase tutarı açıklamadı, analistlerin izlediği cüzdanların tamamının bu hatayla ilgili olduğunu da doğrulamadı. Hatanın tam olarak nasıl çalıştığı ve paranın ne kadarının geri alınabileceği de bilinmiyor.",
+    "Olayı öğretici yapan iki ayrıntı var. Birincisi, çalınan paranın izlediği yol: USDC'yi çıkaran şirket (Circle) belirli adreslerdeki parayı dondurabilir. Analistlere göre fonlar çok kısa sürede Ethereum'a (38-42 bin ETH) ve yaklaşık 18,7 milyon DAI'ye çevrildi; bu ikisinde coin düzeyinde böyle bir dondurma düğmesi yok. Finance Magnates'in işaret ettiği gibi, bu takas en doğrudan geri alma yolunu kapatıyor. İkincisi, zamanlama: olay ekiplerin en seyrek olduğu tatil sabahında yaşandı. Kaybı şirketin üstlenmesi müşteri açısından iyi haber; ama sektörün en sıkı denetlenen, halka açık borsasında bile para giriş-çıkış yazılımının tek bir hatayla on milyonlarca dolar sızdırabildiğini gösteriyor. ABD borsaları 25 Aralık'ta kapalı olduğu için şirket hissesi habere henüz tepki vermedi; işlemler 28 Aralık Pazartesi başlıyor."
+   ],
+   "why": "Borsa haberlerinde ilk sorulacak soru 'kimin parası gitti?' olmalı: müşteri varlığı mı, şirketin kendi kasası mı. İkinci ders: çalınan para dondurulabilen bir stablecoin'den dondurulamayan varlıklara ne kadar hızlı geçerse geri alınması o kadar zorlaşır.",
+   "views": [
+    {
+     "who": "Sınırlı bir olay diyenler",
+     "text": "Müşteri varlıklarına ve hesaplara erişilmedi, hata aynı gün kapatıldı ve kaybı şirket üstleniyor. Tahmin edilen tutar, Coinbase gibi büyük bir şirketin faaliyetini aksatacak ölçekte değil."
+    },
+    {
+     "who": "Hafife alınmamalı diyenler",
+     "text": "Şirket 'küçük bir miktar' derken analistler 80 milyon doların üstünde bir rakam hesaplıyor; tutar ve hatanın nasıl çalıştığı açıklanmadı. Para yatırma gibi en temel bir işlevde böyle bir açığın canlı sistemde kalabilmesi, denetim süreçleri hakkında soru doğuruyor."
+    }
+   ],
+   "chart": {
+    "title": "Coinbase'den çıkan fonlar için analist tahminleri",
+    "unit": "milyon dolar",
+    "bars": [
+     {
+      "label": "MLM Onchain",
+      "value": 80
+     },
+     {
+      "label": "Lookonchain",
+      "value": 86
+     }
+    ],
+    "note": "Kaynak: CoinDesk ve Finance Magnates'in aktardığı analist tahminleri, 25 Aralık 2026. Coinbase tutarı açıklamadı; rakamlar şirketçe doğrulanmış değildir."
+   },
+   "sources": [
+    {
+     "title": "CoinDesk: Coinbase'de yatırım işleme hatası kullanıldı (25 Aralık)",
+     "url": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million"
+    },
+    {
+     "title": "Finance Magnates: Coinbase şirket fonlarının çalındığını doğruladı (25 Aralık)",
+     "url": "https://www.financemagnates.com/cryptocurrency/exchange/coinbase-confirms-theft-of-corporate-funds-after-analysts-flag-80-million-in-withdrawals/"
+    },
+    {
+     "title": "StockAnalysis: Coinbase açıklaması ve hisse notu (25 Aralık)",
+     "url": "https://stockanalysis.com/news/coinbase-bug-corporate-cash-theft/"
+    }
+   ],
+   "check": "Coinbase'in açıklaması CoinDesk (cryptonews.net'teki kopyasından okundu) ve Finance Magnates'te aynı şekilde geçiyor; 80 ve 86 milyon dolar şirketin değil analistlerin (MLM Onchain, Lookonchain) tahminidir ve öyle verildi."
+  },
+  {
+   "id": "2026-12-26-xrp-kuantum-takvimi",
+   "date": "2026-12-26",
+   "kind": "gundem",
+   "title": "XRP Ledger kuantum geçişini bir yıl öne çekti",
+   "sub": "Hedef: Mart 2027 sonunda doğrulayıcı oylamasına hazır kod",
+   "cover": {
+    "tone": "mor"
+   },
+   "summary": "Ripple ve XRP Ledger Vakfı 23 Aralık'ta, ağın kuantuma dayanıklı imzalara geçiş hedefini 2028'den 2027'ye çekti: kod Mart 2027 sonuna kadar doğrulayıcıların oyuna sunulacak. Henüz hangi imza yönteminin kullanılacağı seçilmedi ve ana ağda değişen bir şey yok.",
+   "body": [
+    "Bir blokzincirde paranın sahibi olduğunuzu dijital imzayla kanıtlarsınız. Bugünkü imzalar, yeterince güçlü bir kuantum bilgisayarın çözebileceği bir matematiğe dayanıyor; böyle bir makine henüz yok, ama ağların imza yöntemini değiştirmesi yıllar süren bir iş. XRP Ledger'da kural değişiklikleri 'değişiklik önerisi' (amendment) yoluyla yapılır: CoinDesk'in aktardığına göre güvenilen doğrulayıcıların yüzde 80'inden fazlası iki hafta boyunca kesintisiz onay verirse yeni kural tüm ağda aynı anda devreye girer.",
+    "Ripple Nisan ayında tam geçiş için 'en geç 2028' demişti. Aralık başında ABD Ulusal Güvenlik Ajansı'nın (NSA) kuantum sonrası şifrelemeye hemen geçilmesi çağrısının ardından şirketin yöneticisi Brad Garlinghouse 5 Aralık'ta 2028'in artık yeterince erken olmadığını söyledi. 23 Aralık'ta vakfın blogunda yeni takvim yayımlandı: Mart 2027 sonuna kadar kuantuma dayanıklı imza kodu doğrulayıcıların incelemesine ve oyuna sunulacak, ana ağdaki tam geçiş 2027 boyunca sürecek, ayrıntılı teknik yol haritası Ocak'ta gelecek. Dikkat: Mart hedefi geçişin tamamlanması değil, oylamaya hazır hale gelmesidir.",
+    "Somut tarafta ne var? Vakfın deneme ağı AlphaNet'te dört ayrı imza yöntemi (ABD standart kurumu NIST'in onayladığı ML-DSA-44, ayrıca UOV, Falcon-512 ve SHRINCS) hem hesaplar hem doğrulayıcılar için çalıştırıldı; ağ yöntemler arasında geçerken sıfırlanmadı. Vakıf geliştiricisi Denis Angell 17 Aralık'ta hiçbirinin seçilmediğini, her şeyin değişebileceğini söyledi. Bedel boyutta: bir ML-DSA-44 imzası 2.420 bayt, bugünkü imza türlerinden biri ise en çok 72 bayt. RippleX mühendislik başkanı Ayo Akinyele, büyük imzaların işlem kapasitesi, ağ trafiği ve kayıt depolaması üzerinde ek yük getirdiğini kabul ediyor; şirket karşılaştırmalı hız rakamlarını yayımlayacağını söylüyor.",
+    "Bu neden önemli? 22-23 Aralık kartlarında Bitcoin ve Solana'nın kuantum takvimini işlemiştik; XRP Ledger, büyük ağlar içinde hedefini açıkça bir yıl öne çeken ve tarihe bağlayan bir örnek. Karar yapısı da farklı: Bitcoin'de değişiklik geniş bir topluluk uzlaşması isterken burada sınırlı sayıda doğrulayıcının oyu yetiyor; bu hız kazandırır, ama kararın az sayıda tarafa bağlı olduğu anlamına da gelir. Açık sorular duruyor: kullanıcıların anahtarlarını nasıl taşıyacağı, anahtarı kaybolmuş ya da hareketsiz hesaplara ne olacağı henüz yalnızca 'rehber yayımlanacak' düzeyinde. Vakfa göre XRP sahiplerinin bugün yapması gereken bir şey yok. Haber anında XRP 0,80 dolar dolayındaydı (CoinDesk sayfasındaki fiyat göstergesi)."
+   ],
+   "why": "Bir ağ 'kuantuma hazırız' dediğinde üç şeye bakılır: yöntem seçildi mi, ana ağda devrede mi, kullanıcı hesapları nasıl taşınacak. Burada üçü de henüz açık; elde olan şey öne çekilmiş bir takvim ve deneme ağı sonuçları.",
+   "timeline": [
+    {
+     "date": "2026-12-05",
+     "title": "'2028 yeterince erken değil'",
+     "text": "Decrypt'e göre Ripple yöneticisi Garlinghouse, NSA'nın çağrısının ardından kuantum geçişinin 2027'nin önceliği olduğunu söyledi."
+    },
+    {
+     "date": "2026-12-17",
+     "title": "Dört yöntem deneme ağında",
+     "text": "Vakıf geliştiricisi Angell, dört imza yönteminin de AlphaNet'te çalıştığını, hiçbirinin seçilmediğini açıkladı."
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Yeni takvim yayımlandı",
+     "text": "Ripple ve XRP Ledger Vakfı, kodun Mart 2027 sonuna kadar doğrulayıcı oyuna hazır olmasını hedeflediğini duyurdu."
+    }
+   ],
+   "price": {
+    "coin": "XRP",
+    "days": 30
+   },
+   "views": [
+    {
+     "who": "Erken davranmak gerekir diyenler",
+     "text": "Akinyele'ye göre mevcut şifrelemenin kırıldığına dair açık bir kanıt ortaya çıktığında geçişe başlamak için çok geç olabilir; bu yüzden hazırlık tehdit somutlaşmadan bitmeli."
+    },
+    {
+     "who": "Temkinli olanlar",
+     "text": "Otuz kat büyük imzalar ağın hızını ve depolama yükünü nasıl etkileyecek, henüz ölçülmüş rakam yayımlanmadı. Yöntem seçilmeden ve hesap taşıma planı netleşmeden açıklanan bir takvim, sıkışık bir hedef olarak kalabilir."
+    }
+   ],
+   "chart": {
+    "title": "Tek bir imzanın boyutu",
+    "unit": "bayt",
+    "bars": [
+     {
+      "label": "Bugünkü imza (en çok)",
+      "value": 72
+     },
+     {
+      "label": "ML-DSA-44",
+      "value": 2420
+     }
+    ],
+    "note": "Kaynak: CoinDesk, 25 Aralık 2026. ML-DSA-44 deneme ağında sınanan dört adaydan biridir; hangisinin kullanılacağı seçilmedi."
+   },
+   "affects": [
+    {
+     "symbol": "XRP",
+     "name": "XRP",
+     "cg": "ripple",
+     "why": "Haberin konusu XRP Ledger'ın kendi imza sistemi ve bu değişikliğin doğrulayıcı oylaması takvimi."
+    }
+   ],
+   "sources": [
+    {
+     "title": "XRP Ledger Vakfı blogu: kuantum sonrası hazırlığı hızlandırma (23 Aralık)",
+     "url": "https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl"
+    },
+    {
+     "title": "CoinDesk: Ripple kuantum güncellemesini öne çekti, hedef Mart 2027 oylaması (25 Aralık)",
+     "url": "https://www.coindesk.com/tech/2026/12/24/ripple-brings-forward-xrp-s-quantum-security-upgrade-with-march-2027-vote-target"
+    },
+    {
+     "title": "Decrypt: Ripple CEO'su '2028 artık yeterince erken değil' (5 Aralık)",
+     "url": "https://decrypt.co/384641/ripple-ceo-2028-no-longer-soon-enough-quantum-safe-xrp"
+    }
+   ],
+   "check": "Takvim, projenin kendi blogundan (xrpl.org) ve CoinDesk haberinden karşılaştırıldı, ikisi örtüşüyor; imza boyutları ve yüzde 80 oylama eşiği yalnızca CoinDesk'te geçiyor."
+  },
+  {
+   "id": "2026-12-26-sec-kural-611",
+   "date": "2026-12-26",
+   "kind": "gundem",
+   "title": "SEC 21 yıllık borsa kuralını kaldırdı: Rule 611 bitiyor",
+   "sub": "18 Aralık kararı tokenlaştırılmış hisselerin önünü açıyor",
+   "cover": {
+    "tone": "kum"
+   },
+   "summary": "ABD Menkul Kıymetler ve Borsa Komisyonu (SEC) 18 Aralık'ta, hisse emirlerinin en iyi fiyatı gösteren borsaya yönlendirilmesini zorunlu kılan 2005 tarihli Rule 611'i kaldırdı. Karar kripto için alınmadı, ama hisselerin blokzincir üzerindeki kopyalarının işlem görmesindeki en büyük kural engellerinden birini ortadan kaldırıyor.",
+   "body": [
+    "ABD'de aynı hisse onlarca farklı borsada ve işlem platformunda alınıp satılır. 2005'te getirilen Rule 611, aracı kurumun müşteri emrini, o an başka bir borsada görünen daha iyi fiyatı atlayarak gerçekleştirmesini yasaklıyordu; buna 'fiyatı es geçme yasağı' (trade-through) denir. Amaç küçük yatırımcının her zaman ekrandaki en iyi fiyattan işlem yapmasıydı. Tokenlaştırılmış hisse ise bir hissenin blokzincir üzerinde dolaşan dijital kopyasıdır: günün her saati el değiştirebilir ve takası dakikalar içinde biter.",
+    "SEC 18 Aralık'ta Rule 611'i ve ona bağlı Rule 610(e)'yi kaldırdığını duyurdu (basın açıklaması 2026-136). Karar, Resmî Gazete'de yayımlanmasından 180 gün sonra yürürlüğe girecek; Ledger Insights bunu Haziran 2027 olarak hesaplıyor. Başkan Paul Atkins kuralın yatırımcının seçimini kısıtladığını ve yeniliği boğduğunu söyledi. Kurum gerekçesinde piyasanın 2005'ten bu yana çok parçalandığını, kuralın artık gerekli olmadığını ve küçük yatırımcının ortalama işlem kalitesinin belirgin biçimde değişmesini beklemediğini yazdı. Bu haber sekiz gün öncesine ait; radarda henüz işlenmediği ve etkisi Haziran'a uzandığı için bugün yer veriyoruz.",
+    "Kripto ile bağı şu: eski kural altında blokzincir üzerindeki bir platform, geleneksel borsalarla fiyat yarışına bağlı kalmak zorundaydı. Ledger Insights'ın aktardığı, tokenlaştırma şirketi Securitize'ın yorum mektubundaki örnek durumu iyi anlatıyor: 400 hisselik bir emrin 200'ü zincirde 10,00 dolardan karşılanıyor, kalanı için zincirdeki fiyat 10,01 dolar; geleneksel borsada 10,00 dolardan teklif durduğu sürece aracı kurum işlemi zincirde tamamlayamıyordu. Kural kalkınca tokenlaştırılmış hisse kendi fiyatıyla işlem görebilecek. SEC bunun açıkça farkında: takas hızı, ön ödeme zorunluluğu ve ağ masrafları yüzünden aynı hissenin tokenlaştırılmış ve klasik biçimlerinin farklı fiyatlardan işlem görebileceğini kabul ediyor; ama tokenlaştırmaya sağlanan faydanın kararın asıl nedeni olmadığını, 'yan sonuç' olduğunu da belirtiyor.",
+    "Bu neden önemli? 22 Aralık'taki gerçek dünya varlıkları (RWA) kartında tokenlaştırılmış varlıkların büyük bölümünün devlet tahvili fonları olduğunu görmüştük; hisseler küçük bir dilimdi ve nedenlerinden biri bu tür piyasa yapısı kurallarıydı. Şimdi engel kalkıyor, ama bedeli de var: aynı hissenin iki ayrı fiyatı olabilecek ve yatırımcıyı en iyi fiyata bağlayan zorunluluk gevşeyecek. PANews'in aktardığına göre büyük piyasa yapıcı Citadel Securities kararı eleştirdi, TD Securities ise dava açılmasını ve uygulamanın 2027 ortasından sonraya kalabileceğini bekliyor; bu iki bilgiyi ikinci bir kaynaktan doğrulayamadık. Ayrıca kuralın kalkması, zincirdeki hisse işlemlerinin hangi ağlarda yapılacağını ya da herhangi bir coine talep doğuracağını söylemez."
+   ],
+   "why": "Düzenleme haberlerinde kararın açıklandığı tarih ile yürürlük tarihi ayrı şeylerdir; arada dava ve gecikme olabilir. İkinci ders: bir engelin kalkması o alana para akacağının kanıtı değildir; izlenecek veri, tokenlaştırılmış hisselerin gerçek işlem hacmidir.",
+   "views": [
+    {
+     "who": "Kararı savunanlar",
+     "text": "SEC'e ve tokenlaştırma şirketlerine göre 2005'in kuralı bugünün parçalı piyasasına uymuyor; kaldırılması işlem maliyetini düşürür ve kesintisiz çalışan, anında takas yapan platformların rekabet etmesine izin verir."
+    },
+    {
+     "who": "Eleştirenler",
+     "text": "Kural, küçük yatırımcının emrinin görünen en iyi fiyattan gerçekleşmesini güvenceye alıyordu. Kalkınca aynı hisse farklı yerlerde farklı fiyattan işlem görebilir ve fiyat farkından en çok bilgisi az olan yatırımcı zarar görebilir."
+    }
+   ],
+   "sources": [
+    {
+     "title": "SEC basın açıklaması 2026-136: Rule 611 ve 610(e) kaldırıldı (18 Aralık)",
+     "url": "https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e"
+    },
+    {
+     "title": "Ledger Insights: SEC, tokenlaştırılmış hissenin borsa fiyatından sapabileceğini kabul ediyor (24 Aralık)",
+     "url": "https://ledgerinsights.com/sec-repeals-trade-through-rule-admits-tokenized-stock-may-not-match-the-nasdaq-or-nyse-price"
+    }
+   ],
+   "check": "Karar tarihi ve yürürlük süresi SEC'in kendi basın açıklamasından okundu, Ledger Insights haberiyle örtüşüyor; 'Haziran' hesabı yalnızca Ledger Insights'a, Citadel ve TD Securities bilgileri yalnızca PANews'e dayanıyor."
+  },
   {
    "id": "2026-12-25-noel-opsiyon-vadesi",
    "date": "2026-12-25",
@@ -982,6 +1166,16 @@
  ],
  "watch": [
   {
+   "symbol": "XRP",
+   "name": "XRP",
+   "sector": "Ödeme ağı",
+   "cg": "ripple",
+   "in_bots": true,
+   "note": "XRP Ledger kuantuma dayanıklı imza kodunu Mart 2027 sonuna kadar doğrulayıcı oyuna sunmayı hedefliyor; yöntem henüz seçilmedi.",
+   "since": "2026-12-26",
+   "item": "2026-12-26-xrp-kuantum-takvimi"
+  },
+  {
    "symbol": "BTC",
    "name": "Bitcoin",
    "sector": "Ana ağ",
@@ -1020,7 +1214,7 @@
   "log": []
  },
  "sourcebook": {
-  "updated": "2026-12-22",
+  "updated": "2026-12-26",
   "rules": [
    "Rakam için önce verinin asıl kaynağına gidilir: fon akışları, zincir üstü veri, resmî açıklama.",
    "Bir rakam ancak birbirinden bağımsız iki kaynakta görülürse kesin diye yazılır; tek kaynaksa kaynağın adıyla birlikte verilir.",
@@ -1147,6 +1341,20 @@
     "tier": "haber",
     "use": "Madencilik ve düzenleme haberleri; resmî belgelere bağlantı verir",
     "note": "Sahibi Bitcoin tutan bir şirket; haber bölümü kullanılır, yorum ve başlık tonu dikkatle okunur."
+   },
+   {
+    "name": "Ledger Insights",
+    "domain": "ledgerinsights.com",
+    "tier": "haber",
+    "use": "Kurumsal blokzincir, tokenlaştırma ve piyasa yapısı düzenlemeleri",
+    "note": "Resmî belgeleri ve yorum mektuplarını aktarır; yazıların bir kısmı ücretli."
+   },
+   {
+    "name": "Finance Magnates",
+    "domain": "financemagnates.com",
+    "tier": "haber",
+    "use": "Borsa ve aracı kurum haberleri, güvenlik olayları",
+    "note": "Analist tahminlerini adıyla ve şirket açıklamasından ayırarak veriyor."
    },
    {
     "name": "Cointelegraph",
