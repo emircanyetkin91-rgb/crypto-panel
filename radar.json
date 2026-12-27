@@ -1,6 +1,188 @@
 {
- "updated": "2026-12-26T05:58:02Z",
+ "updated": "2026-12-27T05:59:03Z",
  "items": [
+  {
+   "id": "2026-12-27-rusya-kayitsiz-madencilik-cezasi",
+   "date": "2026-12-27",
+   "kind": "gundem",
+   "title": "Rusya kayıtsız madenciliğe hapis cezası getiriyor",
+   "sub": "Üst meclis onayladı; 50 bin madenciden 1.489'u kayıtlı",
+   "cover": {
+    "tone": "turuncu"
+   },
+   "summary": "Rusya parlamentosunun üst kanadı 25 Aralık'ta, devlet siciline kaydolmadan kripto madenciliği yapanlara para cezası, zorunlu çalışma ve beş yıla kadar hapis öngören yasayı onayladı. Yasa devlet başkanının imzasını bekliyor; hedefteki kitle büyük, çünkü tahmin edilen madencilerin yalnızca küçük bir bölümü kayıtlı.",
+   "body": [
+    "Madencilik, Bitcoin gibi ağlarda işlemleri onaylayan bilgisayarları çalıştırma işidir; karşılığında yeni basılan coin kazanılır. Bu iş çok elektrik tüketir, bu yüzden devletler madenciliği iki açıdan izler: elektrik şebekesine yükü ve vergisi. Rusya, madenciliği 2024'te yasallaştıran ülkelerden biri. Ancak yasal olmanın bir şartı var: şirketler ve şahıs işletmeleri vergi idaresinin tuttuğu sicile kaydolmak zorunda. Yalnızca hükümetin belirlediği elektrik sınırının altında kalan bireyler kayıttan muaf.",
+    "Sorun, kaydın tutmamış olması. Cointelegraph'ın yasa gerekçesinden aktardığına göre vergi idaresi Mart ayında ülkede yaklaşık 50 bin kişi ve şirketin madencilik yapıyor olabileceğini tahmin etti; sicile girenlerin sayısı ise 1.489. Yeni yasa bu boşluğu ceza hukukuyla kapatmayı deniyor. Devlet ajansı TASS'a göre Federasyon Konseyi 25 Aralık'taki genel kurulda Ceza Kanunu'na yeni bir madde ekleyen metni onayladı; alt meclis (Devlet Duması) metni 22 Aralık'ta kabul etmişti.",
+    "Cezalar iki basamaklı. Sicile girmeden madencilik yapan ya da madencilik altyapısı işleten kişi 3,5 milyon rubleyi (yaklaşık 42.700 dolar) aşan gelir elde eder ya da bu ölçüde zarara yol açarsa: 1,5 milyon rubleye kadar para cezası, 480 saate kadar kamu hizmeti ya da iki yıla kadar zorunlu çalışma. İş örgütlü bir grupça yapılmışsa ya da tutar 13 milyon rubleyi (yaklaşık 158.400 dolar) aşıyorsa: 2,5 milyon rubleye kadar para cezası ya da beş yıla kadar zorunlu çalışma ya da hapis. Zararı karşılayan kişi cezai sorumluluktan kurtulabiliyor. Yasa henüz yürürlükte değil: devlet başkanının imzası ve resmî yayım gerekiyor.",
+    "Haberin ağırlığı zamanlamadan geliyor. İki gün önce Çin'in madencilik yasağını cihaz üretimine ve tamirine genişleten taslağı gündemdeydi; şimdi madenciliğin yasal olduğu bir başka büyük ülke kayıt dışı kısmı suç sayıyor. İkisi aynı şey değil: Çin faaliyetin kendisini yasaklıyor, Rusya ise yasal bıraktığı faaliyeti sicile ve vergiye bağlamak istiyor. Ortak nokta, madenciliğin giderek 'izinli ve kayıtlı' bir sanayiye dönüşmesi. Rusya'nın küresel işlem gücündeki payına dair güncel ve güvenilir bir rakam bu çalışmada bulunamadı; bu yüzden yasanın Bitcoin ağına etkisi hakkında sayı vermek doğru olmaz."
+   ],
+   "why": "Bir faaliyetin 'yasal' olması serbest olduğu anlamına gelmez: asıl soru hangi şartla yasal olduğudur. Kayıtlı sayısı ile tahmin edilen sayı arasındaki fark, bir düzenlemenin kâğıt üstünde mi yoksa gerçekte mi işlediğini gösteren en basit ölçüdür.",
+   "timeline": [
+    {
+     "date": "2026-12-22",
+     "title": "Duma kabul etti",
+     "text": "Alt meclis, kayıtsız madenciliğe cezai sorumluluk getiren tasarıyı ikinci ve üçüncü okumada onayladı."
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Federasyon Konseyi onayladı",
+     "text": "Üst meclis metni genel kurulda kabul etti; yasa devlet başkanının imzasına gitti."
+    }
+   ],
+   "price": {
+    "coin": "BTC",
+    "days": 30
+   },
+   "views": [
+    {
+     "who": "Düzenlemeyi savunanlar",
+     "text": "Madencilik zaten yasal; istenen yalnızca kayıt. Kayıt dışı tesisler şebekeye yük bindiriyor ve vergi ödemiyor. Zararı karşılayanın ceza almaması, amacın cezalandırmak değil kayda almak olduğunu gösteriyor."
+    },
+    {
+     "who": "Kuşkuyla bakanlar",
+     "text": "Tahmini madencilerin yüzde 3'ü bile kayıtlı değilken ceza tehdidinin bu farkı kapatacağı belli değil. Faaliyet daha da gizlenebilir ya da başka ülkelere kayabilir; yasanın nasıl uygulanacağı henüz görülmedi."
+    }
+   ],
+   "chart": {
+    "title": "Rusya'da madenciler: tahmin ve kayıt",
+    "unit": "kişi ve şirket",
+    "bars": [
+     {
+      "label": "Tahmini madenci",
+      "value": 50000
+     },
+     {
+      "label": "Sicile kayıtlı",
+      "value": 1489
+     }
+    ],
+    "note": "Kaynak: yasa gerekçesindeki vergi idaresi tahmini (Mart 2026) ve sicil sayısı; Cointelegraph aktarımı, Aralık 2026. 50 bin bir tahmindir."
+   },
+   "sources": [
+    {
+     "title": "TASS: Federasyon Konseyi yasa dışı madencilik cezalarını onayladı (25 Aralık)",
+     "url": "https://tass.com/economy/2241263"
+    },
+    {
+     "title": "Cointelegraph (TradingView): Duma beş yıla kadar hapis öngören tasarıyı geçirdi",
+     "url": "https://www.tradingview.com/news/cointelegraph:48268194e094b:0-russia-passes-bill-with-up-to-5-years-in-prison-for-illegal-crypto-mining/"
+    }
+   ],
+   "check": "Ruble eşikleri ve cezalar TASS ile Cointelegraph'ta aynı; ceza basamaklarının ayrıntısı TASS'tan, 1.489 ve 50 bin rakamları yalnızca Cointelegraph'tan (yasa gerekçesi); Duma ve Federasyon Konseyi'nin resmî sayfaları açılamadı."
+  },
+  {
+   "id": "2026-12-27-stablecoin-sektoru",
+   "date": "2026-12-27",
+   "kind": "sektor",
+   "title": "Stablecoin'ler: 2022'den beri ilk daralma yılı",
+   "sub": "Arz Mayıs'ta 300 milyar doları aştı, Aralık'ta 278'e indi",
+   "cover": {
+    "tone": "mavi"
+   },
+   "summary": "Dolara sabitli coinler kriptonun nakit katmanıdır. 2026'da kurallar netleşirken dolaşımdaki miktar zirvesinden yaklaşık yüzde 10 geriledi; kullanım (transfer hacmi) ise büyümeye devam etti.",
+   "cols": {
+    "what": "Stablecoin, değeri bir paraya (çoğunlukla dolara) sabitlenen coindir. Çıkaran şirket her coin karşılığında kasada dolar ya da kısa vadeli devlet tahvili tutar; kullanıcı coini istediğinde dolara çevirebilir. Borsalarda alım satımın ara parası, ülkeler arası transferin ve kripto finans uygulamalarının temel birimidir. Dolaşımdaki toplam miktar ('arz'), kripto piyasasında ne kadar nakit beklediğinin kaba bir ölçüsüdür.",
+    "now": "The Block verisine göre toplam arz Mayıs 2026'da 300 milyar doları aştı, Ağustos'a kadar 290 milyar dolar dolayında kaldı, 6 Aralık'ta 278 milyar dolara indi: Eylül 2025'ten beri en düşük düzey, zirvenin yaklaşık yüzde 10 altı. Crypto Briefing'in aktardığı zincir verisine (analist J.A. Maartun) göre Tether ve USDC'nin Ethereum ve Tron'daki arzı yıl içinde 18 milyar dolar azaldı; 2025'te 68,1 milyar dolar artmıştı ve bu, 2022'den sonraki ilk yıllık daralma. Pazarın yaklaşık yüzde 62'si Tether'de, yüzde 25'i Circle'da (The Block, 24 Aralık). Son haftalar için kaynaklar farklı pencerelere bakıyor: The Block son bir ayda Tether'in 5 milyar dolardan fazla eklediğini, USDC, USDe ve PYUSD'nin toplam 4,1 milyar dolar kaybettiğini yazıyor; Crypto Briefing ise 23 Aralık'ta biten haftada Tether arzının 2,55 milyar dolar düştüğünü aktarıyor. Kullanım tarafı ters yönde: The Block Research'e göre bir yıllık stablecoin transferi 90 trilyon doları geçti, önceki dönemin iki katından fazla. Coin fiyatı tarafı: stablecoin'in kendisi tanım gereği 1 dolarda durur, sahibine büyümeden pay vermez. Stablecoin'lerin çoğunu taşıyan Ethereum'un coini ETH, panelin fiyat verisine göre 22 Mayıs'taki 2.066 dolardan 26 Aralık'ta 1.580 dolara geriledi (yaklaşık yüzde 24 düşüş); yani arzdaki yüzde 10'luk daralmadan çok daha sert düştü. TRX için aynı dönemin fiyat verisi bulunamadı.",
+    "risk": "Gelir coin sahibine ulaşmıyor: rezervin faizini çıkaran şirket (Tether, Circle) alır; stablecoin tutan da, onu taşıyan ağın coinini tutan da bu gelirden doğrudan pay almaz. Ağ yalnızca işlem ücreti kazanır. Arz tarafı alışılmışın tersidir: stablecoin talep oldukça basılır, talep düşünce yakılır; daralma, paranın kriptodan çıktığı anlamına gelebilir. Diğer riskler: rezervin gerçekten orada ve nakde çevrilebilir olması, sabitin baskı altında kopması (USDe arzı Ocak'tan beri yaklaşık yüzde 34 eridi), çıkaranın adresleri dondurabilmesi ve pazarın iki şirkete yoğunlaşması. ABD'de yeni yasa 18 Ocak 2027'de yürürlüğe giriyor; kurallar bazı ürünleri pazarın dışına itebilir."
+   },
+   "flow": [
+    {
+     "title": "Dolar yatırılır",
+     "text": "Kurum ya da büyük müşteri, çıkaran şirkete dolar gönderir."
+    },
+    {
+     "title": "Coin basılır",
+     "text": "Şirket aynı tutarda stablecoin'i blokzincirde oluşturur; doları rezervde, çoğunlukla kısa vadeli devlet tahvilinde tutar."
+    },
+    {
+     "title": "Dolaşır",
+     "text": "Coin borsalarda, transferlerde ve kripto finans uygulamalarında el değiştirir; her işlemde taşıyan ağa ücret ödenir."
+    },
+    {
+     "title": "Geri çevrilir",
+     "text": "Sahibi coini şirkete iade eder, dolarını alır; coin yakılır ve arz azalır."
+    }
+   ],
+   "metrics": [
+    {
+     "name": "Toplam arz",
+     "text": "Dolaşımdaki stablecoin tutarı. Artıyorsa kriptoya nakit giriyor, azalıyorsa çıkıyor demektir; fiyat hareketinden bağımsız okunabilen ender verilerden biridir."
+    },
+    {
+     "name": "Transfer hacmi",
+     "text": "Coinlerin ne kadar el değiştirdiği. Arz azalırken hacim artıyorsa, daha az para daha çok iş görüyor demektir."
+    },
+    {
+     "name": "Pay dağılımı",
+     "text": "Hangi şirketin ve hangi ağın ne kadar taşıdığı. Tek bir çıkarana ya da ağa yoğunlaşma, o noktadaki bir sorunun tüm pazara yayılması riskini büyütür."
+    }
+   ],
+   "coins": [
+    {
+     "symbol": "USDT",
+     "name": "Tether",
+     "note": "en büyük stablecoin; pazarın yaklaşık yüzde 62'si",
+     "cg": "tether"
+    },
+    {
+     "symbol": "USDC",
+     "name": "USD Coin",
+     "note": "Circle'ın çıkardığı, ABD kurallarına en yakın duran stablecoin",
+     "cg": "usd-coin"
+    },
+    {
+     "symbol": "ETH",
+     "name": "Ethereum",
+     "note": "stablecoin'lerin büyük bölümünü taşıyan ağ",
+     "cg": "ethereum"
+    },
+    {
+     "symbol": "TRX",
+     "name": "Tron",
+     "note": "Tether transferlerinin yoğunlaştığı ağ",
+     "cg": "tron"
+    }
+   ],
+   "chart": {
+    "title": "Toplam stablecoin arzı, 2026",
+    "unit": "milyar $",
+    "bars": [
+     {
+      "label": "Mayıs (eşik)",
+      "value": 300
+     },
+     {
+      "label": "Ağustos",
+      "value": 290
+     },
+     {
+      "label": "Kasım",
+      "value": 280
+     },
+     {
+      "label": "6 Aralık",
+      "value": 278
+     }
+    ],
+    "note": "Kaynak: The Block veri panosu; 16 ve 24 Aralık 2026 tarihli yazılar. Mayıs değeri aşılan eşiktir (zirve biraz daha yüksek), Ağustos ve Kasım yaklaşık değerlerdir."
+   },
+   "sources": [
+    {
+     "title": "The Block: Yılın verisi, 2026'yı anlatan 5 grafik (24 Aralık)",
+     "url": "https://theblock.co/news/markets/2026-12-24-the-year-in-data-5-charts-that-show-how-crypto-changed-in-2026-447672"
+    },
+    {
+     "title": "The Block: Stablecoin arzı 2025'ten beri en düşük düzeyde (16 Aralık)",
+     "url": "https://theblock.co/newsletters/data-and-insights/2026-12-16-stablecoin-supply-lowest-level-since-2025-455785"
+    },
+    {
+     "title": "Crypto Briefing: Tether ve USDC arzı 2026'da 18 milyar dolar azaldı (24 Aralık)",
+     "url": "https://cryptobriefing.com/tether-usdc-supply-falls-18-billion-2026/"
+    }
+   ],
+   "check": "Arz rakamları The Block'un iki ayrı yazısından alındı, Crypto Briefing'in 278-281 milyar dolar aralığıyla uyumlu; DefiLlama ve CoinGecko sayfaları açılamadı. 18 milyar dolarlık daralma tek kaynak (Maartun verisi, Crypto Briefing aktarımı); ETH fiyatı panelin kendi fiyat verisinden hesaplandı."
+  },
   {
    "id": "2026-12-26-coinbase-noel-hirsizligi",
    "date": "2026-12-26",
@@ -1165,6 +1347,26 @@
   }
  ],
  "watch": [
+  {
+   "symbol": "TRX",
+   "name": "Tron",
+   "sector": "Stablecoin taşıyan ağ",
+   "cg": "tron",
+   "in_bots": false,
+   "note": "Stablecoin sektör kartında örnek: Tether transferlerinin yoğunlaştığı ağ; 2026'da toplam stablecoin arzı geriledi.",
+   "since": "2026-12-27",
+   "item": "2026-12-27-stablecoin-sektoru"
+  },
+  {
+   "symbol": "ETH",
+   "name": "Ethereum",
+   "sector": "Stablecoin taşıyan ağ",
+   "cg": "ethereum",
+   "in_bots": true,
+   "note": "Stablecoin sektör kartında örnek: stablecoin'lerin büyük bölümünü taşıyan ağ; arz 2026'da zirvesinden yaklaşık yüzde 10 geriledi.",
+   "since": "2026-12-27",
+   "item": "2026-12-27-stablecoin-sektoru"
+  },
   {
    "symbol": "XRP",
    "name": "XRP",
