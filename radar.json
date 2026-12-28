@@ -1,6 +1,147 @@
 {
- "updated": "2026-12-27T05:59:03Z",
+ "updated": "2026-12-28T05:58:45Z",
  "items": [
+  {
+   "id": "2026-12-28-madencilik-zorlugu-dusus-yili",
+   "date": "2026-12-28",
+   "kind": "gundem",
+   "title": "Bitcoin'de madencilik zorluğu ilk kez yılı ekside kapatıyor",
+   "sub": "27 Aralık'ta yüzde 5,94 düştü; yıl başının yüzde 14,6 altı",
+   "cover": {
+    "tone": "koyu"
+   },
+   "summary": "Bitcoin ağı 27 Aralık'ta madencilik zorluğunu yüzde 5,94 indirdi. Zorluk artık yıl başındaki düzeyin yüzde 14,6 altında; yıl sonuna kadar yeni ayar beklenmediği için 2026, zorluğun başladığı yerin altında biten ilk takvim yılı olmaya aday. Nedeni basit: fiyat düşünce zarar eden madenciler makinelerini kapatıyor.",
+   "body": [
+    "Bitcoin'de işlemleri onaylayan bilgisayarlara madenci denir; yaptıkları iş bir tür sayısal bilmece çözmektir ve çözen, yeni basılan coini alır. Ağ, bloklar ortalama on dakikada bir çıksın ister. Bunu sağlamak için bilmecenin zorluğunu yaklaşık iki haftada bir (her 2.016 blokta) kendisi ayarlar: madenciler çoğalıp bloklar hızlanmışsa zorluğu artırır, makineler kapanıp bloklar yavaşlamışsa indirir. Bu yüzden zorluk, ağda ne kadar işlem gücü çalıştığının gecikmeli ama dürüst bir ölçüsüdür. Ayrıntısı bugünkü kavram kartında.",
+    "27 Aralık sabahı 981.792 numaralı blokta zorluk 134,68 trilyondan 126,67 trilyona indi. The Block'un Mempool verisinden aktardığına göre yıl 148,26 trilyonla başlamıştı; bugünkü düzey bunun yüzde 14,6 altında. Sıradaki ayar 10 Ocak dolayında bekleniyor, yani yıl bu rakamla kapanacak. The Block'un aynı veriye dayanan hesabına göre zorluk 2009'dan beri her takvim yılını başladığı yerin üstünde bitirmişti; Çin'in 2021'deki yasağında tek ayarda yüzde 28 düşmüş, yine de yılı yaklaşık yüzde 30 artıda kapatmıştı. Bu yıl 26 ayarın 14'ü aşağı yönlüydü; önceki rekor 2020'deki 11'di. Ayar sayısında kaynaklar ayrışıyor: Crypto Briefing 25 ayar ve 13 düşüş diyor.",
+    "Arkasındaki neden madencinin geliri. Madencinin bir birim işlem gücüyle günde kazandığı dolar tutarı (sektörde 'hashprice' denir) HashrateIndex verisine göre 5 Aralık'ta 18,27 dolarla tarihin en düşük düzeyini gördü; Ekim ortalaması 37,97 dolardı, şimdi 25 dolar dolayında. JPMorgan analistleri Kasım'da bir Bitcoin üretmenin ortalama maliyetini yaklaşık 86 bin dolar olarak tahmin etmişti; fiyat ise 49 bin dolar civarında. Aradaki farkı kapatamayan madenci makinesini kapatıyor: ağın yedi günlük ortalama işlem gücü 859 EH/s, bir yıl öncesinin yaklaşık yüzde 20 altında. Bir kısmı da elindeki coini satıyor: zincir analisti Gaah'ın tahminine göre aralarında MARA, Riot ve CleanSpark'ın bulunduğu on büyük madenci 1-22 Aralık arasında 17.021 BTC sattı; bu, aynı dönemde ağın ürettiğinin yaklaşık 1,7 katı ve 2018'den beri ölçülen en yüksek aylık satış.",
+    "Bu gelişme iki yönlü okunur ve ikisi de aynı anda doğrudur. Bir yanda ağı koruyan işlem gücü azalıyor ve madenciler satıcı konumunda; bu, haftanın öbür haberleriyle (fonlardan çıkış, stablecoin arzında daralma) aynı yöne bakıyor. Öbür yanda mekanizma tam da tasarlandığı gibi çalışıyor: zorluk inince ayakta kalan madenciler aynı makineyle yaklaşık yüzde 6,3 daha fazla Bitcoin kazanıyor, yani baskı kendiliğinden hafifliyor. Ağ durmadı, bloklar çıkmaya devam ediyor. Ayrıca işlem gücündeki düşüşün tamamı sıkıntıdan değil: borsada işlem gören madencilik şirketlerinin bir bölümü tesislerini yapay zekâ veri merkezi işine kaydırıyor; CoinShares Mart'ta bu şirketlerin gelirinin yıl sonunda yüzde 70'e kadarının buradan gelebileceğini öngörmüştü. Bu payın bugün ne olduğuna dair güncel rakam bu çalışmada bulunamadı."
+   ],
+   "why": "Zorluk, fiyat gibi anlık oynamaz; madencilerin gerçekten ne yaptığını gösterir. Düşmesi ağın bozulduğu anlamına gelmez: sistemin, zarar eden üreticiyi eleyip kalanın yükünü hafifleten kendi dengeleme yoludur. Asıl bakılacak şey düşüşün ne kadar sürdüğü ve madencilerin satışının devam edip etmediğidir.",
+   "timeline": [
+    {
+     "date": "2026-10-29",
+     "title": "Zorluk yılın zirvesinde",
+     "text": "148,36 trilyonla yıl başındaki düzeyin hemen üstüne çıktı; sonraki dört ayarın üçü aşağı yönlü oldu."
+    },
+    {
+     "date": "2026-12-05",
+     "title": "Madenci geliri tarihî dipte",
+     "text": "Birim işlem gücü başına günlük gelir 18,27 dolara indi (HashrateIndex)."
+    },
+    {
+     "date": "2026-12-12",
+     "title": "Yüzde 7,18'lik indirim",
+     "text": "Aralık'ın ilk ayarında zorluk sert biçimde düştü."
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Yüzde 5,94 daha",
+     "text": "Zorluk 126,67 trilyona indi; yıl içindeki 14. düşüş ve yıl başının yüzde 14,6 altı."
+    }
+   ],
+   "price": {
+    "coin": "BTC",
+    "days": 90
+   },
+   "views": [
+    {
+     "who": "Bunu olağan bir temizlik sayanlar",
+     "text": "Verimsiz makinelerin kapanması her düşüş döneminde olur; CryptoQuant yazarı Darkfost'a göre bunda olağan dışı bir şey yok. Zorluk indikçe kalanların kârı düzelir, satış baskısı da kendiliğinden azalır."
+    },
+    {
+     "who": "Kaygıyla bakanlar",
+     "text": "Üretim maliyeti fiyatın belirgin üstündeyken madenciler ürettiğinden fazlasını satıyor ve işlem gücü bir yılda yaklaşık beşte bir azaldı. Fiyat toparlanmazsa bir sonraki ayarda da düşüş görülebilir; ilk kez bir yılın ekside bitmesi bu yüzden sıradan sayılmamalı."
+    }
+   ],
+   "chart": {
+    "title": "Bitcoin madencilik zorluğu, 2026",
+    "unit": "trilyon",
+    "bars": [
+     {
+      "label": "Yıl başı",
+      "value": 148.26
+     },
+     {
+      "label": "Haziran dibi",
+      "value": 124.93
+     },
+     {
+      "label": "29 Ekim",
+      "value": 148.36
+     },
+     {
+      "label": "27 Aralık öncesi",
+      "value": 134.68
+     },
+     {
+      "label": "27 Aralık",
+      "value": 126.67
+     }
+    ],
+    "note": "Kaynak: Mempool verisi, The Block aktarımı (27 Aralık 2026). Haziran değeri yılın en düşük düzeyidir."
+   },
+   "affects": [
+    {
+     "symbol": "BTC",
+     "name": "Bitcoin",
+     "cg": "bitcoin",
+     "why": "Haberin konusu doğrudan Bitcoin ağının kendi madencilik zorluğu ayarı ve ağı çalıştıran madencilerin durumu."
+    }
+   ],
+   "sources": [
+    {
+     "title": "The Block: Madencilik zorluğu yüzde 5,9 düştü, 2026 ilk eksi yıl (27 Aralık)",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880"
+    },
+    {
+     "title": "TokenPost: Zorluk son ayarla bu yıl yüzde 14,6 geriledi (27 Aralık)",
+     "url": "https://www.tokenpost.com/news/technology/82775"
+    },
+    {
+     "title": "Crypto Briefing: Zorluk 2026'yı ilk kez düşüşle kapatmaya hazırlanıyor (27 Aralık)",
+     "url": "https://cryptobriefing.com/bitcoin-mining-difficulty-2026-first-annual-decline/"
+    }
+   ],
+   "check": "Yüzde 5,94, blok 981.792, 126,67 ve 148,26 trilyon rakamları The Block, TokenPost ve Crypto Briefing'de aynı; ayar sayısı çelişiyor (The Block ve TokenPost 26 ayarda 14 düşüş, Crypto Briefing 25 ayarda 13 düşüş) ve Crypto Briefing'in başlığındaki yüzde 9,2 kendi rakamlarıyla uyuşmuyor; işlem gücü, hashprice, madenci satışı ve maliyet rakamları tek kaynak (The Block'un adını verdiği veri sağlayıcılar); Mempool sayfası doğrudan açılmadı."
+  },
+  {
+   "id": "2026-12-28-madencilik-zorlugu-nedir",
+   "date": "2026-12-28",
+   "kind": "kavram",
+   "title": "Madencilik zorluğu nedir?",
+   "sub": "Bitcoin'in iki haftada bir kendini ayarlayan termostatı",
+   "cover": {
+    "tone": "nane"
+   },
+   "summary": "Madencilik zorluğu, Bitcoin'de yeni bir blok bulmanın ne kadar güç olduğunu belirleyen sayıdır. Ağ bu sayıyı yaklaşık iki haftada bir kendisi ayarlar; amaç, kaç makine çalışırsa çalışsın blokların ortalama on dakikada bir çıkmasıdır.",
+   "body": [
+    "Madenciler blok bulmak için aslında tahmin yürütür: makineler saniyede trilyonlarca deneme yapar ve belirli bir eşiğin altında kalan bir sonuç arar. Eşik ne kadar dar tutulursa doğru sonucu bulmak o kadar çok deneme gerektirir. Zorluk bu eşiğin darlığını anlatan sayıdır. Ağdaki toplam deneme hızına işlem gücü (hashrate) denir; zorluk sabitken işlem gücü artarsa bloklar on dakikadan hızlı, azalırsa yavaş çıkar.",
+    "Bitcoin bunu elle değil kuralla düzeltir. Her 2.016 blokta bir, yani yaklaşık iki haftada bir, ağ son dönemin ne kadar sürdüğüne bakar. Bloklar olması gerekenden hızlı çıkmışsa zorluğu artırır, yavaş çıkmışsa indirir. Kimse oy vermez, kimse karar almaz; her düğüm aynı hesabı yapar. Bu sayede ağa on kat makine de eklense, yarısı da kapansa yeni coin basım hızı uzun vadede aynı kalır.",
+    "Zorluğu okurken iki şeye dikkat etmek gerekir. Birincisi gecikmelidir: madenciler bugün kapansa bile zorluk ancak bir sonraki ayarda iner; o zamana kadar bloklar yavaş çıkar. İkincisi bir fiyat göstergesi değildir: madencinin kârını zorluk, coinin fiyatı ve elektrik maliyeti birlikte belirler. Zorluğun düşmesi çoğunlukla fiyatın, madencinin masrafını karşılamadığı bir dönemin sonucudur; nedeni değil."
+   ],
+   "flow": [
+    {
+     "title": "2.016 blok sayılır",
+     "text": "Ağ, son ayardan bu yana geçen süreyi ölçer; hedef yaklaşık iki haftadır."
+    },
+    {
+     "title": "Süre hedefle karşılaştırılır",
+     "text": "Bloklar hızlı çıkmışsa işlem gücü artmış, yavaş çıkmışsa azalmış demektir."
+    },
+    {
+     "title": "Zorluk yeniden belirlenir",
+     "text": "Yeni zorluk, blok aralığını yeniden on dakikaya getirecek düzeye çekilir ve sonraki 2.016 blok boyunca geçerli kalır."
+    }
+   ],
+   "why": "Zorluk, madencilerin açıklamalarına değil fiilen çalışan makinelere dayanır. Bu yüzden 'ağa ilgi artıyor mu, azalıyor mu' sorusuna verilen en zor kandırılır yanıtlardan biridir.",
+   "sources": [
+    {
+     "title": "The Block: Madencilik zorluğu yüzde 5,9 düştü, 2026 ilk eksi yıl (27 Aralık)",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880"
+    }
+   ]
+  },
   {
    "id": "2026-12-27-rusya-kayitsiz-madencilik-cezasi",
    "date": "2026-12-27",
@@ -1383,9 +1524,9 @@
    "sector": "Ana ağ",
    "cg": "bitcoin",
    "in_bots": true,
-   "note": "25 Aralık'ta Deribit'te yaklaşık 9 milyar dolarlık Bitcoin opsiyonunun vadesi doldu; ilgili kart vadenin yapısını anlatıyor.",
+   "note": "27 Aralık'ta madencilik zorluğu yüzde 5,94 indi; zorluk yıl başının yüzde 14,6 altında ve büyük madenciler Aralık'ta ürettiklerinden fazlasını sattı.",
    "since": "2026-12-25",
-   "item": "2026-12-25-noel-opsiyon-vadesi"
+   "item": "2026-12-28-madencilik-zorlugu-dusus-yili"
   },
   {
    "symbol": "ONDO",
@@ -1405,18 +1546,121 @@
   }
  ],
  "vision": {
-  "updated": null,
-  "title": "",
-  "summary": "",
-  "theses": [],
-  "scenarios": [],
-  "calls": [],
+  "updated": "2026-12-28T05:58:45Z",
+  "title": "Para çekiliyor, kurallar yazılıyor, ağlar takvim açıklıyor",
+  "summary": "Radarın ilk haftasında üç ayrı ölçü aynı yöne baktı: Bitcoin fonlarından çıkış, stablecoin arzında daralma ve makinesini kapatan madenciler. Aynı hafta ABD ve İngiltere'de kurallar taslaktan son metne geçti, kuantum korkusu ise ağların açıkladığı takvimlere dönüştü. Tablo koşullu okunmalı: para akışı tersine dönerse resim değişir; bu ilk rapordur ve görüşler henüz sınanmadı.",
+  "theses": [
+   {
+    "id": "t-likidite-daralmasi",
+    "title": "Kriptodan para çıkışı üç ayrı ölçüde görülüyor",
+    "status": "yeni",
+    "since": "2026-12-28",
+    "text": "Fon akışı, stablecoin arzı ve madenci davranışı birbirinden bağımsız verilerdir; üçü de daralmaya işaret ediyor. Bu sürerse fiyat toparlanmalarının kalıcı olması zorlaşır.",
+    "for": "Spot Bitcoin fonlarından Aralık'ta net yaklaşık 1,7 milyar dolar çıktı ve The Block'a göre 2026 ilk net çıkış yılı olmaya aday; toplam stablecoin arzı zirvesinin yaklaşık yüzde 10 altında; madencilik zorluğu yıl başının yüzde 14,6 altında ve büyük madenciler Aralık'ta ürettiğinden fazlasını sattı.",
+    "against": "Noel haftası fonlarda küçük de olsa net girişle kapandı (The Block'a göre lansmandan beri ilk kez); stablecoin transfer hacmi büyümeye devam ediyor; zorluğun inmesi kalan madencilerin satış baskısını hafifletir. Üç gösterge de geçmişe bakar, dönüşü geç gösterir.",
+    "change": "Spot Bitcoin fonlarında art arda üç hafta net giriş olur ve toplam stablecoin arzı yeniden 290 milyar doların üstüne çıkarsa tez zayıflar.",
+    "evidence": [
+     "2026-12-22-etf-cikislari",
+     "2026-12-27-stablecoin-sektoru",
+     "2026-12-28-madencilik-zorlugu-dusus-yili"
+    ]
+   },
+   {
+    "id": "t-kurallar-kurumlardan",
+    "title": "Kuralları yasa değil kurumlar yazıyor",
+    "status": "yeni",
+    "since": "2026-12-28",
+    "text": "ABD'de piyasa yapısı yasası Kongre'de takılıyken stablecoin ve piyasa kuralları Hazine, SEC ve CFTC eliyle kesinleşiyor; İngiltere de son kurallarını yayımladı. Belirsizlik azalıyor, ama kurallar her ürünü içeride bırakmayabilir.",
+    "for": "Hazine'nin eyalet yolu kuralı (23 Aralık), SEC ve CFTC'ye yeni üyelerin onayı (20 Aralık), Rule 611'in kaldırılması (18 Aralık), İngiltere Merkez Bankası'nın sterlin stablecoin kuralları (15 Aralık).",
+    "against": "Kurum kuralları yasa kadar kalıcı değildir: yönetim değişirse geri alınabilir, Kongre bazılarını iptal edebilir. Kuralların netleşmesi bu hafta fiyatlara ya da para girişine yansımadı.",
+    "change": "ABD stablecoin yasasının 18 Ocak 2027'deki yürürlük tarihi ertelenir ya da Kongre bir kurum kuralını iptal ederse tez zayıflar; tarih sorunsuz geçerse güçlenir.",
+    "evidence": [
+     "2026-12-24-genius-eyalet-kurali",
+     "2026-12-23-sec-cftc-atamalari",
+     "2026-12-23-ingiltere-stablecoin"
+    ]
+   },
+   {
+    "id": "t-kuantum-takvim",
+    "title": "Kuantum korkusu takvim yarışına dönüştü",
+    "status": "yeni",
+    "since": "2026-12-28",
+    "text": "Aralık başındaki panik satışından sonra tartışma 'tehlike var mı'dan 'hangi ağ ne zaman hazır olacak'a kaydı. Ağlar tarih açıklıyor; ama henüz hiçbir büyük ağda devreye girmiş bir çözüm yok.",
+    "for": "XRP Ledger hedefini 2027'ye çekti (kod Mart 2027 sonuna kadar oya sunulacak), Solana Şubat 2027 hedefini açıkladı, Bitcoin tarafında öneriler tartışılıyor.",
+    "against": "Açıklanan şey takvimdir, çalışan kod değil; hedefler kayabilir. Kuantuma dayanıklı imzalar çok daha büyük olduğu için ağ kapasitesine maliyeti henüz çözülmedi. Konu fiyatı bir kez sert etkiledi, yeniden etkilemeyeceğinin kanıtı yok.",
+    "change": "Bir büyük ağ açıkladığı hedefi kaçırır ya da ertelerse tez zayıflar; bir ağ kuantuma dayanıklı imzayı ana ağda devreye alırsa doğrulanmış sayılır.",
+    "evidence": [
+     "2026-12-26-xrp-kuantum-takvimi",
+     "2026-12-23-kuantum-takvimi",
+     "2026-12-22-kuantum-panigi"
+    ]
+   },
+   {
+    "id": "t-madencilik-sikisiyor",
+    "title": "Madencilik iki yönden sıkışıyor: gelir ve izin",
+    "status": "yeni",
+    "since": "2026-12-28",
+    "text": "Madenci geliri tarihî dipteyken iki büyük ülke madenciliği daha sıkı kurala bağlıyor. Sektör daha az, daha büyük ve kayıtlı oyuncuya doğru küçülüyor.",
+    "for": "Zorluk ilk kez bir yılı ekside kapatmaya aday ve işlem gücü bir yılda yaklaşık yüzde 20 azaldı; Rusya kayıtsız madenciliğe ceza getiren yasayı üst meclisten geçirdi; Çin yasağı cihaz üretimi ve tamirine genişleten taslak yayımladı.",
+    "against": "Zorluk ayarı tam da bu durumu dengelemek için var: kalan madencilerin kârı düzelir. Rusya yasası henüz imzalanmadı, Çin metni taslak; işlem gücündeki düşüşün bir bölümü sıkıntıdan değil, şirketlerin yapay zekâ işine geçmesinden.",
+    "change": "10 Ocak dolayındaki ayar ve ondan sonraki ayar yukarı yönlü olursa (işlem gücü geri dönerse) tezin gelir ayağı zayıflar.",
+    "evidence": [
+     "2026-12-28-madencilik-zorlugu-dusus-yili",
+     "2026-12-27-rusya-kayitsiz-madencilik-cezasi",
+     "2026-12-25-cin-madencilik-taslagi"
+    ]
+   }
+  ],
+  "scenarios": [
+   {
+    "name": "Olumsuz",
+    "text": "Para çıkışı yılbaşından sonra da sürer; madenciler satmaya devam eder ve Bitcoin Aralık'taki dibini yeniden sınar.",
+    "signs": "Spot Bitcoin fonlarında yeniden haftalık net çıkış; stablecoin arzının 278 milyar doların altına inmesi; 10 Ocak dolayındaki zorluk ayarının yine aşağı yönlü olması; korku endeksinin 'aşırı korku'da kalması."
+   },
+   {
+    "name": "Yatay",
+    "text": "Çıkış yavaşlar ama giriş başlamaz; fiyat Aralık'ın ikinci yarısındaki aralıkta dalgalanır ve piyasa 18 Ocak'taki stablecoin yasasını ve Ocak sonundaki faiz toplantısını bekler.",
+    "signs": "Fon akışlarının sıfıra yakın seyretmesi; stablecoin arzının yatay kalması; zorluk ayarının yüzde 2'den küçük olması; düşük işlem hacmi."
+   },
+   {
+    "name": "Olumlu",
+    "text": "Yeni yılla birlikte fonlara giriş döner, zorluk düşüşü madenci satışını azaltır ve kurallardaki netleşme para girişine yansımaya başlar.",
+    "signs": "Fonlarda art arda haftalık net giriş; stablecoin arzının yeniden artması; zorluğun yukarı ayarlanması; madencilerin borsalara gönderdiği coin miktarının azalması."
+   }
+  ],
+  "calls": [
+   {
+    "id": "2026-12-28-btc-asagi",
+    "date": "2026-12-28",
+    "coin": "BTC",
+    "dir": "asagi",
+    "days": 14,
+    "conf": "düşük",
+    "reason": "Fon çıkışı, stablecoin arzındaki daralma ve madencilerin Aralık'ta ürettiğinden fazlasını satması aynı yöne işaret ediyor; bu sürerse iki haftalık dönemde fiyatın bugünün altında kapanması beklenir. Karşı görüş: zorluk yüzde 5,94 indi ve Noel haftası fonlarda net girişle kapandı, satış baskısı hafiflemiş olabilir.",
+    "thesis": "t-likidite-daralmasi"
+   },
+   {
+    "id": "2026-12-28-eth-asagi",
+    "date": "2026-12-28",
+    "coin": "ETH",
+    "dir": "asagi",
+    "days": 7,
+    "conf": "düşük",
+    "reason": "Stablecoin arzındaki daralmanın büyük bölümü Ethereum üzerinde ve The Block'a göre Ether fonları yılı yaklaşık 1,72 milyar dolar net çıkışla geçiriyor; bu tablo sürerse bir haftalık dönem ekside kapanabilir. Karşı görüş: Ether fonları 11 haftalık çıkış serisinden sonra son iki haftayı net girişle kapattı.",
+    "thesis": "t-likidite-daralmasi"
+   }
+  ],
   "lessons": [],
   "closed": [],
-  "log": []
+  "log": [
+   {
+    "date": "2026-12-28",
+    "text": "İlk haftalık rapor yazıldı: dört tez, üç senaryo ve iki yön görüşü; sonuçlanan görüş yok. Kaynak defterinde Crypto Briefing'in kendi rakamıyla çelişen başlığı not edildi."
+   }
+  ]
  },
  "sourcebook": {
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "rules": [
    "Rakam için önce verinin asıl kaynağına gidilir: fon akışları, zincir üstü veri, resmî açıklama.",
    "Bir rakam ancak birbirinden bağımsız iki kaynakta görülürse kesin diye yazılır; tek kaynaksa kaynağın adıyla birlikte verilir.",
@@ -1570,7 +1814,7 @@
     "domain": "",
     "tier": "dikkat",
     "use": "İkincil derleme",
-    "note": "İlk sayıda kullanıldı. Başka kaynağın verisini aktarırlar; asıl kaynağa ulaşılabiliyorsa o tercih edilir."
+    "note": "Başka kaynağın verisini aktarırlar; asıl kaynağa ulaşılabiliyorsa o tercih edilir. 27 Aralık: Crypto Briefing'in zorluk haberinde başlıktaki oran (yüzde 9,2) kendi rakamlarıyla (yüzde 14,6) uyuşmadı ve ayar sayısı The Block'tan farklıydı; rakamları tek başına kullanılmaz."
    },
    {
     "name": "Şirket blogları ve borsa içerikleri",
