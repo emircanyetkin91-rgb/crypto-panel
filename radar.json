@@ -1,6 +1,300 @@
 {
- "updated": "2026-12-28T05:58:45Z",
+ "updated": "2026-12-29T06:00:43Z",
  "items": [
+  {
+   "id": "2026-12-29-mtgox-transferi",
+   "date": "2026-12-29",
+   "kind": "gundem",
+   "title": "Mt. Gox 1,66 milyar dolarlık Bitcoin'i yeni adreslere taşıdı",
+   "sub": "34.358 BTC altı ay sonra hareket etti; satış kanıtı yok",
+   "cover": {
+    "tone": "turuncu"
+   },
+   "summary": "2014'te batan Mt. Gox borsasına ait cüzdanlardan 28 Aralık'ta yaklaşık 34.358 Bitcoin (1,66 milyar dolar) etiketsiz yeni adreslere gönderildi. Coinlerin bir borsaya gittiğine ya da satıldığına dair kanıt yok; iflas idaresi de açıklama yapmadı.",
+   "body": [
+    "Mt. Gox, 2010'ların başında dünyadaki Bitcoin alım satımının büyük bölümünün yapıldığı Tokyo merkezli borsaydı. 2014'te yaklaşık 850 bin Bitcoin'in çalındığını açıklayıp iflas etti. Sonradan bulunan coinler mahkemenin atadığı bir iflas idarecisinin (Nobuaki Kobayashi) elinde kaldı ve alacaklılara ödeme ancak on yıl sonra, Temmuz 2024'te başladı. Bu yüzden Mt. Gox cüzdanları piyasada yakından izlenir: oradan çıkan her büyük transfer, 'alacaklılar coinlerini alıp satacak mı' sorusunu yeniden açar.",
+    "The Block'un Arkham verisinden aktardığına göre hareket 27 Aralık gecesi ABD doğu saatiyle 23.27'de (28 Aralık 04.27 UTC) başladı. İki ana transfer yapıldı: yaklaşık 24.052 BTC (1,16 milyar dolar) ve 10.306 BTC (498 milyon dolar). İkisi de daha önce kullanılmamış adreslere gitti. Haziran başında yaklaşık 739 milyon dolarlık Bitcoin'in Mt. Gox'un kendi cüzdanları arasında yer değiştirmesinden bu yana ilk büyük hareket bu. Arkham'ın Mt. Gox olarak etiketlediği cüzdanlarda geriye yalnızca yaklaşık 28,8 BTC kaldı; 2 Aralık'ta bu rakam 34.387 BTC'ydi. Bir derleme haber (cryptonews.net) coinlerin yaklaşık 95 dakikada 12 işlemle sekiz adrese dağıtıldığını, altısının toplamın yüzde 99,7'sini aldığını yazıyor.",
+    "Bilinmeyen kısım daha önemli. Alıcı adreslerin kime ait olduğu belli değil: Arkham bunları tanımlayamadı ve The Block'a göre adreslerin yine Mt. Gox'a ait olması mümkün. Hiçbir kaynak bir borsaya yatırma ya da satış bildirmiyor. İflas idaresi bu transfer hakkında açıklama yapmadı; 25 Aralık'ta alacaklılara bir ilerleme raporu göndermişti. Ödeme takvimi dört kez ertelendi: ilk son tarih 31 Ekim 2023'tü, Ekim 2026'daki son kararla 31 Ekim 2027 oldu. İdarenin Ekim duyurusuna göre gerekli işlemleri tamamlayan alacaklılara ödemeler büyük ölçüde yapıldı. Bugüne kadar toplam kaç Bitcoin dağıtıldığını bu çalışmadaki kaynaklar vermiyor.",
+    "Fiyat aynı gün geriledi ama nedeni tek başına bu transfere bağlamak doğru olmaz. Panelin fiyat verisine göre Bitcoin 28 Aralık'ta 49.282 dolardan açıldı, gün içinde 47.676 dolara kadar indi ve 49.024 dolardan kapandı. Cryptonews.net'in Coinbase verisinden aktardığına göre düşüş ilk transfer onaylanmadan birkaç dakika önce başlamıştı. Aynı saatlerde ABD'nin Küba'daki askerî hedefleri vurduğu ve Çin'e ileri çip satışına yeni kısıtlar geldiği haberleri hisse senetlerini de aşağı çekti. Yani aynı güne iki ayrı kaygı denk geldi; hangisinin ne kadar etkili olduğu ayrıştırılamıyor."
+   ],
+   "why": "Zincir üstünde bir transferi herkes görebilir, ama transferin amacı görünmez. 'Büyük cüzdan hareket etti' ile 'coinler satıldı' aynı şey değildir; arada, coinlerin bir borsaya yatırıldığını gösteren ikinci bir adım gerekir. O adım görülmeden yazılan satış yorumları tahmindir.",
+   "timeline": [
+    {
+     "date": "2026-10-16",
+     "title": "Son tarih yine ertelendi",
+     "text": "Mahkeme, alacaklılara ödeme süresinin 31 Ekim 2027'ye uzatılmasını onayladı; bu dördüncü erteleme."
+    },
+    {
+     "date": "2026-12-02",
+     "title": "Cüzdanlarda 34.387 BTC",
+     "text": "Arkham'ın o günkü verisinde Mt. Gox'a bağlı cüzdanlar hâlâ doluydu."
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Alacaklılara ilerleme raporu",
+     "text": "İflas idaresi raporu çevrimiçi alacak sistemi üzerinden gönderdi; Aralık için ödeme duyurusu yok."
+    },
+    {
+     "date": "2026-12-28",
+     "title": "34.358 BTC taşındı",
+     "text": "İki ana transferle yeni, etiketsiz adreslere gitti; borsaya yatırma görülmedi."
+    }
+   ],
+   "price": {
+    "coin": "BTC",
+    "days": 90
+   },
+   "views": [
+    {
+     "who": "Satış hazırlığı olabileceğini düşünenler",
+     "text": "Temmuz 2024'te de coinler önce yeni bir cüzdana taşınmış, hemen ardından alacaklılara dağıtım başlamıştı. Cüzdanların neredeyse tamamen boşalması, kalan ödemelerin yaklaştığına işaret ediyor olabilir; alacaklıların bir kısmı aldığını satabilir."
+    },
+    {
+     "who": "İç düzenleme sayanlar",
+     "text": "Haziran'daki 739 milyon dolarlık hareket de Mt. Gox'un kendi cüzdanları arasında kalmıştı. Bu kez de borsa adresi yok, idareden ödeme duyurusu yok ve son tarih Ekim 2027; adresler idarenin yeni saklama düzeni olabilir."
+    }
+   ],
+   "chart": {
+    "title": "Arkham'ın Mt. Gox etiketli cüzdanlarında duran Bitcoin",
+    "unit": "BTC",
+    "bars": [
+     {
+      "label": "2 Aralık",
+      "value": 34387.5
+     },
+     {
+      "label": "28 Aralık (transfer sonrası)",
+      "value": 28.8
+     }
+    ],
+    "note": "Kaynak: Arkham verisi; The Block ve The Crypto Times aktarımı (28 Aralık 2026). Düşüş, coinlerin satıldığını değil etiketli cüzdanlardan çıktığını gösterir."
+   },
+   "affects": [
+    {
+     "symbol": "BTC",
+     "name": "Bitcoin",
+     "cg": "bitcoin",
+     "why": "Taşınan varlık doğrudan Bitcoin; Mt. Gox iflas masasının alacaklılara dağıtacağı coinler bu cüzdanlarda duruyordu."
+    }
+   ],
+   "sources": [
+    {
+     "title": "The Block: Mt. Gox altı ay sonra 1,66 milyar dolarlık Bitcoin'i yeni cüzdanlara taşıdı (28 Aralık)",
+     "url": "https://www.theblock.co/news/business/2026-12-28-mt-gox-moves-bitcoin-to-fresh-wallets-457896"
+    },
+    {
+     "title": "The Crypto Times: Mt. Gox bağlantılı cüzdanlar iki transferle 1,66 milyar dolar taşıdı (28 Aralık)",
+     "url": "https://www.cryptotimes.io/2026/12/28/mt-gox-linked-wallets-move-1-66b-worth-of-bitcoin-in-two-transfers/"
+    },
+    {
+     "title": "Cryptonews.net: Mt. Gox transferi 1,66 milyar dolar, ödeme doğrulanmadı (28 Aralık)",
+     "url": "https://cryptonews.net/news/bitcoin/33955015/"
+    }
+   ],
+   "check": "34.358 BTC, 1,66 milyar dolar, iki transferin tutarları ve kalan 28,8 BTC The Block, The Crypto Times ve cryptonews.net'te aynı (üçü de Arkham verisine dayanıyor; Arkham sayfası doğrudan açılmadı); sekiz adres ve 95 dakika ayrıntısı ile fiyatın transferden önce düşmeye başladığı bilgisi tek kaynak (cryptonews.net); gün içi fiyatlar panelin kendi verisinden; Küba ve çip haberleri piyasa özetlerinden alındı."
+  },
+  {
+   "id": "2026-12-29-bitmart-tasfiye",
+   "date": "2026-12-29",
+   "kind": "gundem",
+   "title": "BitMart'ta tasfiye memurları izinsiz transfer bildirdi",
+   "sub": "Kurucu anahtarları teslim etmedi; çekimler hâlâ kapalı",
+   "cover": {
+    "tone": "mor"
+   },
+   "summary": "Cayman mahkemesinin BitMart borsasının ana şirketine atadığı geçici tasfiye memurları, borsaya bağlı cüzdanlardan kendi izinleri olmadan varlık çıkarıldığını ve kurucunun özel anahtarları teslim etmediğini duyurdu. Müşteri çekimleri askıda; ne kadar paranın kurtarılacağı belli değil.",
+   "body": [
+    "Bir kripto borsasına coin yatırdığınızda coin sizin cüzdanınızda durmaz; borsanın cüzdanında durur ve borsa size yalnızca bir alacak kaydı gösterir. O cüzdanı açan şifreye özel anahtar denir (ayrıntısı bugünkü kavram kartında). Borsa batarsa devreye mahkeme girer: şirketin yönetimini elinden alır ve varlıkları toplayıp alacaklılara dağıtmak üzere tasfiye memuru atar. Ama kriptoda bir fark var: mahkeme kararı cüzdanı açmaz, anahtar açar. Anahtar kimdeyse fiilen para ondadır.",
+    "BitMart dokuz yıl çalıştıktan sonra Temmuz 2026'da kapanacağını duyurmuştu. CoinDesk'in aktardığına göre şirket Eylül'de bilançosundaki açığı, Aralık 2021'de yaşadığı ve rezervlerinden 319,5 milyon dolar götüren saldırıya bağladı. 8 Aralık'ta Cayman Adaları Yüksek Mahkemesi, borsanın ana şirketi GBM Global Holding'e geçici tasfiye memurları atadı ve yöneticilerin yetkilerini askıya aldı. Mahkeme şirketin tasfiyesine henüz karar vermedi ve CoinDesk'e göre kararda bir suç tespiti yok; ancak memurlardan 'zimmete geçirme ya da kötü yönetim' bulup bulmadıklarını raporlamalarını istedi. Tek kayıtlı yönetici olan kurucu Sheldon Xia'dan da kaybolan ya da yok edilen kayıtları yeminli olarak açıklaması istendi.",
+    "Yeni gelişme şu: TokenPost ve Blockonomi'nin 28 Aralık'ta aktardığı duyuruya göre tasfiye memurları, borsaya bağlı cüzdanlardan kendi onayları olmadan transfer yapıldığını tespit etti ve Xia'nın özel anahtarları ve şirket sistemlerine erişimi devretmediğini bildirdi. Blockonomi'ye göre şirketin avukatları 14 Aralık'ta devir için ek süre istemiş, memurlar reddetmişti; Xia 23 Aralık'ta bir hırsızlık bildirdi, memurlar bu anlatımı sorguluyor. Çıkan varlığın tutarı ve ne kadarının izlenebildiği açıklanmadı. Memurlar transferleri açık blokzincir verisinden takip ettiklerini ve bazı platformlardan varlıkların korunması için yardım istediklerini söylüyor, ama anahtar olmadan cüzdanları güvenceye alamıyorlar. BitMart ya da Xia'nın bu duyuruya yanıtı kaynaklarda yer almıyor.",
+    "Müşteri tarafında tablo belirsiz: çekimler kapalı, alacak başvurusu henüz alınmıyor ve bir takvim yok. Memurların kendi ifadesiyle ne kadarının, ne zaman kurtarılacağını söylemek için erken. Ön raporun 6 Ocak 2027'de mahkemeye sunulması, tasfiye talebinin 20 Ocak'ta görüşülmesi bekleniyor. Kaç kullanıcının ve ne kadar müşteri varlığının etkilendiğine dair rakam bu çalışmadaki kaynaklarda yok. Olay piyasanın genelini sarsacak büyüklükte değil; önemi, bu haftaki Mt. Gox haberiyle aynı dersi taze bir örnekle göstermesinde: borsada duran coin için son söz, anahtarı tutanındır."
+   ],
+   "why": "Borsadaki bakiye bir alacaktır, coinin kendisi değil. Borsa sorun yaşadığında çekim durur ve süreç yıllarca sürebilir; mahkeme kararı bile anahtarı elinde tutanı aşamayabilir. Bir borsayı değerlendirirken rezerv kanıtı, anahtarların kimde olduğu ve şirketin hangi ülkenin hukukuna bağlı olduğu fiyat kadar önemlidir.",
+   "timeline": [
+    {
+     "date": "2026-12-08",
+     "title": "Geçici tasfiye memurları atandı",
+     "text": "Cayman mahkemesi ana şirket GBM Global Holding'de yönetici yetkilerini askıya aldı."
+    },
+    {
+     "date": "2026-12-14",
+     "title": "Ek süre talebi reddedildi",
+     "text": "Şirket avukatları devir için zaman ve cüzdan düzenine dokunulmamasını istedi; memurlar kabul etmedi (Blockonomi)."
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Kurucu hırsızlık bildirdi",
+     "text": "Xia varlıkların çalındığını bildirdi; memurlar koruyucu adımlara daha önce başladıklarını söylüyor."
+    },
+    {
+     "date": "2026-12-27",
+     "title": "İzinsiz transfer duyurusu",
+     "text": "Memurlar kullanıcılara ve alacaklılara, cüzdanlardan onaysız çıkış olduğunu ve anahtarların teslim edilmediğini bildirdi."
+    }
+   ],
+   "views": [
+    {
+     "who": "Tasfiye memurları",
+     "text": "Varlıklar izinleri olmadan taşındı ve kurucu anahtarları ile sistem erişimini vermedi; cüzdanları kimin kontrol ettiğini açıklaması gerekiyor."
+    },
+    {
+     "who": "Şirket ve kurucu tarafı",
+     "text": "Kaynaklara göre Xia bir hırsızlık olduğunu bildirdi ve teknik ekibin koruyucu önlem aldığını söyledi; şirket daha önce devir için ek süre istemişti. Mahkeme şimdiye kadar bir suç tespiti yapmadı."
+    }
+   ],
+   "affects": [
+    {
+     "symbol": "BMX",
+     "name": "BitMart Token",
+     "cg": "bitmart-token",
+     "why": "Borsanın kendi coini; değeri doğrudan tasfiyesi görüşülen borsanın akıbetine bağlı."
+    }
+   ],
+   "sources": [
+    {
+     "title": "CoinDesk: Cayman mahkemesi BitMart yönetimini geçici tasfiye memurlarına devretti (14 Aralık)",
+     "url": "https://www.coindesk.com/policy/2026/12/14/cayman-islands-court-strips-bitmart-board-of-power-and-hands-control-to-provisional-liquidators"
+    },
+    {
+     "title": "TokenPost: BitMart tasfiye memurları izinsiz transferleri bildirdi (28 Aralık)",
+     "url": "https://www.tokenpost.com/news/business/82966"
+    },
+    {
+     "title": "Blockonomi: Tasfiye memurları izinsiz transfer bildirdi, kurucu baskı altında (28 Aralık)",
+     "url": "https://blockonomi.com/bitmart-liquidators-report-unauthorized-crypto-transfers-founder-under-fire/"
+    }
+   ],
+   "check": "Mahkeme kararı, 319,5 milyon dolar ve süreç CoinDesk'ten; izinsiz transfer ve anahtar anlaşmazlığı TokenPost ve Blockonomi'de aynı, 6 ve 20 Ocak tarihleri üç kaynakta da var; tasfiye memurlarının kendi duyurusu doğrudan açılmadı, transferin tutarı hiçbir kaynakta yok."
+  },
+  {
+   "id": "2026-12-29-tahmin-piyasalari",
+   "date": "2026-12-29",
+   "kind": "sektor",
+   "title": "Tahmin piyasaları: hacim büyük, coin sahibine pay yok",
+   "sub": "Küba saldırısından önceki bahisler sektörü yine tartıştırdı",
+   "cover": {
+    "tone": "mavi"
+   },
+   "summary": "Tahmin piyasaları, bir olayın olup olmayacağı üzerine sözleşme alınıp satılan platformlardır. DefiLlama'ya göre son 30 günde 27 milyar dolara yakın işlem gördüler; ama pazarın yüzde 94'ünü elinde tutan iki platformun (Kalshi ve Polymarket) işlem gören bir coini yok ve sektör bu hafta yine içeriden bilgi şüphesiyle gündemde.",
+   "cols": {
+    "what": "Tahmin piyasasında 'şu olay şu tarihe kadar olacak mı' sorusuna evet ya da hayır sözleşmesi alırsınız. Sözleşme, olay gerçekleşirse 1 dolar öder, gerçekleşmezse sıfır. Bu yüzden fiyatı olasılık gibi okunur: 13 sentten işlem gören bir 'evet', piyasanın o olaya yüzde 13 ihtimal verdiği anlamına gelir. Savunucularına göre parasını ortaya koyan insanlar anketlerden daha dürüst tahmin yapar. İki büyük platform var: ABD'de düzenlenen bir şirket olan Kalshi ve sözleşmeleri blokzincir üstünde, stablecoin'le işleyen Polymarket.",
+    "now": "DefiLlama'nın 28 Aralık verisine göre izlediği 140 platformda son 30 günün hacmi 26,97 milyar dolar; 19,50 milyarı (yüzde 72) Kalshi'de, 5,88 milyarı (yüzde 22) Polymarket'te. Aynı dönemde toplam ücret 151 milyon dolar, platformlara kalan gelir 24 milyon dolar; neredeyse tamamı Polymarket'ten (ücret 143 milyon, gelir 19,3 milyon dolar; Kalshi'nin ücreti DefiLlama'da görünmüyor). Kilitli değer 321 milyon dolar. Ölçüm yöntemi sonucu çok değiştiriyor: DeFi Rate her sözleşmeyi 1 dolar üzerinden saydığı için son 30 günü 169 milyar dolar, 2026'yı 27 Aralık'a kadar 787,5 milyar dolar gösteriyor. Aynı kaynağa göre Kalshi'nin aylık rakamı Ocak'ta 9,5 milyardan Kasım'da 124,4 milyara çıktı; Polymarket'in uluslararası platformu ise Haziran'daki 11,3 milyardan Aralık'ta 3,8 milyara geriledi, büyüme ABD'de düzenlenen yeni kolunda. Yani sektör büyüyor ama büyüme blokzincir dışındaki, düzenlenen tarafta. Gündemdeki olay: Reuters'ın aktardığı BETINT analizine göre 61 yeni Polymarket hesabı, ABD'nin 28 Aralık'taki Küba saldırısından önce 'saldırı olacak' tarafına yaklaşık 17 bin dolar yatırdı; olası kazanç yaklaşık 143 bin dolar. Hesaplardan biri saldırıdan iki saatten kısa süre önce açılmıştı. Kimlikler ve bir suç doğrulanmış değil; BETINT'in kendisi de bunun kanıt olmadığını yazıyor. Polymarket belirli işlemler hakkında konuşmadı, yasalara uyduğunu ve şüpheli hesapları yetkililere bildirdiğini söyledi. Coin fiyatı tarafı: Kalshi'nin ve Polymarket'in işlem gören bir coini bu çalışmada doğrulanamadı; dolayısıyla hacimdeki büyümenin yansıyabileceği bir coin fiyatı yok. Listedeki tek coinli örnek Hyperliquid'in tahmin ürünü; 30 günlük hacmi 254 milyon dolar, yani pazarın yüzde 1'i dolayında. HYPE'ın aynı dönemdeki fiyat verisi bulunamadı.",
+    "risk": "İçeriden bilgi: sonucu önceden bilen biri, bilmeyenlerin parasını alır. Bu yıl bir ABD askeri, Maduro'nun yakalanması üzerine yaptığı bahisler nedeniyle yargılandı; Reuters'a göre jüri onu dolandırıcılıktan mahkûm etti, içeriden bilgiyle ilgili suçlamalardan beraat ettirdi. Düzenleme: Reuters'ın 21 Aralık tarihli haberine göre ABD Temsilciler Meclisi savaş ve terör üzerine tahmin sözleşmelerini yasaklayan bir tasarıyı kabul etti; yasalaşıp yasalaşmadığı bu çalışmada doğrulanmadı. Bu, en çok ilgi çeken sözleşme türlerinden birini kapatabilir. Gelir coin sahibine ulaşmıyor: ücretler coini olmayan şirketlere gidiyor; Polymarket jeopolitik sözleşmelerinden ücret almadığını söylüyor. Arz tarafı: büyük platformların ileride coin çıkarması hâlinde dağıtımın kime, hangi takvimle yapılacağı belirsiz; Hyperliquid'de ise tahmin ürünü protokolün gelirinin çok küçük bir parçası, coinin arzı ve kilit açılışları bu üründen bağımsız işliyor. Yoğunlaşma: ilk üç platform hacmin yüzde 96'sını alıyor. Son olarak ölçüm riski: sözleşme sayısıyla ölçülen hacim, gerçekten el değiştiren paradan kat kat büyük görünür."
+   },
+   "flow": [
+    {
+     "title": "Soru açılır",
+     "text": "Platform, sonucu net biçimde belirlenebilecek bir soru ve son tarih koyar."
+    },
+    {
+     "title": "Evet ve hayır alınıp satılır",
+     "text": "Kullanıcılar 0 ile 1 dolar arasında fiyatla sözleşme alır; fiyat piyasanın verdiği olasılığı gösterir."
+    },
+    {
+     "title": "Fiyat habere tepki verir",
+     "text": "Yeni bilgi geldikçe fiyat değişir; isteyen sonuç beklenmeden sözleşmesini satıp çıkabilir."
+    },
+    {
+     "title": "Sonuç kesinleşir",
+     "text": "Olay gerçekleştiyse 'evet' sözleşmesi 1 dolar öder, öbürü sıfırlanır; sonucu kimin, hangi kaynağa göre ilan ettiği kritik noktadır."
+    }
+   ],
+   "metrics": [
+    {
+     "name": "Hacim (ve nasıl sayıldığı)",
+     "text": "Dolar olarak el değiştiren tutar mı, 1 dolardan sayılan sözleşme adedi mi? İki yöntem arasında altı kata varan fark çıkabiliyor; karşılaştırma yaparken aynı yönteme bakılır."
+    },
+    {
+     "name": "Ücret ve gelir",
+     "text": "Kullanıcıların ödediği ücret ile platforma kalan pay. Hacim büyükken gelir küçükse, büyüme teşvikle ya da ücretsiz sözleşmelerle sağlanıyor olabilir."
+    },
+    {
+     "name": "Pazar payı",
+     "text": "Hacmin platformlar ve düzenlenen/düzenlenmeyen kollar arasındaki dağılımı. Payın nereye kaydığı, sektörün kripto tarafında mı yoksa geleneksel finans tarafında mı büyüdüğünü gösterir."
+    }
+   ],
+   "coins": [
+    {
+     "symbol": "HYPE",
+     "name": "Hyperliquid",
+     "note": "tahmin ürünü 'Outcomes' 30 günde 254 milyon dolar hacim gördü; pazarın yüzde 1'i dolayında",
+     "cg": "hyperliquid"
+    }
+   ],
+   "chart": {
+    "title": "Tahmin piyasalarında son 30 günün hacmi",
+    "unit": "milyar $",
+    "bars": [
+     {
+      "label": "Kalshi",
+      "value": 19.5
+     },
+     {
+      "label": "Polymarket",
+      "value": 5.88
+     },
+     {
+      "label": "Predict Fun",
+      "value": 0.6
+     },
+     {
+      "label": "Hyperliquid Outcomes",
+      "value": 0.25
+     }
+    ],
+    "note": "Kaynak: DefiLlama, 28 Aralık 2026 (dolar hacmi). İlk iki platformun işlem gören coini yok."
+   },
+   "sources": [
+    {
+     "title": "DefiLlama: Tahmin piyasaları, hacim ve pazar payı (28 Aralık verisi)",
+     "url": "https://defillama.com/protocols/prediction-market"
+    },
+    {
+     "title": "Reuters (Military Times): Küba saldırısından önce Polymarket bahisleri (28 Aralık)",
+     "url": "https://www.militarytimes.com/news/pentagon-congress/2026/12/28/polymarket-bets-placed-before-us-strikes-on-cuba-report-says/"
+    },
+    {
+     "title": "BETINT: 61 yeni Polymarket cüzdanı Küba saldırısına erkenden bahis yaptı (28 Aralık)",
+     "url": "https://www.betint.net/p/61-brand-new-polymarket-wallets-bet"
+    },
+    {
+     "title": "DeFi Rate: Tahmin piyasası hacim takibi (27 Aralık verisi)",
+     "url": "https://defirate.com/prediction-markets/volume/"
+    }
+   ],
+   "check": "Hacim, ücret, gelir ve pay rakamları DefiLlama sayfasından doğrudan okundu (28 Aralık); DeFi Rate rakamları farklı yöntemle (sözleşme adedi) ölçüldüğü için ayrı verildi, iki kaynak Kalshi'nin payını yüzde 72 ve yüzde 78 gösteriyor; 61 hesap, 17 bin ve 143 bin dolar BETINT'in tek analizidir, Reuters ve Yahoo Finance aynı rakamları aktarıyor; Meclis tasarısı yalnızca Reuters haber başlığından görüldü; HYPE fiyatı bulunamadı."
+  },
+  {
+   "id": "2026-12-29-ozel-anahtar-saklama",
+   "date": "2026-12-29",
+   "kind": "kavram",
+   "title": "Özel anahtar: coin gerçekte kimin elinde?",
+   "sub": "Borsadaki bakiye ile cüzdandaki coin aynı şey değil",
+   "cover": {
+    "tone": "kum"
+   },
+   "summary": "Blokzincirde bir coini harcayabilmek için o adresin özel anahtarı gerekir. Anahtarı kim tutuyorsa coini fiilen o yönetir; bugünkü Mt. Gox ve BitMart haberlerinin ikisi de bu basit kurala dayanıyor.",
+   "body": [
+    "Bir kripto adresi iki parçadan oluşur. Açık adres banka hesap numarası gibidir: herkes görebilir, herkes oraya para gönderebilir. Özel anahtar ise o adresten para çıkarmaya yarayan gizli sayıdır; imza yerine geçer. Blokzincir kimlik sormaz, mahkeme kararına bakmaz; yalnızca işlemin doğru anahtarla imzalanıp imzalanmadığını denetler. Anahtar kaybolursa coin sonsuza dek yerinde kalır, anahtar çalınırsa coin gider ve işlem geri alınamaz.",
+    "Coin tutmanın iki yolu buradan çıkar. Kendi cüzdanınızı kullanırsanız anahtar sizdedir: kimse coininizi donduramaz, ama kaybederseniz başvuracağınız kimse de yoktur. Borsada tutarsanız anahtar borsadadır: ekranda gördüğünüz bakiye, borsanın size olan borcunun kaydıdır. Borsa sağlamken fark hissedilmez. Borsa saldırıya uğrar, batar ya da yönetimi anlaşmazlığa düşerse çekimler durur ve siz coin sahibi değil, sıradaki alacaklı olursunuz.",
+    "Bugünün iki haberi bunun iki ucunu gösteriyor. Mt. Gox'ta 2014'te kaybolan coinlerden geriye kalanın alacaklılara dağıtımı on yıldan uzun sürdü ve hâlâ bitmedi. BitMart'ta mahkeme şirketin yönetimini tasfiye memurlarına verdi, ama memurlar anahtarları alamadıklarını ve cüzdanlardan izinsiz çıkış olduğunu söylüyor. İkisinde de hukuki sahiplik ile fiilî kontrol birbirinden ayrıldı. Kurumsal saklama hizmetleri bu yüzden anahtarı tek kişide bırakmaz: işlem için birden fazla anahtarın birlikte imzalaması gereken düzenler kullanılır."
+   ],
+   "flow": [
+    {
+     "title": "Anahtar üretilir",
+     "text": "Cüzdan gizli bir özel anahtar ve ondan türeyen açık adresi oluşturur."
+    },
+    {
+     "title": "İşlem imzalanır",
+     "text": "Coin göndermek için işlem özel anahtarla imzalanır; ağ yalnızca imzanın doğruluğuna bakar."
+    },
+    {
+     "title": "Kontrol anahtarı izler",
+     "text": "Anahtar kimdeyse coini o harcar; borsada tutulan coinin anahtarı borsadadır, kullanıcıda yalnızca alacak kaydı vardır."
+    }
+   ],
+   "why": "'Coinim var' cümlesi iki farklı şey anlatabilir: anahtarı sizde olan coin ya da bir şirketin size borcu. Borsa haberlerini okurken ilk sorulacak soru budur: anahtarlar kimde ve o kişi ya da kurum sorun çıktığında kime hesap veriyor?"
+  },
   {
    "id": "2026-12-28-madencilik-zorlugu-dusus-yili",
    "date": "2026-12-28",
@@ -1489,6 +1783,16 @@
  ],
  "watch": [
   {
+   "symbol": "HYPE",
+   "name": "Hyperliquid",
+   "sector": "Tahmin piyasaları",
+   "cg": "hyperliquid",
+   "in_bots": false,
+   "note": "Tahmin piyasaları sektör kartında coini olan tek örnek: Outcomes ürünü 30 günde 254 milyon dolar hacim gördü (DefiLlama); pazarın büyük bölümü coini olmayan platformlarda.",
+   "since": "2026-12-29",
+   "item": "2026-12-29-tahmin-piyasalari"
+  },
+  {
    "symbol": "TRX",
    "name": "Tron",
    "sector": "Stablecoin taşıyan ağ",
@@ -1524,9 +1828,9 @@
    "sector": "Ana ağ",
    "cg": "bitcoin",
    "in_bots": true,
-   "note": "27 Aralık'ta madencilik zorluğu yüzde 5,94 indi; zorluk yıl başının yüzde 14,6 altında ve büyük madenciler Aralık'ta ürettiklerinden fazlasını sattı.",
+   "note": "28 Aralık'ta Mt. Gox'a bağlı cüzdanlardan 34.358 BTC etiketsiz yeni adreslere taşındı; borsaya yatırma görülmedi, iflas idaresi açıklama yapmadı.",
    "since": "2026-12-25",
-   "item": "2026-12-28-madencilik-zorlugu-dusus-yili"
+   "item": "2026-12-29-mtgox-transferi"
   },
   {
    "symbol": "ONDO",
