@@ -1,6 +1,270 @@
 {
- "updated": "2026-12-29T06:00:43Z",
+ "updated": "2026-12-30T05:58:26Z",
  "items": [
+  {
+   "id": "2026-12-30-hisse-perpetual-durdurma",
+   "date": "2026-12-30",
+   "kind": "gundem",
+   "title": "Mahkeme hisse bazlı sürekli vadeli işlemleri durdurdu",
+   "sub": "Yargıç: CFTC büyük olasılıkla yetkisini aştı",
+   "cover": {
+    "tone": "koyu"
+   },
+   "summary": "New York'ta federal yargıç Lorna Schofield 29 Aralık'ta, ABD türev düzenleyicisi CFTC'nin Coinbase, Kalshi ve Bitnomial'a tek tek hisseler üzerine sürekli vadeli sözleşme sunma izinlerini dava sonuçlanana kadar askıya aldı. CFTC kararı üst mahkemeye taşıyacağını açıkladı.",
+   "body": [
+    "Sürekli vadeli sözleşme (perpetual), bir varlığın fiyatı üzerine kaldıraçla işlem yapmayı sağlayan, vade tarihi olmayan bir türev üründür. Kripto borsalarında yıllardır en çok işlem gören ürün budur; ABD'de ise uzun süre izin verilmedi. ABD'de finansal ürünleri iki ayrı kurum denetler: hisse senetleri ve onlara bağlı ürünler SEC'in, emtia ve vadeli işlemler CFTC'nin alanıdır. Bir ürünün hangi kurumun alanına girdiği, hangi yatırımcı koruma kurallarının geçerli olacağını belirler.",
+    "Yahoo Finance'e göre CFTC Kasım 2026'da Coinbase, Kalshi ve Kraken'in ana şirketine ait Bitnomial'a, tek bir şirketin hissesine dayanan sürekli vadeli sözleşmeler için onay verdi ve hemen dava edildi. Davayı, üyeleri arasında Citadel Securities ve Cboe'nin bulunduğu geleneksel piyasa kuruluşlarının birliği (Capital Markets Alliance Association) açtı. Birlik, bu ürünlerin SEC'in alanına girdiğini ve CFTC'nin onaylarını yeterince gerekçelendirmediğini savundu. The Block'a göre SEC ise mahkemeye CFTC'yi destekleyen bir görüş sundu; yargıç yine de davacıdan yana karar verdi.",
+    "Yargıç Schofield iki sonuca vardı: onaylar yeterli açıklama içermediği için keyfî, ve bu sözleşmeler büyük olasılıkla vadeli işlem değil 'swap' sayılacağı için CFTC'nin tek başına onay yetkisi yok. Yahoo Finance'in aktardığı dosyadaki örneğe göre 2.000 dolar teminatla bu sözleşmelerde yaklaşık 13.000 dolarlık hisse pozisyonu açılabiliyor; olağan kredili hisse alımında aynı parayla 4.000 dolar. Yargıç, ürünlerin SEC kuralları olmadan işlem görmesinin bireysel yatırımcı için ciddi risk taşıdığını yazdı. Kararın türü kaynaklarda farklı anlatılıyor: The Block onayların 'durdurulduğunu' ve CFTC'nin geçici olarak kısıtlandığını, Yahoo Finance bunun bir ihtiyati tedbir olduğunu ve CFTC'ye uyması için yedi gün verildiğini yazıyor. Açık pozisyonlara ne olacağı ve bu ürünlerin işlem hacmi iki haberde de yer almıyor.",
+    "Karar kripto şirketlerini doğrudan ilgilendiriyor, çünkü sürekli vadeli işlemler kripto borsalarının geleneksel varlıklara açılma yoluydu. Yahoo Finance'e göre Coinbase hissesi salı öğleden sonra yaklaşık yüzde 3 geriledi. The Block'a göre davanın tarafı olmayan Hyperliquid'in coini HYPE aynı gün 67 dolar dolayından 64 dolar dolayına indi; platformun Intercontinental Exchange ve Bitnomial ortaklıklarıyla ABD'ye girme planı bu kararla zorlaşabilir. CFTC Başkanı Michael Selig, mahkemenin sürekli vadeli işlemlerin işleyişini yanlış anladığını söyledi ve konuyu temyiz mahkemesine (İkinci Daire) götüreceklerini açıkladı. Bu kesin hüküm değil; dava sürüyor."
+   ],
+   "why": "Bir kurumun verdiği izin, mahkeme onu geri alabildiği sürece kesin değildir. Bir ürünün 'vadeli işlem mi, swap mı' sayılacağı gibi teknik bir tanım, o ürünün hangi borsada, hangi kurallarla işlem göreceğini ve kripto şirketlerinin hangi pazarlara girebileceğini belirler.",
+   "views": [
+    {
+     "who": "Davacı birlik ve yargıç",
+     "text": "Tek hisseye dayanan türevler hisse piyasasının parçasıdır ve SEC'in yatırımcı koruma kurallarına tabi olmalıdır. CFTC onayı yeterli gerekçe göstermeden verdi; kaldıraç oranı olağan hisse alımının üç katından fazla."
+    },
+    {
+     "who": "CFTC (Başkan Selig)",
+     "text": "Mahkeme sürekli vadeli işlemlerin nasıl çalıştığını yanlış değerlendirdi; bu ürünler kurumun yetki alanındadır. SEC de CFTC'yi destekleyen görüş sunmuştu. Karar temyize götürülecek."
+    }
+   ],
+   "chart": {
+    "title": "2.000 dolar teminatla açılabilen hisse pozisyonu",
+    "unit": "$",
+    "bars": [
+     {
+      "label": "Hisse bazlı sürekli vadeli",
+      "value": 13000
+     },
+     {
+      "label": "Olağan kredili hisse alımı",
+      "value": 4000
+     }
+    ],
+    "note": "Kaynak: mahkeme dosyasındaki örnek, Yahoo Finance aktarımı (29 Aralık 2026). Yaklaşık değerlerdir."
+   },
+   "affects": [
+    {
+     "symbol": "HYPE",
+     "name": "Hyperliquid",
+     "cg": "hyperliquid",
+     "why": "Ana işi sürekli vadeli işlemler olan platform; The Block'a göre ABD'ye Bitnomial ve Intercontinental Exchange ortaklıklarıyla girme planı bu karardan etkilenebilir."
+    }
+   ],
+   "sources": [
+    {
+     "title": "The Block: Yargıç CFTC'nin hisse bazlı sürekli vadeli işlem onayını durdurdu (29 Aralık)",
+     "url": "https://www.theblock.co/news/regulation/2026-12-29-judge-halts-cftc-approval-single-stock-perpetual-futures-says-agency-acted-unlawfully-458004"
+    },
+    {
+     "title": "Yahoo Finance: Yargıç hisse perpetual'larını geçici olarak durdurdu (29 Aralık)",
+     "url": "https://finance.yahoo.com/markets/stocks/article/judge-temporarily-halts-stock-perpetuals-finding-trumps-cftc-likely-overstepped-201301713.html"
+    }
+   ],
+   "check": "Yargıç, davacı, etkilenen üç platform ve temyiz niyeti The Block ve Yahoo Finance'te aynı; kararın türü iki kaynakta farklı adlandırıldığı için ikisi de yazıldı; kaldıraç örneği ve hisse hareketleri yalnızca Yahoo Finance'te (sayfada Coinbase ortaklığı notu var), HYPE fiyatı yalnızca The Block'ta; karar metni doğrudan açılmadı."
+  },
+  {
+   "id": "2026-12-30-21shares-fon-kapanislari",
+   "date": "2026-12-30",
+   "kind": "gundem",
+   "title": "21Shares ABD'de dokuz kripto fonunu kapatıyor",
+   "sub": "Ethereum, Solana ve Dogecoin fonları da listede",
+   "cover": {
+    "tone": "mavi"
+   },
+   "summary": "Fon şirketi 21Shares 29 Aralık'ta ABD'deki Ethereum, Solana ve Dogecoin fonlarını kapatacağını duyurdu; 23 Aralık'ta açıkladığı altı fonla birlikte Ocak'ta kapanacak fon sayısı dokuza çıktı. Cointelegraph'ın aktardığına göre 2026'da yaklaşık 30 kripto fonu kapandı, 60 yenisi açıldı.",
+   "body": [
+    "Borsa yatırım fonu (ETF), bir varlığı sizin yerinize tutan ve payları hisse gibi borsada alınıp satılan fondur. Fon şirketi, fondaki paranın küçük bir yüzdesini yönetim ücreti olarak alır. Bu yüzden bir fonun yaşaması içindeki paraya bağlıdır: yeterince para toplayamayan fon masrafını çıkaramaz ve kapatılır. Kapanışta yatırımcının parası kaybolmaz; fon elindeki varlığı satar ve o günkü pay değeri üzerinden nakit öder. Ama yatırımcı çıkış gününü kendisi seçmemiş olur.",
+    "21Shares'in resmî duyurusuna göre üç fonun (Ethereum Staking ETF, kod TETH; Solana Staking ETF, TSOL; Dogecoin ETF, TDOG) son işlem günü 28 Ocak 2027; hâlâ pay tutanlara 4 Şubat 2027'de nakit ödenecek. 23 Aralık'ta duyurulan altı fon ise daha erken kapanıyor: son işlem günü 4 Ocak, tasfiye 8 Ocak 2027. Bu altı fonun üçü iki kat kaldıraçlı (HYPE, Sui ve Dogecoin), ikisi kripto endeks fonu, biri Canton Network fonu. Şirket iki duyuruda da tek gerekçe verdi: ABD ürün yelpazesinin olağan gözden geçirilmesi. Fonların büyüklüğü duyurularda yer almıyor.",
+    "Rakamlar gerekçeyi daha açık gösteriyor. Cointelegraph'ın Farside ve CryptoETF.today verilerinden aktardığına göre 21Shares'in Solana fonu, izlenen yedi ABD Solana fonu arasında toplamda net çıkış gören tek fon: başlangıç sermayesi hariç 100,2 milyon dolar çıkış. Dogecoin fonuna yaklaşık 1 milyon dolar, Ethereum staking fonuna 30,6 milyon dolar net giriş olmuş. Aynı haberde karşılaştırma için BlackRock'ın Ethereum fonu 10,8 milyar dolar, Bitwise'ın Solana staking fonu yaklaşık 1,1 milyar dolar olarak veriliyor. Yani para aynı ürünü sunan birkaç büyük fonda toplanıyor.",
+    "Bu tek bir şirketin kararından çok bir ayıklanma. Son iki yılda ABD'de çok sayıda kripto fonu açıldı. Cointelegraph'a konuşan TMX VettaFi araştırmacısı Roxanna Islam'a göre 2026'da yaklaşık 30 kripto fonu kapandı, 60 yenisi açıldı. Bloomberg'in fon analisti Eric Balchunas Haziran'da kripto fonlarının yüzde 30-35'inin birkaç yıl içinde kapanmasını beklediğini söylemişti. Bitcoin'in yıl içinde yarıdan fazla değer kaybettiği ve fonlardan para çıktığı bir dönemde küçük fonların ayakta kalması zorlaşıyor."
+   ],
+   "why": "Bir coin için fon açılması, o fona para geleceği anlamına gelmez. Fon sayısı değil, fonlara gerçekten giren para ilgiyi gösterir; ilgi görmeyen fon sessizce kapanır.",
+   "timeline": [
+    {
+     "date": "2026-12-23",
+     "title": "İlk duyuru: altı fon",
+     "text": "Üç kaldıraçlı fon, iki endeks fonu ve Canton Network fonu için kapanış açıklandı."
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Üç fon daha",
+     "text": "Ethereum, Solana ve Dogecoin fonları listeye eklendi; toplam dokuz oldu."
+    },
+    {
+     "date": "2027-01-04",
+     "title": "İlk altı fonda son işlem günü",
+     "text": "Tasfiye ödemesi 8 Ocak 2027'de yapılacak."
+    },
+    {
+     "date": "2027-01-28",
+     "title": "Son üç fonda son işlem günü",
+     "text": "Kalan pay sahiplerine 4 Şubat 2027'de pay değeri üzerinden nakit ödenecek."
+    }
+   ],
+   "views": [
+    {
+     "who": "Olağan ayıklanma diyenler",
+     "text": "Her yeni fon türünde önce çok sayıda ürün açılır, sonra küçükler kapanır. Kapanan fonlar aynı coin için büyük rakiplerinin gölgesinde kalmış ürünler; büyük fonlar duruyor."
+    },
+    {
+     "who": "İlgi kaybı işareti sayanlar",
+     "text": "Yönetim ücretini sıfırlamasına rağmen Solana fonundan para çıkması ve Dogecoin fonunun 1 milyon dolarda kalması, Bitcoin dışındaki coin fonlarına kurumsal talebin beklenenden zayıf olduğunu gösteriyor."
+    }
+   ],
+   "chart": {
+    "title": "Kapanacak üç fonda açılıştan bugüne toplam net akış",
+    "unit": "milyon $",
+    "bars": [
+     {
+      "label": "Ethereum Staking (TETH)",
+      "value": 30.6
+     },
+     {
+      "label": "Dogecoin (TDOG)",
+      "value": 1.0
+     },
+     {
+      "label": "Solana Staking (TSOL)",
+      "value": -100.2
+     }
+    ],
+    "note": "Kaynak: Cointelegraph'ın Farside Investors ve CryptoETF.today verilerinden aktarımı, 29 Aralık 2026. Solana rakamı başlangıç sermayesi hariçtir; Dogecoin rakamı yaklaşıktır."
+   },
+   "affects": [
+    {
+     "symbol": "ETH",
+     "name": "Ethereum",
+     "cg": "ethereum",
+     "why": "Kapanan fonlardan biri Ether tutan ve staking getirisi dağıtan bir fon."
+    },
+    {
+     "symbol": "SOL",
+     "name": "Solana",
+     "cg": "solana",
+     "why": "Kapanan fonlardan biri Solana tutan bir fon; tasfiyeden önce elindeki varlığı nakde çevirecek."
+    },
+    {
+     "symbol": "DOGE",
+     "name": "Dogecoin",
+     "cg": "dogecoin",
+     "why": "Hem Dogecoin fonu hem iki kat kaldıraçlı Dogecoin fonu kapanan dokuz fon arasında."
+    }
+   ],
+   "sources": [
+    {
+     "title": "21Shares resmî duyurusu: üç ABD fonunun kapatılması (29 Aralık)",
+     "url": "https://www.globenewswire.com/news-release/2026/12/29/3428234/0/en/21shares-announces-closure-and-liquidation-of-three-u-s-etfs.html"
+    },
+    {
+     "title": "21Shares resmî duyurusu: altı ABD fonunun kapatılması (23 Aralık)",
+     "url": "https://www.globenewswire.com/news-release/2026/12/23/3427143/0/en/21shares-announces-closure-and-liquidation-of-six-u-s-etfs.html"
+    },
+    {
+     "title": "Cointelegraph (TradingView): 21Shares Ocak'ta 9 kripto fonunu kapatıyor",
+     "url": "https://www.tradingview.com/news/cointelegraph:4a0304f6d094b:0-21shares-to-shutter-9-us-crypto-etfs-in-january/"
+    },
+    {
+     "title": "Yahoo Finance: 21Shares Ethereum, Solana ve Dogecoin fonlarını kapatıyor (29 Aralık)",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/21shares-close-ethereum-solana-dogecoin-234800635.html"
+    }
+   ],
+   "check": "Fon adları, kodlar ve tarihler şirketin iki resmî duyurusundan okundu; 30 kapanış ve 60 açılış rakamı Cointelegraph ve Yahoo Finance'te aynı (ikisi de aynı araştırmacıya dayanıyor); fon akışı rakamları yalnızca Cointelegraph'ın Farside ve CryptoETF.today aktarımı, Farside sayfası bu çalışmada açılamadı."
+  },
+  {
+   "id": "2026-12-30-initia-agini-kapatiyor",
+   "date": "2026-12-30",
+   "kind": "gundem",
+   "title": "Initia üç saldırının ardından kendi ağını kapatıyor",
+   "sub": "INIT coini Ethereum'a taşınacak; ağ kapanıyor",
+   "cover": {
+    "tone": "mor"
+   },
+   "summary": "Kendi blokzincirini işleten Initia projesi 29 Aralık'ta, iki ayda yaşanan ve toplam yaklaşık 6,8 milyon dolar kayba yol açan saldırıların ardından ağını kapatacağını ve INIT coinini Ethereum'a taşıyacağını duyurdu. Kullanıcı bakiyelerinin Ocak sonunda Ethereum üzerinden talep edilebilmesi hedefleniyor.",
+   "body": [
+    "Bir kripto projesi iki yoldan birini seçer: kendi blokzincirini kurar (buna katman 1 denir) ya da coinini başka bir zincirin, çoğunlukla Ethereum'un üstünde çıkarır. Kendi zincirini kurmak bağımsızlık sağlar ama pahalıdır: doğrulayıcıları, köprüleri, yazılımı ve bunların güvenliğini projenin kendisi ayakta tutmak zorundadır. Küçük bir ağda kullanım ve ücret geliri düşükse, güvenliğin maliyeti gelirin çok üstünde kalır.",
+    "The Block'un haberine göre Initia, art arda gelen saldırılarda 6,8 milyon dolar kaybettikten sonra zincirini kapatıp coinini Ethereum'a taşıyor. Ayrıntılar Cryptopolitan'dan: 23 Ekim'de ağın yazılımındaki bir hata kullanılarak yaklaşık 7,5 milyon dolarlık sahte bakiye yaratıldı ve bunun 2,7 milyon doları dışarı çıkarıldı. Üç haftadan kısa süre sonra ele geçirilen altyapı şifreleriyle beş alt ağdan 3,27 milyon dolarlık sahte çekim onaylandı; yaklaşık 2,16 milyon doları donduruldu. 16 Aralık'ta ise saldırgan yönetişim adresini taklit ederek 3,5 milyon dolarlık USDC çekti. Bu üç rakamın toplamı açıklanan 6,8 milyon dolarla birebir örtüşmüyor; haber farkı açıklamıyor, bu yüzden toplamı kaynağın beyanı olarak okumak gerekir.",
+    "Plan şöyle: INIT bire bir oranla Ethereum üzerinde bir tokene dönüşecek, toplam arz 1 milyar olarak kalacak. Ana zincirdeki ve altı alt ağdaki bakiyelerin kaydı alındı; kullanıcıların ETH, TIA, INIT ve stablecoin'lerini denetimlerden sonra, tahminen Ocak 2027 sonunda Ethereum üzerinden talep edebilmesi bekleniyor. Şimdilik kullanıcıdan bir işlem istenmiyor. Vakıf 16 Aralık saldırısındaki doğrulanmış kayıpları karşılamayı amaçladığını söylüyor, ama bunu onaya ve fon durumuna bağlıyor; yani kesin bir söz değil. Ağın tam olarak hangi gün kapanacağı açıklanmadı. Ekibin ifadesi özetle şu: coin yaşayacak, ağ yaşamayacak.",
+    "Olayı önemli kılan tutar değil, verilen karar. Cryptopolitan'ın DefiLlama'dan aktardığına göre ağın ana borsasının aylık ücret geliri Mayıs 2025'teki 495.939 dolardan Eylül 2026'da 11.820 dolara indi (yüzde 97,6 düşüş); 26 Aralık'ta ağdaki toplam mevduat 3,92 milyon dolardı. Yani ağ, tek bir saldırıda kaybettiği paradan daha azını barındırıyordu. Coinin fiyatı duyurunun ardından 0,25 dolar dolayındaydı ve bir günde yüzde 1,4 geriledi; piyasa kapanışı büyük ölçüde beklemiş görünüyor. Bu, 23 Aralık'taki rekor hırsızlık yılı haberinin küçük ağlar için ne anlama geldiğini gösteren somut bir örnek."
+   ],
+   "why": "Bir coinin var olması, arkasındaki ağın yaşayacağı anlamına gelmez. Kendi zincirini işletmenin güvenlik maliyeti, kullanım ve gelir düşükse taşınamaz hâle gelir; coin başka bir ağa taşınabilir ama o ağda kurulmuş uygulamalar ve kullanıcıların zamanı geri gelmez.",
+   "timeline": [
+    {
+     "date": "2026-10-23",
+     "title": "İlk saldırı: yazılım hatası",
+     "text": "Yaklaşık 7,5 milyon dolarlık sahte bakiye yaratıldı, 2,7 milyon doları dışarı çıkarıldı (Cryptopolitan)."
+    },
+    {
+     "date": "2026-12-16",
+     "title": "Üçüncü saldırı",
+     "text": "Yönetişim adresi taklit edilerek 3,5 milyon dolarlık USDC çekildi."
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Kapanış duyurusu",
+     "text": "Ağ kapatılacak, INIT bire bir oranla Ethereum'a taşınacak; taleplerin Ocak 2027 sonunda açılması hedefleniyor."
+    }
+   ],
+   "views": [
+    {
+     "who": "Kararı sorumlu bulanlar",
+     "text": "Güvenliğini sağlayamadığı bir ağı açık tutmak kullanıcıyı yeni saldırılara açık bırakırdı. Bakiyeleri kaydedip daha güvenli bir zincire taşımak, sessizce terk etmekten iyidir."
+    },
+    {
+     "who": "Kullanıcı açısından eleştirenler",
+     "text": "Tazminat kesin değil, kapanış tarihi belli değil ve ağda uygulama kuranların emeği boşa gidiyor. Ayrıca yılda yaklaşık 30 milyon INIT'in kilidi açılmaya devam edecek; coin, artık var olmayan bir ağın coini olarak dolaşacak."
+    }
+   ],
+   "affects": [
+    {
+     "symbol": "INIT",
+     "name": "Initia",
+     "why": "Haberin konusu bu coinin kendi ağı: ağ kapanıyor, coin bire bir oranla Ethereum üzerinde bir tokene dönüşüyor."
+    }
+   ],
+   "sources": [
+    {
+     "title": "The Block: Initia 6,8 milyon dolarlık saldırıların ardından zincirini kapatıyor (29 Aralık)",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-29-initia-sunsets-blockchain-losing-6-8-million-string-exploits-migrates-token-ethereum-457994"
+    },
+    {
+     "title": "Cryptopolitan: Initia güvenlik maliyeti nedeniyle zincirini kapatıyor (29 Aralık)",
+     "url": "https://www.cryptopolitan.com/initia-shuts-blockchain-over-security-costs-after-6-8m-in-exploits/"
+    }
+   ],
+   "check": "6,8 milyon dolar, kapanış ve Ethereum'a taşınma The Block'un başlığı ve Cryptopolitan haberinde aynı; The Block yazısının tamamı açılamadı, saldırı dökümü, taşınma takvimi, arz ve DefiLlama rakamları tek kaynak (Cryptopolitan, 'dikkat' sınıfı); saldırı rakamları açıklanan toplamla birebir örtüşmüyor, ikisi de yazıldı; projenin kendi duyurusu doğrudan açılmadı."
+  },
+  {
+   "id": "2026-12-30-surekli-vadeli-sozlesme",
+   "date": "2026-12-30",
+   "kind": "kavram",
+   "title": "Sürekli vadeli sözleşme (perpetual) nedir?",
+   "sub": "Vadesi yok, kaldıracı var, fiyatı fonlama tutar",
+   "cover": {
+    "tone": "nane"
+   },
+   "summary": "Sürekli vadeli sözleşme, bir varlığı satın almadan fiyatı üzerine kaldıraçla işlem yapmayı sağlayan ve hiç vadesi dolmayan türev üründür. Kripto borsalarının en çok işlem gören ürünüdür; bugünkü mahkeme kararı bu ürünün hisse senetlerine uyarlanmasıyla ilgili.",
+   "body": [
+    "Klasik vadeli sözleşmede iki taraf, bir varlığı ileri bir tarihte belirli fiyattan alıp satmak üzere anlaşır; o tarih gelince sözleşme kapanır. Sürekli vadeli sözleşmede vade yoktur: pozisyonunuzu istediğiniz kadar açık tutabilirsiniz. Varlığın kendisine sahip olmazsınız; yalnızca fiyat farkını kazanır ya da kaybedersiniz. Yükseliş bekleyen 'uzun', düşüş bekleyen 'kısa' pozisyon açar.",
+    "Vade olmayınca sözleşmenin fiyatını gerçek fiyata yakın tutacak bir mekanizma gerekir. Bunu fonlama oranı yapar: sözleşme gerçek fiyatın üstünde işlem görüyorsa uzun pozisyondakiler kısa pozisyondakilere belirli aralıklarla küçük bir ödeme yapar; altındaysa tersi olur. Böylece kalabalık tarafta durmak pahalılaşır ve fiyat geri çekilir. Fonlama oranı bu yüzden piyasanın hangi yöne yığıldığını gösteren bir gösterge olarak da okunur.",
+    "Asıl risk kaldıraçtır. Küçük bir teminatla büyük pozisyon açılır; fiyat aleyhinize yeterince giderse borsa pozisyonu zorla kapatır ve teminat silinir (likidasyon). Bugünkü davada yargıcın değindiği örnekte 2.000 dolar teminatla yaklaşık 13.000 dolarlık pozisyon açılabiliyordu: fiyatın yüzde 15 dolayında ters gitmesi teminatın tamamını götürür. Ürün 7 gün 24 saat işlem gördüğü için bu, hisse piyasasının kapalı olduğu saatlerde de olabilir."
+   ],
+   "flow": [
+    {
+     "title": "Teminat yatırılır",
+     "text": "İşlemci küçük bir teminatla, onun birkaç katı büyüklüğünde uzun ya da kısa pozisyon açar."
+    },
+    {
+     "title": "Fonlama ödenir",
+     "text": "Sözleşme fiyatı gerçek fiyattan saptıkça kalabalık taraf karşı tarafa düzenli ödeme yapar; fiyat böyle hizalanır."
+    },
+    {
+     "title": "Kapanır ya da zorla kapatılır",
+     "text": "İşlemci pozisyonu dilediğinde kapatır; zarar teminatı eritirse borsa pozisyonu kendisi kapatır."
+    }
+   ],
+   "why": "Kripto piyasasındaki sert düşüş ve yükselişlerin çoğunda bu ürünlerdeki zorla kapanmalar rol oynar. 'Fonlama oranı' ve 'likidasyon' haberlerini okuyabilmek için önce bu sözleşmenin nasıl çalıştığını bilmek gerekir."
+  },
   {
    "id": "2026-12-29-mtgox-transferi",
    "date": "2026-12-29",
@@ -1783,14 +2047,23 @@
  ],
  "watch": [
   {
+   "symbol": "INIT",
+   "name": "Initia",
+   "sector": "Katman 1 ağ",
+   "in_bots": false,
+   "note": "Üç saldırının ardından kendi ağını kapatıp coini bire bir oranla Ethereum'a taşıyor; bakiye taleplerinin Ocak 2027 sonunda açılması hedefleniyor, tazminat kesin değil.",
+   "since": "2026-12-30",
+   "item": "2026-12-30-initia-agini-kapatiyor"
+  },
+  {
    "symbol": "HYPE",
    "name": "Hyperliquid",
-   "sector": "Tahmin piyasaları",
+   "sector": "Sürekli vadeli işlemler",
    "cg": "hyperliquid",
    "in_bots": false,
-   "note": "Tahmin piyasaları sektör kartında coini olan tek örnek: Outcomes ürünü 30 günde 254 milyon dolar hacim gördü (DefiLlama); pazarın büyük bölümü coini olmayan platformlarda.",
+   "note": "29 Aralık'ta ABD'de bir mahkeme hisse bazlı sürekli vadeli işlem onaylarını askıya aldı; The Block'a göre Hyperliquid'in ABD'ye Bitnomial ve ICE ortaklıklarıyla girme planı bundan etkilenebilir.",
    "since": "2026-12-29",
-   "item": "2026-12-29-tahmin-piyasalari"
+   "item": "2026-12-30-hisse-perpetual-durdurma"
   },
   {
    "symbol": "TRX",
@@ -1808,9 +2081,9 @@
    "sector": "Stablecoin taşıyan ağ",
    "cg": "ethereum",
    "in_bots": true,
-   "note": "Stablecoin sektör kartında örnek: stablecoin'lerin büyük bölümünü taşıyan ağ; arz 2026'da zirvesinden yaklaşık yüzde 10 geriledi.",
+   "note": "21Shares ABD'deki Ethereum staking fonunu (TETH) Ocak 2027 sonunda kapatıyor; fon açılışından beri 30,6 milyon dolar net giriş görmüştü (Cointelegraph aktarımı). Ayrıca Initia coinini Ethereum'a taşıyor.",
    "since": "2026-12-27",
-   "item": "2026-12-27-stablecoin-sektoru"
+   "item": "2026-12-30-21shares-fon-kapanislari"
   },
   {
    "symbol": "XRP",
