@@ -1,6 +1,368 @@
 {
- "updated": "2026-12-30T05:58:26Z",
+ "updated": "2026-12-31T06:00:55Z",
  "items": [
+  {
+   "id": "2026-12-31-bitcoin-51-bin-waystone",
+   "date": "2026-12-31",
+   "kind": "gundem",
+   "title": "Bitcoin şahin Fed'e rağmen 51 bin doları aştı",
+   "sub": "Kuantum önerisinde geri adım; açığa satanlar sıkıştı",
+   "cover": {
+    "tone": "turuncu"
+   },
+   "summary": "30 Aralık akşamı ABD Merkez Bankası'nın faiz artışlarının süreceğini gösteren tutanakları yayımlandı; hisseler düştü, Bitcoin ise 48 bin dolardan 51 bin doların üstüne çıktı. Aynı saatlerde Bitcoin geliştiricileri kuantuma hazırlık önerisi Waystone'un en tartışmalı kuralını geri çekti ve düşüşe oynayan kaldıraçlı pozisyonlar zorla kapandı.",
+   "body": [
+    "Bir fiyat hareketini okurken iki ayrı soruya bakılır: ortam ne diyordu, ve fiyatı fiilen kim itti? Ortamı çoğu zaman faiz belirler: faiz yükseldikçe dolar ve tahvil cazip hale gelir, riskli varlıklara ilgi azalır. Fiyatı iten ise bazen bir haber, bazen de piyasanın kendi iç yapısıdır: çok sayıda işlemci düşüşe kaldıraçla oynamışsa, küçük bir yükseliş onları pozisyon kapatmaya, yani geri almaya zorlar ve yükseliş kendi kendini büyütür.",
+    "30 Aralık'ta ortam olumsuzdu. Fed'in Aralık toplantı tutanakları yayımlandı; CoinDesk'e göre kurul bu ay faizi çeyrek puan artırarak yüzde 4-4,25 aralığına çıkarmıştı ve 2027'de en az iki artış daha işaret ediyor. Dolar endeksi 107'yi aşarak Mart 2025'ten beri en yüksek düzeyine çıktı, ABD 10 yıllık tahvil faizi yüzde 5'in üstünde. ABD hisse endeksleri günü yaklaşık yüzde 0,8 ekside kapattı. Bitcoin ise ters yöne gitti: panelin günlük verisine göre 30 Aralık'ı 48.075 dolardan açıp 50.000 dolardan kapattı (yüzde 4), 31 Aralık sabahı 51.692 doları gördü. Bu, 4 Aralık'tan beri en yüksek düzey; yine de fiyat yıl başındaki 87 bin doların çok altında.",
+    "Kriptoya özgü haber Bitcoin'in kuantum hazırlığından geldi. Waystone, aralarında Pieter Wuille, Matt Corallo ve Antoine Poinsot'nun bulunduğu yedi geliştiricinin önerisi: Bitcoin'e yeni bir adres türü ve kuantum bilgisayarlara dayanıklı imza seçenekleri ekliyor. İlk tasarım 7 Aralık'ta sunulmuş, eski imzaları zorla devre dışı bırakan 'Tripwire' bölümü 17 Aralık'ta çıkarılmıştı. 19 Aralık'ta rakip bir öneri (Hashstone) geldi; temel ayrılık, yeni adres türünde bugünkü imzanın tek başına kullanılıp kullanılamayacağıydı. 30 Aralık'ta Waystone ekibi bu noktada geri adım attı: bugünkü imza (secp256k1) yeni adreslerde tek başına da kullanılabilecek. Üç taslak metin yayımlandı. CoinDesk, bir geliştiricinin 'kaba uzlaşmaya doğru gidiyoruz, belki ulaştık bile' sözünü aktardı. Dikkat: hiçbir şey devreye girmedi; taslakların henüz numarası, önerinin etkinleşme tarihi yok.",
+    "Yükselişi büyüten şey ise piyasanın yapısıydı. TokenPost'un aktardığı veriye göre yaklaşık dört saatte 118 milyon dolarlık kaldıraçlı pozisyon zorla kapandı; Bitcoin'deki 83 milyon doların yüzde 97'si düşüşe oynayanlara aitti. Fon akışları hareketi açıklamıyor: Farside verisini aktaran CryptoTicker'a göre ABD'deki Bitcoin fonlarından 29 Aralık'ta 12,7 milyon dolar net çıkış oldu. Bazı işlemciler yükselişi Waystone haberine bağladı, ama bunu doğrudan gösteren bir kanıt yok. Korku endeksi 10'dan 19'a çıktı; hâlâ 'aşırı korku' bölgesinde."
+   ],
+   "why": "Kötü bir makro haber gününde fiyat yükseliyorsa nedeni çoğu zaman pozisyonlanmadadır: herkes aynı yöne yığılmışsa küçük bir kıvılcım ters yönde sert hareket yaratır. Böyle bir yükselişin kalıcı olup olmadığını zorla kapanmalar bittikten sonraki günler gösterir.",
+   "price": {
+    "coin": "BTC",
+    "days": 30
+   },
+   "timeline": [
+    {
+     "date": "2026-12-07",
+     "title": "İlk tasarım",
+     "text": "Geliştiriciler kuantuma hazırlık önerisinin ilk halini sundu; içinde eski imzaları zorla kapatan Tripwire bölümü vardı."
+    },
+    {
+     "date": "2026-12-17",
+     "title": "Tripwire çıkarıldı",
+     "text": "Öneri Waystone adını aldı, en çok eleştirilen zorunlu kapatma bölümü kaldırıldı."
+    },
+    {
+     "date": "2026-12-19",
+     "title": "Rakip öneri",
+     "text": "Hashstone yayımlandı; bugünkü imzanın tek başına kullanılmasına izin veriyordu."
+    },
+    {
+     "date": "2026-12-30",
+     "title": "Geri adım ve sıçrama",
+     "text": "Waystone bugünkü imzaya tek başına izin verdi; Fed tutanaklarına rağmen Bitcoin 50.000 dolardan kapandı."
+    },
+    {
+     "date": "2026-12-31",
+     "title": "51 bin doların üstü",
+     "text": "Fiyat sabah 51.692 doları gördü; 4 Aralık'tan beri en yüksek düzey."
+    }
+   ],
+   "views": [
+    {
+     "who": "Zemin oluşuyor diyenler",
+     "text": "Aralık'taki düşüşün kaynağı kuantum belirsizliğiydi ve geliştiriciler üç haftada ortak bir metne yaklaştı. Fiyatın faiz artışı haberine rağmen yükselmesi, satıcıların tükendiğine işaret olabilir."
+    },
+    {
+     "who": "Teknik bir sıçrama diyenler",
+     "text": "Hareketin büyük kısmı zorla kapanan pozisyonlardan geldi, fonlara para girişi yok ve faiz yükseliyor. Öneri hâlâ taslak; daha geniş topluluğun onayı ve etkinleşme takvimi belirsiz."
+    }
+   ],
+   "affects": [
+    {
+     "symbol": "BTC",
+     "name": "Bitcoin",
+     "cg": "bitcoin",
+     "why": "Haberin konusu Bitcoin'in kendi fiyat hareketi ve ağın kuantuma hazırlık önerisindeki değişiklik."
+    }
+   ],
+   "sources": [
+    {
+     "title": "CoinDesk: Bitcoin 51 bin doların üstünde, Fed tutanakları ve Waystone (31 Aralık)",
+     "url": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show"
+    },
+    {
+     "title": "CoinDesk (cryptonews.net kopyası): Waystone önerisi güncellendi (30 Aralık)",
+     "url": "https://cryptonews.net/news/bitcoin/33968354/"
+    },
+    {
+     "title": "The Block: Fed faiz artırdı, Bitcoin kazancını geri verdi (9 Aralık)",
+     "url": "https://www.theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-for-cuts-452807"
+    },
+    {
+     "title": "CryptoTicker: 51 bin dolar ve zorla kapanan pozisyonlar (31 Aralık)",
+     "url": "https://cryptoticker.io/en/bitcoin-short-squeeze-crypto-news-51000-dollars/"
+    }
+   ],
+   "check": "Fiyatlar panelin günlük verisinden alındı ve CoinDesk haberiyle uyumlu; Waystone ayrıntıları CoinDesk yazısının cryptonews.net kopyasından ve BigGo Finance özetinden okundu; zorla kapanma rakamı tek kaynaktır (TokenPost, CryptoTicker ve KuCoin özeti üzerinden), Farside sayfası açılamadığı için fon akışı CryptoTicker aktarımıyla verildi."
+  },
+  {
+   "id": "2026-12-31-bittensor-tao-saldirisi",
+   "date": "2026-12-31",
+   "kind": "gundem",
+   "title": "Bittensor durdu: 230 bin TAO cüzdanlardan çıkarıldı",
+   "sub": "Kuantum geçiş özelliği kapatıldı; zarar 36 milyon dolar",
+   "cover": {
+    "tone": "mor"
+   },
+   "summary": "Yapay zekâ hizmetlerini ödüllendiren Bittensor ağı 30 Aralık'ta blok üretimini durdurdu: CoinDesk'e göre yaklaşık 230 bin TAO (36 milyon dolar) izinsiz taşındı. Kurucu, mağdurların TAO olarak tazmin edileceğini söyledi; ağ, cüzdanları kuantuma dayanıklı anahtarlara taşımak için 10 Aralık'ta eklenen özelliği kapattı.",
+   "body": [
+    "Bittensor, yapay zekâ modeli ve işlem gücü sağlayanları kendi coini TAO ile ödüllendiren bir blokzincirdir. Her blokzincirde olduğu gibi burada da coinin sahibi, o adresin anahtarıyla imza atabilen kişidir. Bu ay birçok ağ, ileride kuantum bilgisayarların bugünkü imzaları kırabileceği endişesiyle 'anahtar değiştirme' özellikleri ekliyor: eski anahtarla korunan bir hesap, yeni tür bir anahtara bağlanıyor. Bu işlem doğası gereği hassastır, çünkü 'bu hesabın yeni sahibi şu anahtardır' diyen bir kayıt yaratır; kayıt yanlış kişi tarafından oluşturulabilirse hesap da o kişiye geçer.",
+    "30 Aralık'ta saat 06.22'de (UTC) Bittensor'da blok üretimi durduruldu. CoinDesk'e göre yaklaşık 230 bin TAO, o günkü değerle 36 milyon dolar, izinsiz taşınmıştı. TokenPost'a göre saldırgan altı hesabı ele geçirdi ve beşinden coin çıkardı. Güvenlik firması PeckShield, tek bir cüzdanın yaklaşık 158 bin TAO'yu köprüler üzerinden Ethereum, Base ve Robinhood Chain'e taşıyıp 7.872 ETH'ye (yaklaşık 12,3 milyon dolar) çevirdiğini bildirdi. Başka zincire geçen bu kısım geri alınamaz sayılıyor. Yaklaşık 91 bin TAO'nun kurtarıldığı bildirildi; TokenPost ağda güvenceye alınan miktarı yaklaşık 70 bin TAO olarak veriyor. Coinbase TAO alım satımını ve stake işlemlerini geçici olarak kapattı. Ağ aynı gün yeniden çalışmaya başladı; kaynaklar saati farklı veriyor.",
+    "Neden konusunda tablo net değil ve bunu böyle yazmak gerekir. CoinDesk nedenin belirsiz olduğunu yazıyor. Zincir analiz hesabı Lookonchain'in aktardığına göre kurucu ortak 'Const', sorunun Bittensor'ın kendi kodundan değil, kullandığı bir dış bileşendeki (RISC Zero) yeni fark edilmiş bir açıktan kaynaklandığını söyledi. Aynı kaynağa göre yapılan düzeltme, kanıta dayalı kuantum sonrası hesap geçişini kapatıyor ve bu yolla oluşturulmuş altı geçersiz kaydı siliyor. Yani kesin olan şu: açık, cüzdanları kuantuma dayanıklı anahtarlara taşımak için 10 Aralık'ta devreye alınan özelliğin çevresinde. Ayrıntılı teknik rapor henüz yayımlanmadı.",
+    "Olayın etkisi iki yerden geliyor. Birincisi coinin kendisi: CoinDesk'e göre TAO yaklaşık yüzde 10 düştü, Ethereum üzerindeki sarılmış sürümü (wTAO) ise yüzde 77 geriledi, çünkü saldırgan çıkardığı coinleri orada sattı ve o piyasa çok daha sığ. İkincisi zamanlama: Aralık boyunca piyasa ağları 'kuantuma ne kadar hızlı hazırlanıyor' diye ödüllendirdi. Bittensor örneği, aceleyle eklenen bir güvenlik özelliğinin kendisinin açık olabileceğini gösterdi. Kurucunun tazmin sözü gönüllü bir taahhüt; hangi kaynaktan, hangi takvimle ödeneceği açıklanmadı. Ağ Temmuz 2024'te de 8 milyon dolarlık bir hırsızlık sonrası durdurulmuştu."
+   ],
+   "why": "Güvenliği artırmak için eklenen her yeni özellik aynı zamanda yeni bir saldırı yüzeyidir; 'anahtar değiştirme' gibi sahipliği yeniden tanımlayan özellikler en hassas olanlardır. Bir ağın bir özelliği ne kadar erken duyurduğu değil, ne kadar denetlenmiş biçimde devreye aldığı önemlidir.",
+   "timeline": [
+    {
+     "date": "2026-12-10",
+     "title": "Geçiş özelliği eklendi",
+     "text": "TokenPost'a göre cüzdanları kuantuma dayanıklı anahtarlara taşıyan özellik bu tarihte devreye alındı."
+    },
+    {
+     "date": "2026-12-30",
+     "title": "Ağ durduruldu",
+     "text": "06.22 UTC'de blok üretimi durdu; yaklaşık 230 bin TAO izinsiz taşınmıştı."
+    },
+    {
+     "date": "2026-12-30",
+     "title": "Özellik kapatıldı",
+     "text": "Geçiş özelliği kapatıldı, geçersiz kayıtlar silindi, ağ aynı gün yeniden açıldı; kurucu tazmin sözü verdi."
+    }
+   ],
+   "views": [
+    {
+     "who": "Hızlı müdahale diyenler",
+     "text": "Ağ aynı gün durdurulup yeniden açıldı, coinlerin yaklaşık yüzde 40'ı kurtarıldı ve kurucu kullanıcıların zararının karşılanacağını söyledi. Sorun ağın çekirdek kodunda değil, dışarıdan alınan bir bileşende."
+    },
+    {
+     "who": "Yapısal sorun diyenler",
+     "text": "Birkaç kişinin bir blokzinciri durdurabilmesi, ağın ne kadar merkezi yönetildiğini gösteriyor. Özellik devreye alındıktan 20 gün sonra kullanıcı parası gitti; tazminat ise bağlayıcı değil, gönüllü bir söz."
+    }
+   ],
+   "affects": [
+    {
+     "symbol": "TAO",
+     "name": "Bittensor",
+     "cg": "bittensor",
+     "why": "Saldırı doğrudan Bittensor ağında gerçekleşti; ağ durduruldu ve çıkarılan coinler TAO."
+    }
+   ],
+   "sources": [
+    {
+     "title": "CoinDesk: Bittensor kurucusu kullanıcılara ödeme sözü verdi (30 Aralık)",
+     "url": "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack"
+    },
+    {
+     "title": "PYMNTS: Bittensor'dan 36 milyon dolar çalındı (30 Aralık)",
+     "url": "https://www.pymnts.com/cryptocurrency/2026/hackers-steal-36-million-from-bittensor-as-2026-crypto-losses-hit-record/"
+    },
+    {
+     "title": "TokenPost: Yaklaşık 159 bin TAO zincir dışına çıktı (30 Aralık)",
+     "url": "https://www.tokenpost.com/news/technology/84364"
+    },
+    {
+     "title": "Lookonchain: Geçiş özelliği kapatıldı, altı geçersiz kayıt silindi",
+     "url": "https://www.lookonchain.com/feeds/88165"
+    }
+   ],
+   "check": "Miktar CoinDesk (yaklaşık 230 bin TAO, 36 milyon dolar) ve TokenPost'ta (229 bin TAO) uyumlu, bazı yayınlar 39 milyon dolar yazıyor; kurtarılan miktar CoinDesk'te 91 bin, TokenPost'ta 70 bin TAO; neden resmî rapordan değil, Lookonchain'in aktardığı Discord açıklamasından geliyor ve kesinleşmiş değildir."
+  },
+  {
+   "id": "2026-12-31-coinbase-87-milyon-aciklama",
+   "date": "2026-12-31",
+   "kind": "gundem",
+   "title": "Coinbase rakamı açıkladı: 34 dakikada 87,5 milyon dolar",
+   "sub": "Yeni: hata Solana yatırımlarında; ilk deneme Mayıs 2025'te",
+   "cover": {
+    "tone": "mavi"
+   },
+   "summary": "Coinbase, Noel günü yaşanan olayın ayrıntılı raporunu yayımladı: kayıp 87,5 milyon dolar, tamamı şirketin kendi parası. Saldırgan, borsanın Solana yatırımlarını kaydeden yazılımındaki bir hatayla hiç gelmemiş parayı hesabına yazdırıp gerçek para çekti.",
+   "body": [
+    "Bir borsaya coin yatırdığınızda arka planda şu olur: borsa size özel bir adres verir, yazılımı o adresi izler ve bakiye arttığında hesabınıza aynı tutarı yazar. Bu yazılım 'adrese para geldi mi' sorusunu yanlış yanıtlarsa, borsa olmayan bir yatırım için gerçek para öder. 26 Aralık'taki kartta bu olayın ilk halini anlatmıştık; o gün şirket yalnızca 'küçük bir miktar' demiş, rakamı analistler tahmin etmişti. Şimdi şirketin kendi raporu var.",
+    "CoinDesk ve Decrypt'in aktardığı rapora göre kayıp yaklaşık 87,5 milyon dolar; bu, şirketin Eylül sonunda bildirdiği 8,6 milyar dolarlık nakdin yüzde 1'i kadar. Hata Solana'ya özgü bir ayrıntıdan doğdu: Solana'da bir token hesabı, adresi aynı kalırken tek bir işlem içinde kapatılıp başka bir sahip adına yeniden açılabiliyor. Saldırgan, Coinbase'in yatırım adresine bağlı boş bir hesap açtı, kapatma hakkını elinde tuttu; sonra tek işlemde hesabı kapattı, aynı adreste kendi cüzdanı adına yeniden açtı ve içine token gönderdi. Coinbase'in yazılımı bakiyeyi adrese göre eşleştiriyor, sahibin değişip değişmediğine bakmıyordu; böylece kendisine hiç ulaşmayan parayı yatırım diye kaydetti.",
+    "Zaman çizelgesi öğretici. İlk sahte yatırım 25 Aralık'ta 07.45'te (UTC) kaydedildi, çekim talepleri saniyeler içinde geldi. İzleme sistemi sekiz dakika sonra uyumsuzluğu fark etti, ama uyarı bir mühendisin incelemesine gitti. Solana işlemleri 08.16'ya kadar durduruldu; son sahte yatırım 08.19'da, ilkinden 34 dakika sonra kaydedildi. Şirkete göre 54 hesaptan 298 sahte yatırım denendi; 16,2 milyon dolarlık 42 tanesi engellendi, yaklaşık 11 milyon dolar çekilmeden geri alındı. Düzeltme sonrası yazılım 162 denemeyi daha reddetti. Analiz firması BitOK ise 460 yatırım ve en az 57 hesap sayıyor; şirket bu farkı açıklamadı. Kayıp tutarında iki taraf neredeyse aynı rakamı veriyor.",
+    "En çarpıcı ayrıntı hazırlık süresi: saldırgan yöntemi Solana ana ağında ilk kez Mayıs 2025'te, Coinbase adreslerinde ise Haziran 2026'da denemiş. Yani açık en az 19 aydır kullanılabilir durumdaydı ve denemeler fark edilmedi. CoinDesk'e göre başka borsalar da benzer denemeler aldı; herhangi birinin bunları hesaba yazıp yazmadığı bilinmiyor. Coinbase artık yatırımı kaydetmeden önce sahipliği kontrol ediyor ve büyük bir bakiye uyumsuzluğunda Solana işlemlerini insan onayı beklemeden otomatik durduruyor. Müşteri varlıkları ve şirket sistemleri etkilenmedi; çalınan paranın izi kolluk kuvvetleriyle sürülüyor."
+   ],
+   "why": "Her blokzincirin kendine özgü kuralları vardır ve borsa yazılımı bu kuralların her birini doğru yorumlamak zorundadır; bir zincirde 'adres' ile 'sahip' aynı şey değilse, yalnızca adrese bakan sistem kandırılabilir. İkinci ders: uyarının sekiz dakikada gelmesi yetmedi, çünkü durdurma kararı insana bırakılmıştı.",
+   "timeline": [
+    {
+     "date": "2025-05-28",
+     "title": "İlk deneme",
+     "text": "Decrypt'e göre Coinbase, yöntemin Solana ana ağındaki en eski denemesini bu tarihe kadar izledi."
+    },
+    {
+     "date": "2026-12-25",
+     "title": "34 dakika",
+     "text": "07.45-08.19 UTC arasında sahte yatırımlar kaydedildi; düzeltme 09.09'da devreye girdi."
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Şirket raporu",
+     "text": "Coinbase kaybı 87,5 milyon dolar olarak açıkladı ve hatanın nasıl çalıştığını anlattı."
+    }
+   ],
+   "views": [
+    {
+     "who": "Şeffaf ve sınırlı diyenler",
+     "text": "Şirket dört gün içinde ayrıntılı rapor yayımladı, kaybı kendi üstlendi, hatayı diğer borsalarla ve Solana Vakfı'yla paylaştı. Tutar nakdinin yüzde 1'i dolayında."
+    },
+    {
+     "who": "Soru işaretleri sürüyor diyenler",
+     "text": "İlk açıklamadaki 'küçük bir miktar' ifadesi 87,5 milyon dolar çıktı. Açık 19 ay boyunca denendiği halde fark edilmedi ve hesap sayısında şirket ile bağımsız analiz arasındaki fark açıklanmadı."
+    }
+   ],
+   "chart": {
+    "title": "Coinbase kaybı: ilk tahminler ve açıklanan rakam",
+    "unit": "milyon dolar",
+    "bars": [
+     {
+      "label": "MLM Onchain (25 Ara)",
+      "value": 80
+     },
+     {
+      "label": "Lookonchain (25 Ara)",
+      "value": 86
+     },
+     {
+      "label": "Coinbase raporu",
+      "value": 87.5
+     },
+     {
+      "label": "BitOK",
+      "value": 87.56
+     }
+    ],
+    "note": "Kaynak: CoinDesk ve Decrypt, 30 Aralık 2026; ilk iki çubuk 25 Aralık'taki analist tahminleridir."
+   },
+   "sources": [
+    {
+     "title": "CoinDesk: Coinbase 87,5 milyon dolarlık kaybın nedenini açıkladı (30 Aralık)",
+     "url": "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds"
+    },
+    {
+     "title": "Decrypt: Coinbase Noel günü kaybını doğruladı (30 Aralık)",
+     "url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug"
+    }
+   ],
+   "check": "87,5 milyon dolar, 34 dakika ve hatanın işleyişi CoinDesk ve Decrypt'te aynı şekilde geçiyor, ikisi de Coinbase'in kendi raporuna dayanıyor (rapor doğrudan açılmadı); yatırım ve hesap sayısında Coinbase (298 ve 54) ile BitOK (460 ve 57) ayrışıyor, ikisi de yazıldı."
+  },
+  {
+   "id": "2026-12-31-kore-naver-dunamu-ret",
+   "date": "2026-12-31",
+   "kind": "gundem",
+   "title": "Kore, Naver ile Upbit'in birleşmesini yasakladı",
+   "sub": "Gerekçe: won stablecoin'inde tek elde toplanma riski",
+   "cover": {
+    "tone": "kum"
+   },
+   "summary": "Güney Kore'nin rekabet kurumu 30 Aralık'ta, ülkenin en büyük internet ve ödeme şirketi Naver'in finans kolunun, en büyük kripto borsası Upbit'in sahibi Dunamu'yu devralmasını engelledi. Kurum, birleşik şirketin henüz doğmamış won stablecoin pazarını baştan kapatabileceğini söylüyor.",
+   "body": [
+    "Rekabet kurumları büyük birleşmeleri şu soruyla inceler: iki şirket birleşince rakiplerin önünü kesebilecek kadar güçlenir mi? Genelde aynı işi yapan şirketler için sorulan bu soru, farklı işlerde lider iki şirket birleştiğinde de sorulabilir: biri müşteriyi getirir, öbürü ürünü satar ve aradaki kapı rakiplere kapanır. Stablecoin'de bu özellikle önemli, çünkü bir stablecoin'in değeri nerede alınıp nerede harcanabildiğine bağlıdır.",
+    "Naver Financial, Kasım 2025'te Dunamu'nun tamamını hisse takasıyla almayı önermişti: her Dunamu hissesine 2,54 Naver Financial hissesi. Kore Adil Ticaret Kurumu on üç ay süren incelemenin ardından 30 Aralık'ta işlemi yasakladı. Korea Times'ın aktardığı kurum verilerine göre Naver çevrimiçi ödeme, arama ve dijital reklam gibi alanlarda yüzde 52-62 paya sahip; Upbit ise Kore'deki kripto borsa pazarının yaklaşık yüzde 70'ini elinde tutuyor. Kyunghyang gazetesine göre 28 milyon Naver Pay puan sahibi ile 13 milyon Upbit kullanıcısı tek çatı altında toplanacaktı.",
+    "Kurumun asıl kaygısı won'a sabitli stablecoin. Senaryo şöyle: birleşik şirket bir won stablecoin'i çıkarır ya da çıkaran gruba katılır, onu Upbit üzerinden dağıtır, Naver Pay ve Naver alışverişte harcatır; rakip stablecoin'leri Upbit'te listelemez ya da dönüşümü yalnızca kendi borsasından yaptırır. Kurum ayrıca Naver'in aramada Upbit'i öne çıkarabileceğini, rakip borsalara daha kötü reklam koşulları sunabileceğini belirtti. Şirketler iki kez taahhüt önerdi; kurum, arama sıralaması ya da ekran düzeni gibi örtülü kayırmaların davranış taahhütleriyle zamanında yakalanamayacağı sonucuna vardı.",
+    "Karar beklenmiyordu: Kyunghyang'a göre kurumun kendi uzman birimi geçen ay koşullu onay önermişti ve piyasa da bunu bekliyordu. SBS'e göre kurum ilk kez farklı sektörlerdeki iki şirketin birleşmesini yasaklıyor. Dunamu'nun borsa dışı işlem gören hissesi aynı gün yüzde 26 düştü. Şirketler kararı üzüntüyle karşıladıklarını açıkladı; itiraz, yeniden yapılandırma ya da ortaklık seçeneklerini değerlendirecekler ve SBS'e göre dava için 30 günleri var. Kurum bugüne kadar reddettiği birleşmelerle ilgili davaların hepsini kazandı. Kore, dünyada bireysel kripto işleminin en yoğun olduğu pazarlardan biri; bu karar, stablecoin'in ödeme devleriyle birleşmesine düzenleyicilerin nerede sınır çekebileceğinin ilk büyük örneği."
+   ],
+   "why": "Stablecoin yarışı yalnızca kimin coin çıkardığıyla değil, dağıtım kanalını kimin tuttuğuyla ilgilidir: borsa, ödeme uygulaması ve alışveriş sitesi aynı elde olursa rakip coinlerin şansı kalmaz. Düzenleyiciler bu yüzden pazar daha doğmadan müdahale edebiliyor.",
+   "timeline": [
+    {
+     "date": "2025-11-28",
+     "title": "Başvuru",
+     "text": "Naver Financial, Dunamu'yu hisse takasıyla devralmak için rekabet kurumuna başvurdu (Kyunghyang)."
+    },
+    {
+     "date": "2026-12-30",
+     "title": "Yasak kararı",
+     "text": "Kore Adil Ticaret Kurumu birleşmeyi sekiz ilgili pazardaki rekabet kaygısıyla yasakladı."
+    }
+   ],
+   "views": [
+    {
+     "who": "Kurum",
+     "text": "Arama, ödeme ve kripto borsasında lider şirketlerin birleşmesi, özellikle won stablecoin'inde rakiplerin önünü kapatır; verilen taahhütler örtülü kayırmayı önlemeye yetmez."
+    },
+    {
+     "who": "Şirketler",
+     "text": "Karar, Koreli şirketlerin küresel dijital finans yarışında rekabet etme fırsatını sınırlıyor; gerekçeler incelenip sonraki adım belirlenecek."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Korea Times: Rekabet kurumu Naver Financial-Dunamu birleşmesini engelledi (30 Aralık)",
+     "url": "https://www.koreatimes.co.kr/economy/cryptocurrency/20261230/antitrust-agency-blocks-naver-financial-dunamu-merger"
+    },
+    {
+     "title": "Kyunghyang Shinmun: Birleşme engellendi, stablecoin pazarında yoğunlaşma kaygısı (30 Aralık)",
+     "url": "https://www.khan.co.kr/en/article/202612302040057/"
+    },
+    {
+     "title": "SBS: Kore rekabet kurumu Naver-Dunamu birleşmesini engelledi (30 Aralık)",
+     "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008917210"
+    }
+   ],
+   "check": "Karar, takas oranı ve gerekçeler üç Kore yayınında (Korea Times, Kyunghyang, SBS) aynı şekilde geçiyor; pazar payları kurum verisidir ve farklı ölçümlere aittir (Naver için yüzde 52-62 aralığı, Naver Pay için işlem değerine göre yüzde 59); işlemin dolar değeri okunan kaynaklarda yer almadığı için yazılmadı."
+  },
+  {
+   "id": "2026-12-31-abd-olum-bahisleri-yasasi",
+   "date": "2026-12-31",
+   "kind": "gundem",
+   "title": "ABD'de savaş ve ölüm üzerine bahis yasayla yasaklandı",
+   "sub": "Tahmin piyasalarına ilk federal içerik sınırı imzalandı",
+   "cover": {
+    "tone": "koyu"
+   },
+   "summary": "Başkan Trump, tahmin piyasalarında savaş, terör, suikast, ABD askerî operasyonları ve bir kişinin ölümü üzerine sözleşme açılmasını yasaklayan yasayı imzaladı. Politico'ya göre yasa Kongre'nin iki kanadından oybirliğiyle geçti; ABD'de kayıtlı platformları bağlıyor.",
+   "body": [
+    "Tahmin piyasasında 'şu olay olacak mı' sorusuna evet ya da hayır sözleşmesi alınır; olay gerçekleşirse sözleşme 1 dolar öder. Bu piyasaların en çok tartışılan yanı şudur: sonucu önceden bilen biri, örneğin bir askerî operasyondan haberdar olan bir görevli, bilmeyenlerin parasını alabilir. Daha da kötüsü, sonucu etkileyebilecek biri için para kazanma güdüsü doğar. Savaş ve ölüm üzerine sözleşmeler bu yüzden ayrı bir tartışma konusu.",
+    "Politico'nun 30 Aralık tarihli haberine göre Trump, kısa adı DEATH BETS Act olan yasayı bu hafta başında bir dizi tasarıyla birlikte imzaladı; Beyaz Saray açıklaması 29 Aralık gecesi yayımlandı. Yasa, ABD'nin türev piyasaları düzenleyicisi CFTC'ye kayıtlı kuruluşların terör, suikast, savaş, ABD askerî operasyonları ya da bir bireyin ölümüne dayalı sözleşme listelemesini yasaklıyor. CFTC bu tür sözleşmeleri 'kamu yararına aykırı' diyerek zaten engelleyebiliyordu; yasa bu yetkiyi kesin kurala çeviriyor ve ölüm sözleşmelerini açıkça ekliyor. Tasarıyı bir Demokrat (Adam Schiff) ve bir Cumhuriyetçi (John Curtis) senatör birlikte sundu. Yürürlük tarihi okunan haberde belirtilmiyor.",
+    "Zamanlama dikkat çekici. 29 Aralık'taki sektör kartında anlattığımız gibi, ABD'nin Küba saldırısından hemen önce yeni açılmış hesapların 'saldırı olacak' tarafına bahis yaptığı öne sürülmüş, bu yıl bir asker de benzer bahisler nedeniyle yargılanmıştı. Schiff yasayı ulusal güvenlik meselesi olarak sundu: gizli bilgiye erişimi olanların bundan para kazanması engellenmeli.",
+    "Etkisi iki yönlü. Bir yanda en çok ilgi çeken sözleşme türlerinden biri ABD'de kayıtlı platformlarda kapanıyor. Öte yanda yasa, tahmin piyasalarının federal düzenleyiciye (CFTC) bağlı olduğu görüşünü güçlendiriyor: Politico'ya göre Kalshi yeni yasayı ertesi gün Yüksek Mahkeme'ye sunduğu dilekçede, eyaletlerin kumar kurallarının kendisine uygulanamayacağı savına dayanak yaptı; kumar sektörü temsilcileri de tasarıya tam bu nedenle karşı çıkmıştı. Açık kalan soru: yasa yalnızca CFTC'ye kayıtlı kuruluşları bağlıyor. Polymarket'in yurt dışındaki, blokzincir üstünde çalışan platformu gibi kayıt dışı yerlerde bu sözleşmelerin sürüp sürmeyeceği belli değil. Kalshi ve Polymarket habere yorum yapmadı."
+   ],
+   "why": "Bir yasak, yasakladığı ürünü küçültürken sektörün geri kalanını meşrulaştırabilir: 'şunlar yasak' demek, 'gerisi bu düzenleyicinin gözetiminde serbest' anlamına da gelir. Düzenleme haberlerinde yalnızca neyin kapandığına değil, kimin yetkisinin tanındığına da bakılır.",
+   "views": [
+    {
+     "who": "Destekleyenler",
+     "text": "Gizli bilgiye sahip kişilerin savaş ve ölüm üzerinden para kazanması hem ahlaki hem güvenlik sorunu; yasa bu kapıyı açık bir kuralla kapatıyor."
+    },
+    {
+     "who": "Eleştirenler",
+     "text": "Kumar sektörüne göre yasa, tahmin piyasalarını eyalet kumar kurallarının dışına taşıyan savı güçlendiriyor. Ayrıca yalnızca kayıtlı platformları bağladığı için bahislerin kayıt dışı yerlere kayması mümkün."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Politico (Yahoo Finance): Trump tahmin piyasalarında ölüm bahislerini yasaklayan yasayı imzaladı (30 Aralık)",
+     "url": "https://finance.yahoo.com/economy/policy/articles/trump-signs-ban-prediction-market-165306797.html"
+    },
+    {
+     "title": "The Hill: Trump savaş ve ölüm bahislerini yasaklayan yasayı imzaladı",
+     "url": "https://thehill.com/policy/technology/6308462-death-bets-act-prediction-market-wagers/"
+    }
+   ],
+   "check": "Ayrıntılar tek kaynaktan, Politico'nun Yahoo Finance'teki kopyasından okundu; The Hill sayfası açılamadı, yalnızca başlığı aynı haberi doğruluyor; imza günü haberde 'Pazartesi' diye geçiyor (takvime göre 28 Aralık), kesin tarih ve yürürlük tarihi resmî metinden doğrulanmadı."
+  },
+  {
+   "id": "2026-12-31-aciga-satis-sikismasi",
+   "date": "2026-12-31",
+   "kind": "kavram",
+   "title": "Açığa satış sıkışması (short squeeze) nedir?",
+   "sub": "Düşüşe oynayanlar geri almak zorunda kalınca fiyat fırlar",
+   "cover": {
+    "tone": "nane"
+   },
+   "summary": "Açığa satış sıkışması, fiyatın düşeceğine oynayan işlemcilerin zarar edip pozisyonlarını kapatmak için alım yapmak zorunda kalması ve bu alımların yükselişi daha da hızlandırmasıdır. Bitcoin'in 30-31 Aralık'taki sıçraması bunun güncel bir örneği.",
+   "body": [
+    "Düşüşe oynayan işlemci 'kısa' pozisyon açar: fiyat düşerse kazanır, yükselirse kaybeder. Bu pozisyonu kapatmanın tek yolu aynı miktarı geri almaktır. Yani her kısa pozisyon, ileride yapılacak bir alım emridir. Kaldıraç kullanıldığında bu alım isteğe bağlı olmaktan çıkar: zarar teminatı eritirse borsa pozisyonu kendisi kapatır, yani işlemci adına piyasadan alım yapar.",
+    "Sıkışma şöyle başlar: çok sayıda işlemci aynı anda düşüşe oynamıştır. Fiyat bir nedenle biraz yükselir; en yüksek kaldıraçlı kısa pozisyonlar zorla kapanır. Bu kapanışlar alım demek olduğu için fiyat biraz daha yükselir ve bir sonraki sıradaki pozisyonları tetikler. Zincirleme tepki, haberin kendisinin haklı çıkaracağından çok daha büyük bir hareket yaratabilir. 31 Aralık'ta aktarılan bir hesaba göre 48.200 dolardan 20 kat kaldıraçla açılan bir kısa pozisyonun teminatı 50.610 dolarda tükeniyordu: yüzde 5'lik bir yükseliş yetiyor.",
+    "Sıkışmayı tanımanın yolu zorla kapanma verisine bakmaktır: kapanan pozisyonların büyük çoğunluğu kısa ise ve yükseliş birkaç saate sığıyorsa, hareketin yakıtı yeni alıcılar değil, çıkmak zorunda kalan satıcılardır. Bu yakıt bitince fiyatı yukarıda tutacak gerçek talep yoksa yükselişin bir kısmı geri verilebilir. Tersi de vardır: yükselişe kaldıraçla yığılanların zorla satılmasıyla derinleşen düşüşe 'uzun pozisyon sıkışması' denir."
+   ],
+   "flow": [
+    {
+     "title": "Kalabalık düşüşe oynar",
+     "text": "Çok sayıda işlemci kaldıraçla kısa pozisyon açar; her biri ileride yapılacak bir alım demektir."
+    },
+    {
+     "title": "Fiyat biraz yükselir",
+     "text": "En yüksek kaldıraçlı pozisyonların teminatı erir, borsa bunları piyasadan alım yaparak kapatır."
+    },
+    {
+     "title": "Alımlar zincirleme tetiklenir",
+     "text": "Her zorla kapanış fiyatı biraz daha iter ve sıradaki pozisyonları tetikler; yakıt bitince hareket yavaşlar."
+    }
+   ],
+   "why": "Sert bir yükselişte ilk bakılacak şey 'kim alıyor' sorusudur: isteyerek alan yeni yatırımcı mı, zorla alan açığa satıcı mı. İkincisinin yarattığı yükseliş hızlıdır ama tek başına kalıcı talep göstermez."
+  },
   {
    "id": "2026-12-30-hisse-perpetual-durdurma",
    "date": "2026-12-30",
@@ -2047,6 +2409,16 @@
  ],
  "watch": [
   {
+   "symbol": "TAO",
+   "name": "Bittensor",
+   "sector": "Yapay zekâ ağı",
+   "cg": "bittensor",
+   "in_bots": false,
+   "note": "30 Aralık'ta yaklaşık 230 bin TAO izinsiz taşındı ve ağ geçici olarak durduruldu; kuantum geçiş özelliği kapatıldı, kurucu gönüllü tazmin sözü verdi, teknik rapor bekleniyor.",
+   "since": "2026-12-31",
+   "item": "2026-12-31-bittensor-tao-saldirisi"
+  },
+  {
    "symbol": "INIT",
    "name": "Initia",
    "sector": "Katman 1 ağ",
@@ -2101,9 +2473,9 @@
    "sector": "Ana ağ",
    "cg": "bitcoin",
    "in_bots": true,
-   "note": "28 Aralık'ta Mt. Gox'a bağlı cüzdanlardan 34.358 BTC etiketsiz yeni adreslere taşındı; borsaya yatırma görülmedi, iflas idaresi açıklama yapmadı.",
+   "note": "30 Aralık'ta geliştiriciler kuantuma hazırlık önerisi Waystone'da bugünkü imzanın tek başına kullanılmasına izin verdi; fiyat Fed tutanaklarına rağmen 31 Aralık sabahı 51 bin doların üstünü gördü, hareketin bir kısmı zorla kapanan kısa pozisyonlardan geldi.",
    "since": "2026-12-25",
-   "item": "2026-12-29-mtgox-transferi"
+   "item": "2026-12-31-bitcoin-51-bin-waystone"
   },
   {
    "symbol": "ONDO",
@@ -2330,6 +2702,13 @@
     "tier": "haber",
     "use": "Protokol gelirleri ve tokenlaştırılmış varlık dağılımı",
     "note": "Doğrudan açılmadı; rakamı Crypto Briefing aktarımıyla kullanıldı."
+   },
+   {
+    "name": "Politico",
+    "domain": "politico.com",
+    "tier": "haber",
+    "use": "ABD yasama ve düzenleme haberleri",
+    "note": "31 Aralık: DEATH BETS yasası Yahoo Finance'teki kopyasından okundu."
    },
    {
     "name": "The Record",
