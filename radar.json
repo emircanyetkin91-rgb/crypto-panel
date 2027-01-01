@@ -1,6 +1,161 @@
 {
- "updated": "2026-12-31T06:00:55Z",
+ "updated": "2027-01-01T05:58:53Z",
  "items": [
+  {
+   "id": "2027-01-01-bitcoin-iki-yil-ust-uste-ekside",
+   "date": "2027-01-01",
+   "kind": "gundem",
+   "title": "Bitcoin ilk kez art arda iki yılı ekside kapattı",
+   "sub": "2026'da yaklaşık %44 düştü; fonlarda ilk yıllık net çıkış",
+   "cover": {
+    "tone": "kum"
+   },
+   "summary": "Bitcoin 2026'yı 49.400 dolar civarında, yıla başladığı yaklaşık 88 bin doların yüzde 44 kadar altında bitirdi. 2025 de ekside kapanmıştı; CoinDesk'e göre Bitcoin daha önce hiç üst üste iki takvim yılı kaybettirmemişti. ABD'deki Bitcoin fonları da ilk kez bir yılı net çıkışla kapatıyor.",
+   "body": [
+    "Bir varlığın 'yıllık getirisi', 1 Ocak'taki fiyatı ile 31 Aralık'taki fiyatı arasındaki farktır; arada ne kadar yükselip düştüğünü göstermez, yalnızca iki ucu karşılaştırır. Bitcoin'de bu ölçü uzun süre belirli bir düzen izledi: CoinDesk'in derlemesine göre 2014, 2018 ve 2022 kayıp yıllarıydı ve her birinin ardından artıda kapanan yıllar geldi. Piyasada 'dört yıllık döngü' denen alışkanlık buradan doğdu: bir kötü yıl, ardından toparlanma.",
+    "2026 bu düzeni bozdu. Panelin kullandığı borsa verisinde Bitcoin 31 Aralık'ı 49.383 dolardan kapattı. 2025'in son günü fiyat 88 bin dolar civarındaydı (Yahoo Finance'in o günkü haberi); bu, yıl içinde yaklaşık yüzde 44'lük bir düşüş demek ve The Motley Fool'un verdiği oranla uyuşuyor. CoinDesk'e göre 2025 de yaklaşık yüzde 6 ekside bitmişti. Yani ilk kez iki kayıp yılı arka arkaya geldi. Yılın dibi 5 Aralık'ta görüldü: panel verisinde gün içi en düşük 40.833 dolar. Son günün kendisi de yılın özeti gibiydi: fiyat 31 Aralık sabahı 51 bin doları aştı, akşam yeniden 50 binin altına indi. The Motley Fool bunu, ABD'nin İran'a saldırabileceği haberleriyle petrolün yükselmesine ve Fed'in 2027'de faiz artırabileceği beklentisine bağladı.",
+    "Düşüşün tek bir nedeni yok. Bloomberg aralık ortasında İran savaşını, ABD'nin gümrük vergilerini, yükselen faizleri ve yapay zekâ hisselerinde balon korkusunu saydı; aynı dönemde petrol yüzde 37'den fazla, emtia endeksi yüzde 13 artmıştı. Yani Bitcoin, 'kriz döneminde korur' denen bir yılda korumadı. Kriptonun kendi içinden gelen darbeler de vardı: ekimdeki rekor borsa saldırısı, kasımda Bitcoin fonlarından tarihin en büyük aylık çıkışı, aralıkta kuantum bilgisayar endişesi.",
+    "Fonlar tarafı bu yüzden önemli. ABD'de borsada işlem gören Bitcoin fonları Ocak 2024'te açıldığından beri her yılı net girişle kapatmıştı. SoSoValue verisine göre (FinanceFeeds ve CoinMarketCap aktarımı) 2026'da 30 Aralık itibarıyla net 7,3 milyar dolar çıkış oldu; bunun yaklaşık 6,2 milyar doları yalnızca kasımda. Aralıkta çıkış 1,5 milyar dolara geriledi ve son iki hafta küçük girişlerle geçti; fonlarda hâlâ yaklaşık 56 milyar dolar duruyor. Buradan çıkarılacak şey bir yön tahmini değil: geçmişteki düzenin ('kötü yılı iyi yıl izler') bir doğa yasası olmadığı, yalnızca az sayıda gözleme dayanan bir alışkanlık olduğu."
+   ],
+   "why": "Dört yılda bir tekrar eden 'döngü' yalnızca üç örneğe dayanıyordu; üç örnek bir kural kanıtlamaz. Geçmişteki düzeni gelecek için garanti saymak yerine, fiyatı o yıl gerçekten neyin hareket ettirdiğine (faiz, fon akışı, güvenlik olayları) bakmak gerekir.",
+   "timeline": [
+    {
+     "date": "2026-10-29",
+     "title": "Rekor borsa saldırısı",
+     "text": "Yılın en büyük hırsızlığı; 2026'da çalınan toplam tutar 10 milyar doları aştı."
+    },
+    {
+     "date": "2026-11-30",
+     "title": "Fonlardan rekor çıkış",
+     "text": "Kasımda ABD Bitcoin fonlarından yaklaşık 6,2 milyar dolar çıktı; açıldıklarından beri en büyük aylık çıkış."
+    },
+    {
+     "date": "2026-12-05",
+     "title": "Yılın dibi",
+     "text": "Panel verisinde gün içi en düşük 40.833 dolar görüldü."
+    },
+    {
+     "date": "2026-12-22",
+     "title": "Kuantum paniği",
+     "text": "Kuantum bilgisayar endişesi sert bir günlük düşüşe yol açtı; ertesi gün fiyat toparlandı."
+    },
+    {
+     "date": "2026-12-31",
+     "title": "Yıl kapanışı",
+     "text": "Sabah 51 bin doların üstü görüldü, gün 49.383 dolardan kapandı."
+    }
+   ],
+   "price": {
+    "coin": "BTC",
+    "days": 120
+   },
+   "views": [
+    {
+     "who": "Düzen bozuldu diyenler",
+     "text": "Bitcoin artık büyük ölçüde fonlar ve kurumlar üzerinden alınıp satılıyor; fiyatı faiz ve küresel risk iştahı belirliyor. Bu yüzden eski dört yıllık döngüye bakarak 2027 için sonuç çıkarılamaz; fonlardan çıkış sürerse baskı da sürebilir."
+    },
+    {
+     "who": "Satış yoruldu diyenler",
+     "text": "Fon çıkışları kasımdaki zirveden sonra aralıkta dörtte birine indi ve yıl küçük girişlerle bitti; fonlardaki paranın büyük kısmı yerinde duruyor. Onlara göre bu, satmak isteyenlerin çoğunun sattığına işaret ediyor. Karşı görüş: aynı şey haziran sonrasında da söylenmiş, kasımda daha büyük çıkış gelmişti."
+    }
+   ],
+   "affects": [
+    {
+     "symbol": "BTC",
+     "name": "Bitcoin",
+     "cg": "bitcoin",
+     "why": "Haberin konusu doğrudan Bitcoin'in 2026 yıl kapanışı ve Bitcoin fonlarının yıllık akışı."
+    }
+   ],
+   "sources": [
+    {
+     "title": "CoinDesk: Bitcoin ilk kez üst üste iki yıllık kayba gidiyor (21 Aralık)",
+     "url": "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-heading-for-its-first-ever-back-to-back-annual-loss"
+    },
+    {
+     "title": "FinanceFeeds: Bitcoin fonlarında 2026 çıkışı 7,34 milyar dolar (31 Aralık)",
+     "url": "https://financefeeds.com/bitcoin-etfs-pull-in-53m-but-face-first-year/"
+    },
+    {
+     "title": "Bloomberg: Bitcoin'in 2026 düşüşü ve diğer varlıklar (16 Aralık)",
+     "url": "https://news.bgov.com/international-trade/bitcoins-50-rout-in-2026-deals-blow-to-its-hedging-credentials"
+    },
+    {
+     "title": "The Motley Fool: 31 Aralık kripto piyasası özeti",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/crypto-market-today-dec-31-bitcoin-s-rally-fizzles-as-prices-slip-below-usd50-000-can-crypto-rebound-in-2027/"
+    }
+   ],
+   "check": "Kapanış ve yıl dibi panelin kendi borsa verisinden; yıllık oran bu kapanış ile 2025 sonu için haberlerde geçen yaklaşık 88 bin dolardan hesaplandı ve The Motley Fool'un yüzde 44'üyle uyumlu; fon rakamı SoSoValue kaynaklı olup FinanceFeeds ve CoinMarketCap'te aynı (30 Aralık itibarıyla, 31 Aralık seansı dahil değil), Farside sayfası açılamadı; 2025'in yüzde 6'lık kaybı yalnızca CoinDesk'ten."
+  },
+  {
+   "id": "2027-01-01-ab-dac8-vergi-beyani-suresi",
+   "date": "2027-01-01",
+   "kind": "gundem",
+   "title": "AB'de kripto hesaplarında vergi beyanı süresi doldu",
+   "sub": "Bilgisi eksik hesapta işlemler iki hatırlatmadan sonra durur",
+   "cover": {
+    "tone": "mavi"
+   },
+   "summary": "AB'nin DAC8 kuralına göre borsalar, 2026'dan önce açılmış hesapların sahiplerinden vergi ikametgâhı beyanını 1 Ocak 2027'ye kadar almak zorundaydı. Bilgi vermeyen müşterinin işlemleri, iki hatırlatma ve en az 60 günün ardından durdurulacak. Kanada ve Hong Kong da aynı gün benzer kuralları başlattı.",
+   "body": [
+    "Banka hesaplarında yıllardır işleyen bir düzen var: banka, müşterisinin hangi ülkede vergi mükellefi olduğunu sorar, hesap bilgilerini kendi vergi idaresine bildirir, o da bunu müşterinin ülkesiyle paylaşır. Buna otomatik bilgi değişimi denir. Kripto borsaları uzun süre bu düzenin dışındaydı. OECD'nin hazırladığı Kripto Varlık Raporlama Çerçevesi (CARF) bu boşluğu kapatmak için yazıldı; Avrupa Birliği bunu DAC8 adlı yönergeyle kendi hukukuna aldı. DAC8 Ekim 2023'te kabul edildi ve 1 Ocak 2026'dan beri uygulanıyor.",
+    "Bugün dolan süre eski müşterilerle ilgili. Finance Magnates'e göre borsalar, 31 Aralık 2025'te müşterisi olan herkesten vergi ikametgâhı beyanını 1 Ocak 2027'ye kadar toplamak zorundaydı; yeni müşteriler bunu zaten kayıt sırasında veriyor. Bilgi gelmezse hesap hemen kapanmıyor: borsa, ilk talepten sonra iki hatırlatma yapıp en az 60 gün beklemeden işlemleri durduramaz. Yani aralıkta ilk kez uyarılan biri hâlâ bu sürenin içinde. Borsaların duyuruları farklı: Hollandalı Bitonic 2027'den itibaren alım, satım, yatırma ve çekmenin tamamını durduracağını, Bitvavo alım, satım ve çekimin kısıtlanabileceğini, Bybit EU kripto alım satımının kısıtlanabileceğini söyledi; OKX Europe hangi hizmetlerin etkileneceğini belirtmedi.",
+    "Bildirilen veri kimlikle sınırlı değil. BSC News'in yönerge metninden aktardığına göre borsa her müşteri için ad, adres, vergi ikametgâhı ülkesi, vergi kimlik numarası, doğum tarihi ve yeri ile birlikte yıl içinde alınan, satılan ve aktarılan kripto tutarlarını bildirecek. Ülkeler bu veriyi takvim yılının bitiminden sonraki dokuz ay içinde birbirleriyle paylaşacak; 2026'yı kapsayan ilk paylaşım 30 Eylül 2027'ye kadar yapılacak. AB'nin 2022'deki etki analizi birlik içinde yaklaşık 12 milyon hesabın kapsama gireceğini öngörmüştü.",
+    "Bu haberin önemi fiyattan değil, yapıdan geliyor. Birincisi, merkezi bir borsadaki hesap artık vergi açısından banka hesabıyla aynı görünürlükte. İkincisi, bu yalnızca AB'nin işi değil: aynı gün Hong Kong'un CARF kuralları yürürlüğe girdi (ilk veri paylaşımı 2028'de bekleniyor) ve Kanada 2027 yılı işlemleri için raporlamayı başlattı; BSC News'e göre ilk Kanada bildirimi 2 Mayıs 2028'e kadar verilecek. Kapsam dışında kalan kısım, kişinin kendi cüzdanları arasındaki hareketler; ama borsadan kişisel cüzdana yapılan çekimler de raporlanan işlemler arasında."
+   ],
+   "why": "Düzenleme haberlerinde 'yürürlük tarihi' ile 'etkisinin hissedildiği tarih' aynı değildir: DAC8 bir yıldır yürürlükteydi, kullanıcı bunu hesabı kısıtlanma noktasına gelince fark ediyor. Kural metnindeki ara süreler (iki hatırlatma, 60 gün) başlıktaki tarihten daha belirleyicidir.",
+   "timeline": [
+    {
+     "date": "2023-10-17",
+     "title": "DAC8 kabul edildi",
+     "text": "AB, OECD'nin kripto raporlama çerçevesini kendi yönergesine aldı."
+    },
+    {
+     "date": "2026-01-01",
+     "title": "Uygulama başladı",
+     "text": "Borsalar yeni müşterilerden vergi beyanı almaya ve işlemleri kayda geçirmeye başladı."
+    },
+    {
+     "date": "2027-01-01",
+     "title": "Eski hesaplar için son gün",
+     "text": "2026 öncesi müşterilerin beyanı için süre doldu; Hong Kong ve Kanada kuralları da başladı."
+    },
+    {
+     "date": "2027-09-30",
+     "title": "İlk veri paylaşımı",
+     "text": "AB ülkeleri 2026 yılına ait verileri en geç bu tarihte birbirleriyle paylaşacak."
+    }
+   ],
+   "views": [
+    {
+     "who": "Destekleyenler",
+     "text": "Kripto kazancı başka her kazanç gibi vergiye tabi; borsaların bankalarla aynı bildirimi yapması haksız avantajı kaldırır ve sektörü olağan finans düzeninin parçası yapar."
+    },
+    {
+     "who": "Eleştirenler",
+     "text": "Milyonlarca kişinin kimlik ve işlem verisi borsalarda ve vergi idarelerinde birikiyor; bu yıl borsalardan yaşanan veri ve para hırsızlıkları düşünülürse bu başlı başına bir risk. Ayrıca kural, kullanıcıları AB dışındaki ya da hiç kimlik sormayan platformlara itebilir."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Finance Magnates: Eksik vergi bilgisi AB'de kripto işlemlerini durdurabilir (31 Aralık)",
+     "url": "https://www.financemagnates.com/cryptocurrency/regulation/missing-tax-details-could-block-crypto-trading-and-withdrawals-for-eu-customers/"
+    },
+    {
+     "title": "BSC News: AB'de DAC8 için son gün 1 Ocak (31 Aralık)",
+     "url": "https://bsc.news/news/eu-crypto-tax-deadline-dac8-january-1"
+    },
+    {
+     "title": "BSC News: Kanada'da kripto vergi raporlaması başladı (1 Ocak)",
+     "url": "https://bsc.news/news/canada-crypto-tax-reporting-carf-starts"
+    },
+    {
+     "title": "Wikipedia: Crypto-Asset Reporting Framework",
+     "url": "https://en.wikipedia.org/wiki/Crypto-Asset_Reporting_Framework"
+    }
+   ],
+   "check": "Süre ve 'iki hatırlatma, en az 60 gün' kuralı Finance Magnates ile BSC News'te aynı; borsa duyuruları yalnızca Finance Magnates'ten; 12 milyon hesap 2022 tarihli bir tahmin (Wikipedia aktarımı); AB Komisyonu'nun resmî sayfası açılamadı, yönerge metni doğrudan okunmadı."
+  },
   {
    "id": "2026-12-31-bitcoin-51-bin-waystone",
    "date": "2026-12-31",
@@ -2473,9 +2628,9 @@
    "sector": "Ana ağ",
    "cg": "bitcoin",
    "in_bots": true,
-   "note": "30 Aralık'ta geliştiriciler kuantuma hazırlık önerisi Waystone'da bugünkü imzanın tek başına kullanılmasına izin verdi; fiyat Fed tutanaklarına rağmen 31 Aralık sabahı 51 bin doların üstünü gördü, hareketin bir kısmı zorla kapanan kısa pozisyonlardan geldi.",
+   "note": "2026'yı yaklaşık yüzde 44 düşüşle kapattı; ilk kez art arda iki yıl ekside bitti ve ABD'deki Bitcoin fonları ilk kez bir yılı net çıkışla kapatıyor (30 Aralık itibarıyla 7,3 milyar dolar).",
    "since": "2026-12-25",
-   "item": "2026-12-31-bitcoin-51-bin-waystone"
+   "item": "2027-01-01-bitcoin-iki-yil-ust-uste-ekside"
   },
   {
    "symbol": "ONDO",
