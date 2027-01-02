@@ -1,6 +1,262 @@
 {
- "updated": "2027-01-01T05:58:53Z",
+ "updated": "2027-01-02T05:59:47Z",
  "items": [
+  {
+   "id": "2027-01-02-iran-saldirisi-bitcoin-47-bin",
+   "date": "2027-01-02",
+   "kind": "gundem",
+   "title": "İran'a yeni saldırı: Bitcoin 47 bin dolara geriledi",
+   "sub": "Borsalar kapalıyken tepkiyi ilk kripto piyasası verdi",
+   "cover": {
+    "tone": "koyu"
+   },
+   "summary": "1 Ocak akşamı ABD ve İsrail İran'a yeniden hava saldırısı başlattı. Bitcoin günü yüzde 4 düşüşle 47.381 dolardan kapattı, 2 Ocak sabahı 46.411 doları gördü. ABD borsaları tatil ve hafta sonu nedeniyle kapalı olduğu için haberin ilk fiyatlandığı yer kripto piyasası oldu.",
+   "body": [
+    "Hisse, tahvil ve petrol piyasaları belirli saatlerde açılır; kripto piyasası ise yılın her günü, günün her saati işlem görür. Bu yüzden büyük bir haber borsaların kapalı olduğu bir anda gelirse, riskten kaçmak isteyenlerin satabildiği tek büyük piyasa kripto olur. Tatil günlerinde alıcı ve satıcı sayısı da azdır; az emirle karşılaşan satışlar fiyatı normalden daha fazla oynatır. Kaldıraçlı işlem yapanların pozisyonları zorla kapandığında hareket bir kat daha büyür.",
+    "1 Ocak'ta olan buydu. Gün içinde New York Times'ın, Başkan Trump'ın İran'a yeni bir hava saldırısı dalgasını onaylamasının beklendiği yönündeki haberi dolaştı. Bitcoin Magazine'in aktardığı seyre göre Bitcoin ABD saatiyle 16.00'da 48.800 dolar civarındaydı, bir saat içinde 48 bin doların altına indi, 19.00'da 47.300 dolardaydı. Saldırı haberi bundan sonra doğrulandı: Bloomberg, Axios'a dayanarak ABD ve İsrail'in İran'da birden çok hedefi vurduğunu yazdı; İran devlet medyası İsfahan ve Meşhed dahil birkaç kentte patlama bildirdi. Bitcoin Magazine'e göre Trump operasyonu kendi paylaşımıyla doğruladı, İsrail ordusu da çok aşamalı bir harekâttan söz etti. Yani fiyatın büyük kısmı, olayın kendisinden değil beklentisinden önce düştü.",
+    "Panelin borsa verisine göre Bitcoin 1 Ocak'ı 49.383 dolardan açıp 47.381 dolardan kapattı (yüzde 4,1 düşüş), gün içi en düşük 47.022 dolar oldu; 2 Ocak sabahı 46.411 dolar görüldü. Ethereum aynı gün yüzde 3,1, Solana yüzde 2 geriledi. Zorla kapanan pozisyonlar için kaynaklar farklı rakam ve farklı zaman dilimi veriyor: EconoTimes üç büyük borsada bir saatte 56 milyon dolarlık Bitcoin pozisyonundan, başka yayınlar bir saatte 100-150 milyon dolarlık toplamdan söz ediyor. Ortak nokta, kapananların yükselişe oynayan pozisyonlar olması: 30-31 Aralık'ta düşüşe oynayanlar sıkışmıştı, iki gün sonra sıra yükselişe oynayanlara geldi.",
+    "Haberin kriptoyu bu kadar etkilemesinin nedeni savaşın kendisinden çok petrol ve faiz zinciri. Brent petrol 31 Aralık'ta yüzde 7,1 artışla 90,33 dolardan kapanmıştı. Pahalı petrol enflasyonu yukarı iter, yüksek enflasyon merkez bankasını faiz artırmaya zorlar, yüksek faiz de riskli varlıklara ilgiyi azaltır. Fed aralıkta zaten faiz artırmıştı; Investing.com'a göre piyasa martta bir artış daha gelmesine yüzde 73 olasılık veriyordu. Asıl sınav pazartesi: ABD borsaları, petrol vadeli işlemleri ve Bitcoin fonlarının akış verisi 4 Ocak'ta geri dönüyor. Saldırının tek seferlik mi yoksa şubat sonunda başlayıp haftalarca süren harekâtın devamı mı olduğu ise Bloomberg'e göre henüz belli değil."
+   ],
+   "why": "Borsalar kapalıyken gelen büyük haberlerde kripto, piyasanın genel korkusunun ilk ölçüldüğü yer olur; az işlemli saatlerdeki hareket abartılı olabilir. Böyle bir düşüşü değerlendirirken geleneksel piyasaların açıldığı ilk günü beklemek ve petrol ile faiz beklentisine bakmak gerekir.",
+   "timeline": [
+    {
+     "date": "2026-12-09",
+     "title": "Fed faiz artırdı",
+     "text": "ABD Merkez Bankası faizi çeyrek puan yükseltti; 2027 için yeni artışlar işaret edildi."
+    },
+    {
+     "date": "2026-12-31",
+     "title": "Petrol sıçradı",
+     "text": "Saldırı beklentisiyle Brent yüzde 7,1 artarak 90,33 dolardan kapandı; Bitcoin sabahki 51 bin dolardan 49.383'e indi."
+    },
+    {
+     "date": "2027-01-01",
+     "title": "Saldırı ve düşüş",
+     "text": "Akşam saatlerinde ABD ve İsrail İran'ı vurdu; Bitcoin günü 47.381 dolardan kapattı."
+    },
+    {
+     "date": "2027-01-02",
+     "title": "46 binler görüldü",
+     "text": "Sabah saatlerinde gün içi en düşük 46.411 dolar oldu."
+    }
+   ],
+   "price": {
+    "coin": "BTC",
+    "days": 30
+   },
+   "views": [
+    {
+     "who": "Geçici şok diyenler",
+     "text": "Hareket tatil gününde, az işlemle ve zorla kapanan kaldıraçlı pozisyonlarla büyüdü. Onlara göre asıl fiyat, borsalar açılıp gerçek alıcı ve satıcılar döndüğünde belli olur; saldırı tek seferlik kalırsa etkisi sınırlı olabilir."
+    },
+    {
+     "who": "Baskı sürer diyenler",
+     "text": "Sorun tek bir gecenin haberi değil: petrol 90 doların üstünde, faiz yükseliyor ve Bitcoin fonları 2026'yı net çıkışla kapattı. Harekât uzar ve petrol yüksek kalırsa faiz baskısı da sürer. Karşı görüş: aynı koşullar 30 Aralık'ta da vardı ve fiyat o gün yükselmişti."
+    }
+   ],
+   "affects": [
+    {
+     "symbol": "BTC",
+     "name": "Bitcoin",
+     "cg": "bitcoin",
+     "why": "Haberin konusu, saldırı haberi sırasında açık olan tek büyük piyasa olarak Bitcoin'in verdiği fiyat tepkisi."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Bloomberg (Yahoo Finance): ABD ve İsrail İran'a yeni hava saldırısı başlattı (1 Ocak)",
+     "url": "https://ca.finance.yahoo.com/news/us-israel-launch-fresh-air-230231789.html"
+    },
+    {
+     "title": "Bitcoin Magazine: Bitcoin saldırının ardından 47 bin dolara indi (1 Ocak)",
+     "url": "https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-47000-iran"
+    },
+    {
+     "title": "Investing.com (Yahoo Finance): Bitcoin 50 bin doların altında, faiz baskısı (1 Ocak)",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-pinned-below-50k-2027-092226352.html"
+    },
+    {
+     "title": "EconoTimes: Bitcoin 48 bin doların altında, kaldıraçlı pozisyonlar kapandı (1 Ocak)",
+     "url": "https://econotimes.com/Bitcoin-Falls-Below-48-000-as-Leveraged-Positions-Are-Closed-1791408"
+    }
+   ],
+   "check": "Fiyatlar panelin kendi borsa verisinden ve Bitcoin Magazine'in saatlik seyriyle uyumlu; saldırı Bloomberg (Axios'a dayanarak) ve Bitcoin Magazine'de ayrı ayrı görüldü, Reuters sayfası açılamadı; Brent rakamı iki yayında aynı; zorla kapanma tutarları kaynaktan kaynağa değişiyor, CoinGlass açılamadığı için tek bir rakam kesin diye verilmedi."
+  },
+  {
+   "id": "2027-01-02-abd-sifreleme-uyarisi-gizlilik-havuzlari",
+   "date": "2027-01-02",
+   "kind": "gundem",
+   "title": "ABD'den şifreleme alarmı: gizlilik havuzları boşalıyor",
+   "sub": "Beş kurum uyardı; 500 milyon dolar için 'çekin' çağrısı",
+   "cover": {
+    "tone": "mor"
+   },
+   "summary": "30 Aralık'ta aralarında NSA ve NIST'in bulunduğu beş ABD kurumu, bazı yaygın şifreleme yöntemlerinin hemen bırakılması gerektiğini açıkladı. Ertesi gün Ethereum Vakfı araştırmacısı Justin Drake, Tornado Cash, RAILGUN ve Privacy Pools'ta duran yaklaşık 500 milyon doların 'günler ya da haftalar içinde' boşaltılabileceğini söyleyip kullanıcıları çekmeye çağırdı. Bugüne kadar bildirilen bir saldırı yok.",
+   "body": [
+    "Blokzincirlerde iki ayrı iş için matematik kullanılır. Birincisi imzadır: bir cüzdanın sahibi olduğunuzu kanıtlar. İkincisi kanıt sistemleridir: bir işlemin kurallara uygun olduğunu, ayrıntısını göstermeden ispatlar. Gizlilik protokolleri ve bazı ikinci katman ağlar bu ikinci türe dayanır. Bu sistemlerin çoğu 'eliptik eğri' denen matematiksel yapılar üzerine kuruludur ve güvenlikleri, belirli bir hesabın pratikte yapılamayacak kadar zor olmasına bağlıdır. O hesabın sanıldığından kolay olduğu ortaya çıkarsa, eğrinin üstüne kurulan her şey riske girer.",
+    "30 Aralık'ta ABD'nin beş kurumu (Ulusal İstihbarat Direktörlüğü, Ulusal Siber Direktörlük, NSA, CISA ve NIST) 2 Aralık'taki açıklamalarının devamı olan ortak bir metin yayımladı. Metin, ABD'deki öncü laboratuvarların matematiksel keşiflerinin bazı geleneksel açık anahtarlı şifreleme yöntemleri için risk ortaya çıkardığını söylüyor ve dört grubu sayıyor. Üçü 'en kırılgan, hemen önlem alınmalı' diye işaretlenmiş: eski DSA imzası, bazı eski anahtar değişim grupları ve eşleştirme tabanlı eliptik eğri şifrelemesi. Dördüncü grup, P-384 ve P-521 dışındaki eğriler; örnek olarak P-256 ve Ed25519 adıyla geçiyor. Metin yalnızca devlet sistemlerine değil özel sektöre de sesleniyor. Keşiflerin ne olduğu ve hangi laboratuvarlardan geldiği açıklanmadı; CyberInsider'ın notuyla, açıklama bu yöntemlerin fiilen kırıldığını göstermiyor.",
+    "Kriptoda en acil etki gizlilik protokollerinde. Tornado Cash, RAILGUN ve Privacy Pools'un ilk sürümü, BN254 adlı eşleştirme dostu bir eğri kullanıyor. Ethereum Vakfı araştırmacıları bu eğri için 6 Aralık'ta 'güvensiz sayılmalı' uyarısı yapmış, kullanıcılara panik yapmadan haftalar içinde çekmelerini önermişti. Cointelegraph'a göre Tornado Cash'teki tutar o gün yaklaşık 464 milyon dolardı ve üç günde net 44 milyon dolar çıktı (başka bir derleme, DefiLlama'ya dayanarak başlangıcı 491 milyon dolar veriyor). 31 Aralık'ta Drake tonu sertleştirdi: Tornado Cash'teki tutar 6 Aralık'tan beri yüzde 35 azalmış olsa da farklı ağlarda yaklaşık yarım milyar doların hâlâ açıkta olduğunu yazdı. Bunun vakfın resmî görüşü değil kişisel değerlendirmesi olduğunu ve elinde herkese gösterebileceği bir kanıt bulunmadığını da ekledi.",
+    "Sorunu büyüten şey, bu sözleşmelerin bir kısmının değiştirilemez olması. Tornado Cash'in havuzları güncellenemiyor; tek çare paranın çekilmesi. RAILGUN başka bir eğriye geçmeyi planlıyor, bunun yaklaşık bir ay sürebileceği belirtiliyor; Drake bunu 'çok az, çok geç' diye niteledi. Privacy Pools'u geliştiren 0xbow, ilk sürüme para yatırmayı kapattığını, ani bir tehdide dair kanıt olmadığını söyledi. Aynı eğri bazı ikinci katman ağların kanıt sistemlerinde de kullanılıyor; hangilerinin ne kadar etkilendiği konusunda henüz bağımsız bir değerlendirme yok. İmza tarafında tablo daha yavaş: Bitcoin ve Ethereum'un kullandığı secp256k1 eğrisi açıklamada adıyla geçmiyor ama Cointelegraph'a göre 'diğer eğriler' kategorisine giriyor, Solana ve Cardano ise Ed25519 kullanıyor. Bitcoin geliştiricisi Matt Corallo, uyarının yeni cüzdanları yalnızca bugünkü imzayla korumanın hata olacağı yönündeki kaygısını güçlendirdiğini, yine de bugünkü imzanın seçenek olarak kalmasını desteklediğini söyledi."
+   ],
+   "why": "Bir protokolün güvenliği yalnızca kodunun doğru yazılmasına değil, altındaki matematiğin sağlam kalmasına da bağlıdır. 'Değiştirilemez sözleşme' normalde güven veren bir özelliktir; ama matematik eskidiğinde aynı özellik, düzeltme yapılamayacağı anlamına gelir.",
+   "timeline": [
+    {
+     "date": "2026-12-02",
+     "title": "İlk ortak açıklama",
+     "text": "ABD kurumları kuantum sonrası şifrelemeye geçişle ilgili ilk ortak metni yayımladı."
+    },
+    {
+     "date": "2026-12-06",
+     "title": "Ethereum Vakfı uyarısı",
+     "text": "Araştırmacılar BN254 eğrisinin güvensiz sayılması gerektiğini, Tornado Cash kullanıcılarının haftalar içinde çekmesini söyledi."
+    },
+    {
+     "date": "2026-12-09",
+     "title": "İlk çıkışlar",
+     "text": "Cointelegraph'a göre Tornado Cash'ten üç günde net 44 milyon dolar çıktı; tutar 420 milyon dolara indi."
+    },
+    {
+     "date": "2026-12-30",
+     "title": "Devam açıklaması",
+     "text": "Beş kurum eşleştirme tabanlı şifrelemeyi 'hemen önlem alınmalı' grubuna koydu; P-256 ve Ed25519 de listede."
+    },
+    {
+     "date": "2026-12-31",
+     "title": "'Çekin' çağrısı",
+     "text": "Justin Drake yaklaşık 500 milyon doların günler ya da haftalar içinde boşaltılabileceğini yazdı."
+    }
+   ],
+   "price": {
+    "coin": "ETH",
+    "days": 45
+   },
+   "views": [
+    {
+     "who": "Acil diyenler",
+     "text": "Drake'e göre tek bir hesabın çözülmesi, sahte kanıt üretip havuzları boşaltmaya yetebilir ve sözleşmeler düzeltilemediği için beklemek yalnızca riski büyütür. ABD kurumlarının aynı şifreleme türünü 'hemen' grubuna koyması bu görüşü destekliyor."
+    },
+    {
+     "who": "Kanıt bekleyenler",
+     "text": "Ne ABD kurumları ne de Drake saldırının nasıl yapılacağını ya da maliyetini açıkladı; bugüne kadar boşaltılan bir havuz yok. 0xbow ani bir tehdide dair kanıt olmadığını söylüyor. Karşı görüş: kanıt herkese açıklandığı gün çekmek için geç olabilir."
+    }
+   ],
+   "affects": [
+    {
+     "symbol": "TORN",
+     "name": "Tornado Cash",
+     "cg": "tornado-cash",
+     "why": "Tornado Cash'in havuzları riskli sayılan BN254 eğrisini kullanıyor ve sözleşmeleri değiştirilemiyor; uyarıların doğrudan hedefi."
+    },
+    {
+     "symbol": "RAIL",
+     "name": "RAILGUN",
+     "why": "RAILGUN aynı eğriyi kullanıyor ve başka bir eğriye geçiş planı açıkladı."
+    }
+   ],
+   "sources": [
+    {
+     "title": "NIST: Kuantum sonrası şifreleme üzerine devam niteliğinde ortak açıklama (30 Aralık)",
+     "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+    },
+    {
+     "title": "Cointelegraph: Ethereum araştırmacısı gizlilik protokollerinden çekilme çağrısı yaptı (31 Aralık)",
+     "url": "https://cointelegraph.com/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk"
+    },
+    {
+     "title": "Crypto Briefing: Drake'in uyarısı ve 6 Aralık duyurusunun ayrıntıları (31 Aralık)",
+     "url": "https://cryptobriefing.com/justin-drake-warns-privacy-protocols-500m-risk/"
+    },
+    {
+     "title": "CyberInsider: ABD P-256 ve Ed25519'u kullanımdan kaldırıyor (30 Aralık)",
+     "url": "https://cyberinsider.com/nist-accelerates-post-quantum-cryptography-transition/"
+    }
+   ],
+   "check": "Açıklamanın içeriği NIST'in kendi sayfasından okundu; Drake'in sözleri Cointelegraph ve Crypto Briefing'de aynı, ikisi de 'dikkat' sınıfı olduğu için birbirleriyle karşılaştırıldı; yüzde 35 ve 500 milyon dolar Drake'in kendi paylaşımına dayanıyor, DefiLlama'dan bağımsız doğrulanamadı; Ethereum Vakfı'nın 6 Aralık yazısı açılamadı, içeriği ikinci elden aktarıldı; 6 Aralık başlangıç tutarında kaynaklar çelişiyor, ikisi de yazıldı."
+  },
+  {
+   "id": "2027-01-02-relay-kopru-saldirisi",
+   "date": "2027-01-02",
+   "kind": "gundem",
+   "title": "Relay yılın ilk gününde 67 ağda hizmeti durdurdu",
+   "sub": "Yaklaşık 12 milyon dolar gitti; çoğu aracıların sermayesi",
+   "cover": {
+    "tone": "turuncu"
+   },
+   "summary": "Cüzdanların arka planda kullandığı zincirler arası aktarım altyapısı Relay, 1 Ocak sabahı şüpheli para çıkışları üzerine tüm ağlarda hizmeti durdurdu. Şirket kaybı yaklaşık 12 milyon dolar olarak açıkladı ve bunun büyük bölümünün kullanıcıların değil, işlemleri tamamlayan aracıların parası olduğunu söyledi. Saldırının nasıl yapıldığı henüz açıklanmadı.",
+   "body": [
+    "Bir coini bir ağdan başka bir ağa taşımak isteyen kullanıcı çoğu zaman bunu cüzdanının içindeki 'takas' ya da 'köprü' düğmesiyle yapar; arka planda işi başka bir altyapı görür. Relay bunlardan biri ve 'çözücü' (solver) modeliyle çalışıyor: kullanıcı parayı kaynak ağdaki bir depo sözleşmesine yatırır, çözücü denen aracı hedef ağda kendi cebinden karşılığını hemen öder, sonra depodan alacağını tahsil eder. Kullanıcı için hızlıdır; karşılığında sistemin bir yerinde 'bu ödeme yapılabilir' onayını veren bir yetkili ve aracıların elinde hazır bekleyen sermaye bulunur.",
+    "1 Ocak sabahı bu düzenden para sızdı. The Defiant'ın derlediği zincir kayıtlarına göre ilk şüpheli transferler 06.42'de (UTC) Ethereum'daki depo sözleşmesinden çıktı; 07.42-07.43'te Polygon'da çözücü olarak etiketli bir adresten yaklaşık 4,2 milyon dolarlık stablecoin gitti. Zincir araştırmacısı ZachXBT yaklaşık bir saat sonra uyarı yayımladı ve tutarı 10,9 milyon dolar olarak tahmin etti. Relay 67 ağın tamamında hizmeti durdurdu. Şirketin sonradan paylaştığı ilk değerlendirme (BlockBeats ve Cryptopolitan aktarımı) kaybı yaklaşık 12 milyon dolar olarak veriyor ve çoğunun çözücülere ayrılmış fonlar olduğunu söylüyor.",
+    "Kullanıcı tarafında tablo şimdilik daha sakin. Relay 'kullanıcı fonları risk altında değil, onayları iptal etmeniz gerekmiyor' dedi; yalnızca eski yatırma adreslerine para gönderilmemesini istedi. Onay izleme aracı Revoke.cash, baktığı 44 ağda kullanıcı cüzdanlarından Relay onaylarıyla para çıktığına dair iz bulmadığını bildirdi, yine de kullanılmayan onayların iptal edilmesini önerdi. Binance Wallet, Relay üzerinden çalışan köprü yolunu askıya aldı. The Defiant'a göre 1 Ocak akşamı 67 ağın 58'i yeniden çalışıyordu; Bitcoin, XRP ve TON dahil dokuzu hâlâ kapalıydı.",
+    "Olayın önemi tutardan çok konumdan geliyor. Relay'in kendi sitesindeki rakamlara göre (Cryptopolitan aktarımı) altyapı bugüne kadar 20 milyar doların üzerinde işlem tamamladı ve Phantom ile MetaMask gibi cüzdanlar dahil 100'den fazla uygulamaya bağlı. Yani tek bir arka plan hizmetindeki sorun, kullanıcının adını hiç duymadığı bir yerden pek çok uygulamayı aynı anda etkiledi. Saldırganın çekim onayını nasıl elde ettiği bilinmiyor; şirket ayrıntılı bir rapor sözü verdi, aracıların zararının nasıl karşılanacağına dair bir açıklama ise yok."
+   ],
+   "why": "Cüzdandaki tek bir düğmenin arkasında çoğu zaman kullanıcının seçmediği üçüncü bir altyapı çalışır; risk de oradan gelebilir. Hızlı köprülerin hızı, birilerinin hazır sermaye bekletmesine ve bir onay yetkisine dayanır: saldırganların hedefi de tam olarak bu ikisidir.",
+   "views": [
+    {
+     "who": "Tasarım işe yaradı diyenler",
+     "text": "Kayıp büyük ölçüde aracıların sermayesinde kaldı, kullanıcı cüzdanlarından para çıktığına dair iz yok ve ağların çoğu aynı gün geri açıldı. Onlara göre bu, riskin kullanıcıdan aracıya kaydırıldığı modelin beklendiği gibi çalıştığını gösteriyor."
+    },
+    {
+     "who": "Tek nokta riski diyenler",
+     "text": "Çekimleri onaylayan tek bir yetkiliye dayanmak, o yetki ele geçtiğinde bütün ağlarda aynı anda kayıp demek. Cryptopolitan'a göre bu yetkiyle ilgili kaygı Temmuz 2026'da proje deposunda dile getirilmiş, 'belgelenmiş güven varsayımı' denerek kapatılmıştı; bunun saldırıyla bağı olup olmadığı bilinmiyor."
+    }
+   ],
+   "sources": [
+    {
+     "title": "The Defiant: Relay şüpheli saldırının ardından çoğu ağda hizmeti geri açtı (1 Ocak)",
+     "url": "https://thedefiant.io/news/hacks/relay-pauses-crosschain-service-amid-suspected-exploit"
+    },
+    {
+     "title": "Cointelegraph: Relay yılbaşında hizmeti durdurdu, tahmin 11 milyon dolar (1 Ocak)",
+     "url": "https://cointelegraph.com/news/relay-protocol-halts-services-zachxbt-11m-exploit"
+    },
+    {
+     "title": "Cryptopolitan: Relay saldırısında depo sözleşmesi ve çözücü cüzdanı (2 Ocak)",
+     "url": "https://www.cryptopolitan.com/relay-bridge-hack-takes-10-9m-from-deposit-contract-and-solver-wallet/"
+    }
+   ],
+   "check": "Olay ve 10,9 milyon dolarlık ilk tahmin The Defiant ile Cointelegraph'ta aynı; şirketin 12 milyon dolarlık rakamı Cryptopolitan ve BlockBeats aktarımında görüldü, Relay'in kendi durum sayfası açılmadı; 20 milyar dolar ve 100 uygulama şirketin kendi beyanı, bağımsız doğrulanmadı."
+  },
+  {
+   "id": "2027-01-02-sifir-bilgi-kaniti",
+   "date": "2027-01-02",
+   "kind": "kavram",
+   "title": "Sıfır bilgi kanıtı ve 'güvenilir kurulum' nedir?",
+   "sub": "Ayrıntıyı göstermeden ispat; gizlilik havuzlarının temeli",
+   "cover": {
+    "tone": "nane"
+   },
+   "summary": "Sıfır bilgi kanıtı, bir şeyin doğru olduğunu, o şeyin ayrıntısını açıklamadan ispatlamanın matematiksel yoludur. Gizlilik protokolleri ve bazı ikinci katman ağlar buna dayanır. Bugün bu alan gündemde, çünkü yaygın kullanılan bir kanıt sisteminin altındaki eğri için 'güvensiz sayılmalı' uyarıları geldi.",
+   "body": [
+    "Gündelik bir örnek: bir kapının şifresini bildiğinizi kanıtlamak istiyorsunuz ama şifreyi söylemek istemiyorsunuz. Kapıyı karşınızdakinin gözü önünde açarsanız şifreyi bildiğiniz anlaşılır, şifrenin kendisi ise gizli kalır. Sıfır bilgi kanıtı bunun matematikle yapılan halidir. Bir gizlilik havuzunda kullanıcı parayı yatırırken bir 'not' alır; çekerken 'bu havuza yatırılmış, henüz çekilmemiş bir notun sahibiyim' diye kanıt sunar, ama hangi not olduğunu göstermez. Sözleşme kanıtı doğrular ve parayı öder; yatıran adres ile çeken adres arasındaki bağ görünmez.",
+    "Bu kanıtların kısa ve ucuz doğrulanabilmesi için bazı sistemler (en bilineni Groth16) baştan bir 'güvenilir kurulum' yapar. Kurulumda gizli bir sayı üretilir, ondan herkese açık parametreler türetilir ve gizli sayının silinmesi gerekir. Bu yüzden ona 'zehirli atık' da denir: biri o sayıyı ele geçirirse, gerçekte var olmayan bir yatırma için geçerli görünen sahte kanıt üretebilir. Kurulumlar genellikle çok sayıda kişinin katıldığı törenlerle yapılır; katılanlardan biri bile kendi payını dürüstçe silmişse sayı kimsenin elinde kalmaz.",
+    "Ancak bu güvence, kullanılan eliptik eğrinin sağlam olmasına bağlıdır. Açık parametreler gizli sayının eğri üzerindeki 'izini' taşır; normalde bu izden sayının kendisine dönmek pratikte imkânsız kabul edilir. Eğri zayıflarsa, törene hiç katılmamış biri de açık parametrelerden gizli sayıyı hesaplayabilir. BN254 eğrisi için yapılan uyarıların anlamı bu: Crypto Briefing'in aktardığına göre tek bir hesabın çözülmesi, kurulumu kırıp sınırsız sayıda sahte kanıt üretmeye yetebilir. Sahte kanıt geçmiş işlemlerin gizliliğini açmak zorunda değildir, ama havuzdaki parayı boşaltmaya yarayabilir. Sözleşme değiştirilemiyorsa eğriyi değiştirmek de mümkün olmaz; geriye yalnızca parayı çekmek kalır."
+   ],
+   "flow": [
+    {
+     "title": "Kurulum",
+     "text": "Gizli bir sayıdan açık parametreler üretilir, gizli sayı silinir. Güvenlik, bu sayının kimsede kalmamasına ve eğriden geri hesaplanamamasına dayanır."
+    },
+    {
+     "title": "Kanıt",
+     "text": "Kullanıcı 'geçerli bir yatırmam var' iddiasını, hangisi olduğunu göstermeden, kısa bir kanıta dönüştürür."
+    },
+    {
+     "title": "Doğrulama",
+     "text": "Sözleşme kanıtı açık parametrelerle denetler ve ödemeyi yapar. Gizli sayıyı bilen biri bu adımı sahte kanıtla da geçebilir."
+    }
+   ],
+   "why": "Bir gizlilik protokolüne ya da kanıt kullanan bir ağa bakarken sorulacak üç soru var: hangi kanıt sistemi ve hangi eğri kullanılıyor, güvenilir kurulum gerekiyor mu, ve matematik eskirse sözleşme güncellenebiliyor mu.",
+   "sources": [
+    {
+     "title": "Crypto Briefing: BN254 uyarısı ve güvenilir kurulum riski (31 Aralık)",
+     "url": "https://cryptobriefing.com/justin-drake-warns-privacy-protocols-500m-risk/"
+    },
+    {
+     "title": "Cointelegraph: Tornado Cash'ten 44 milyon dolar çıktı, Groth16 ve BN254 (Aralık 2026)",
+     "url": "https://www.tradingview.com/news/cointelegraph:f41ec8724094b:0-tornado-cash-bleeds-44m-after-ethereum-s-cryptography-warning/"
+    }
+   ]
+  },
   {
    "id": "2027-01-01-bitcoin-iki-yil-ust-uste-ekside",
    "date": "2027-01-01",
@@ -2564,6 +2820,16 @@
  ],
  "watch": [
   {
+   "symbol": "TORN",
+   "name": "Tornado Cash",
+   "sector": "Gizlilik protokolü",
+   "cg": "tornado-cash",
+   "in_bots": false,
+   "note": "Havuzlarının kullandığı BN254 eğrisi için 6 Aralık'ta Ethereum Vakfı araştırmacıları, 30 Aralık'ta ABD kurumları uyarı yaptı; sözleşmeler değiştirilemiyor, havuzlardaki tutar Justin Drake'e göre 6 Aralık'tan beri yüzde 35 azaldı. Bildirilen bir saldırı yok.",
+   "since": "2027-01-02",
+   "item": "2027-01-02-abd-sifreleme-uyarisi-gizlilik-havuzlari"
+  },
+  {
    "symbol": "TAO",
    "name": "Bittensor",
    "sector": "Yapay zekâ ağı",
@@ -2628,9 +2894,9 @@
    "sector": "Ana ağ",
    "cg": "bitcoin",
    "in_bots": true,
-   "note": "2026'yı yaklaşık yüzde 44 düşüşle kapattı; ilk kez art arda iki yıl ekside bitti ve ABD'deki Bitcoin fonları ilk kez bir yılı net çıkışla kapatıyor (30 Aralık itibarıyla 7,3 milyar dolar).",
+   "note": "1 Ocak akşamı ABD ve İsrail'in İran'a yeni saldırısı sırasında yüzde 4 gerileyerek 47.381 dolardan kapandı, 2 Ocak sabahı 46.411 dolar görüldü; 2026'yı yaklaşık yüzde 44 düşüşle ve fonlarda ilk yıllık net çıkışla kapatmıştı.",
    "since": "2026-12-25",
-   "item": "2027-01-01-bitcoin-iki-yil-ust-uste-ekside"
+   "item": "2027-01-02-iran-saldirisi-bitcoin-47-bin"
   },
   {
    "symbol": "ONDO",
@@ -2912,6 +3178,13 @@
     "tier": "haber",
     "use": "Borsa ve aracı kurum haberleri, güvenlik olayları",
     "note": "Analist tahminlerini adıyla ve şirket açıklamasından ayırarak veriyor."
+   },
+   {
+    "name": "The Defiant",
+    "domain": "thedefiant.io",
+    "tier": "haber",
+    "use": "Merkeziyetsiz finans ve güvenlik olayları; zincir kayıtlarını saatleriyle aktarır",
+    "note": "2 Ocak: Relay olayında tahmin ile kesinleşmiş kaybı ayırarak verdi."
    },
    {
     "name": "Cointelegraph",
